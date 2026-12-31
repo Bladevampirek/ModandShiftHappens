@@ -1,0 +1,4405 @@
+{
+  "format": "cs-stage2-route-v1",
+  "source": "Clear_the_Room_Approved_Choices (2).json",
+  "encounters": [
+    {
+      "name": "First stirrings",
+      "room": "living",
+      "view": "sweep",
+      "description": "Infected drift between grocery shelves, then accelerate into the open.",
+      "enemies": [
+        {
+          "type": "shambler",
+          "x": -1.7,
+          "z": -4.7,
+          "delay": 0,
+          "authoredDelay": 0.9,
+          "stagedEntry": false
+        },
+        {
+          "type": "thin",
+          "x": 2,
+          "z": -7.7,
+          "delay": 0,
+          "authoredDelay": 7.2,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "id": "S2-01",
+      "limit": 30.2,
+      "tags": [
+        "shambler",
+        "thin"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            -0.4,
+            1.85,
+            2.6
+          ],
+          [
+            -0.8,
+            1.1,
+            -7.5
+          ],
+          1.04
+        ],
+        [
+          2.8,
+          [
+            0.7,
+            1.73,
+            0.75
+          ],
+          [
+            1.15,
+            1.12,
+            -8.5
+          ],
+          0.93
+        ],
+        [
+          5.8,
+          [
+            -0.62,
+            1.73,
+            0.08
+          ],
+          [
+            -0.9,
+            1.1,
+            -9
+          ],
+          0.88
+        ],
+        [
+          9,
+          [
+            0,
+            1.7,
+            -0.12
+          ],
+          [
+            0,
+            1.12,
+            -10
+          ],
+          0.84
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": true,
+      "sourceId": "R13",
+      "sourceName": "Aisle Seven",
+      "area": "Living room",
+      "originalReview": {
+        "id": "R13",
+        "name": "Aisle Seven",
+        "cleared": true,
+        "mode": "play",
+        "time": 6.42,
+        "shots": 11,
+        "hits": 10,
+        "sceneryHits": 5,
+        "sceneryBroken": 0,
+        "accuracy": 91,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 100,
+        "cursorTravel": 1030,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 6.42s"
+      },
+      "sourceDelay": [
+        0,
+        1,
+        2.2
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Beyond the sofa",
+      "room": "living",
+      "view": "wide",
+      "description": "The desk row conceals a lanky infected and a slow broad walker.",
+      "enemies": [
+        {
+          "type": "thin",
+          "x": -1.7,
+          "z": -7,
+          "delay": 0,
+          "authoredDelay": 1.2,
+          "stagedEntry": false
+        },
+        {
+          "type": "shambler",
+          "x": -0.5,
+          "z": -10.6,
+          "delay": 0,
+          "authoredDelay": 6.5,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "id": "S2-02",
+      "limit": 29.5,
+      "tags": [
+        "thin",
+        "shambler"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.5146,
+            -2.0792
+          ],
+          [
+            0,
+            1.16,
+            -7.5
+          ],
+          1.12
+        ],
+        [
+          0.7,
+          [
+            0,
+            1.4427,
+            -3.1786
+          ],
+          [
+            0,
+            1.16,
+            -7.5
+          ],
+          1.12
+        ]
+      ],
+      "cameraMode": "custom",
+      "cameraInterpolation": "linear",
+      "cameraSpace": "orbit",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": true,
+      "sourceId": "R19",
+      "sourceName": "Vacant Office",
+      "area": "Living room",
+      "originalReview": {
+        "id": "R19",
+        "name": "Vacant Office",
+        "cleared": true,
+        "mode": "play",
+        "time": 6.07,
+        "shots": 7,
+        "hits": 5,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 71,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 100,
+        "cursorTravel": 803,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 6.07s"
+      },
+      "sourceDelay": [
+        0,
+        0.9,
+        2.3
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Nell at the divider",
+      "room": "living",
+      "view": "backwide",
+      "description": "A heavy infected and a fast runner approach while a survivor tries to slip past the reception area.",
+      "enemies": [
+        {
+          "type": "heavy",
+          "x": -1.3,
+          "z": -6.5,
+          "delay": 0,
+          "authoredDelay": 0.4,
+          "stagedEntry": false
+        },
+        {
+          "type": "runner",
+          "x": 2.1,
+          "z": -9,
+          "delay": 0,
+          "authoredDelay": 7.3,
+          "stagedEntry": false
+        },
+        {
+          "type": "rescue",
+          "x": 1.2,
+          "z": -11,
+          "delay": 0,
+          "victim": 0,
+          "authoredDelay": 3.8,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [
+        {
+          "sex": "f",
+          "x": 1.4,
+          "z": -8.9,
+          "body": "average",
+          "name": "Nell"
+        }
+      ],
+      "covers": [
+        {
+          "x": -1,
+          "z": -5.3,
+          "w": 1.3,
+          "h": 0.9,
+          "kind": "breakable",
+          "mat": "wood"
+        }
+      ],
+      "id": "S2-03",
+      "limit": 30.3,
+      "tags": [
+        "heavy",
+        "runner",
+        "rescue"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.4519,
+            -3.6748
+          ],
+          [
+            0,
+            1.04,
+            -8.4
+          ],
+          1.12
+        ]
+      ],
+      "cameraMode": "custom",
+      "cameraInterpolation": "linear",
+      "cameraSpace": "orbit",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": true,
+      "sourceId": "R65",
+      "sourceName": "Lost Luggage",
+      "area": "Living room",
+      "originalReview": {
+        "id": "R65",
+        "name": "Lost Luggage",
+        "cleared": true,
+        "mode": "play",
+        "time": 7.23,
+        "shots": 8,
+        "hits": 4,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 50,
+        "remaining": 0,
+        "saved": 1,
+        "lost": 0,
+        "victims": 1,
+        "health": 100,
+        "cursorTravel": 1425,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 7.23s \u00b7 1/1 saved"
+      },
+      "sourceDelay": [
+        0.1,
+        1.4,
+        0.7
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Last order",
+      "room": "dining",
+      "view": "right",
+      "description": "One infected hurls a mug while another closes in on a panicked cook.",
+      "enemies": [
+        {
+          "type": "thrower",
+          "x": 2,
+          "z": -8.5,
+          "delay": 0,
+          "item": "mug",
+          "authoredDelay": 0.7,
+          "stagedEntry": false
+        },
+        {
+          "type": "rescue",
+          "x": -1.3,
+          "z": -7.4,
+          "delay": 0,
+          "victim": 0,
+          "authoredDelay": 2.1,
+          "stagedEntry": false
+        },
+        {
+          "type": "runner",
+          "x": 0.2,
+          "z": -10,
+          "delay": 0,
+          "authoredDelay": 9.0,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [
+        {
+          "sex": "m",
+          "x": -0.8,
+          "z": -5.8,
+          "body": "broad",
+          "name": "Owen"
+        }
+      ],
+      "id": "S2-04",
+      "limit": 32.0,
+      "tags": [
+        "thrower",
+        "rescue",
+        "runner"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.84,
+            2.9
+          ],
+          [
+            0.6,
+            1.2,
+            -7
+          ],
+          1
+        ],
+        [
+          0.25,
+          [
+            0.0243,
+            1.8361,
+            2.8248
+          ],
+          [
+            0.6179,
+            1.1971,
+            -7.0358
+          ],
+          0.9968
+        ],
+        [
+          0.5,
+          [
+            0.0894,
+            1.8255,
+            2.6239
+          ],
+          [
+            0.6657,
+            1.1895,
+            -7.1315
+          ],
+          0.9882
+        ],
+        [
+          0.75,
+          [
+            0.1832,
+            1.8104,
+            2.3342
+          ],
+          [
+            0.7347,
+            1.1784,
+            -7.2694
+          ],
+          0.9758
+        ],
+        [
+          1,
+          [
+            0.2938,
+            1.7925,
+            1.9928
+          ],
+          [
+            0.816,
+            1.1654,
+            -7.432
+          ],
+          0.9611
+        ],
+        [
+          1.25,
+          [
+            0.4091,
+            1.7738,
+            1.6366
+          ],
+          [
+            0.9008,
+            1.1519,
+            -7.6016
+          ],
+          0.9459
+        ],
+        [
+          1.47,
+          [
+            -2.5465,
+            1.947,
+            0.6376
+          ],
+          [
+            0.9694,
+            1.1409,
+            -7.7389
+          ],
+          0.9335
+        ],
+        [
+          1.85,
+          [
+            -2.8024,
+            1.6128,
+            -3.3636
+          ],
+          [
+            0.9694,
+            1.1409,
+            -7.7389
+          ],
+          0.9335
+        ],
+        [
+          2.27,
+          [
+            -2.8024,
+            1.6128,
+            -3.3636
+          ],
+          [
+            0.9694,
+            1.1409,
+            -7.7389
+          ],
+          0.9335
+        ],
+        [
+          2.33,
+          [
+            -2.8095,
+            1.4509,
+            -3.3553
+          ],
+          [
+            0.9694,
+            1.1409,
+            -7.7389
+          ],
+          0.9335
+        ],
+        [
+          4.1,
+          [
+            -2.2274,
+            1.4914,
+            -2.9171
+          ],
+          [
+            0.9694,
+            1.1409,
+            -7.7389
+          ],
+          0.9335
+        ]
+      ],
+      "cameraMode": "custom",
+      "cameraInterpolation": "linear",
+      "cameraSpace": "orbit",
+      "enemyActions": [
+        {
+          "id": "A1798098385549-13",
+          "attacker": "E1",
+          "target": "player",
+          "time": 7.0,
+          "event": "damage",
+          "type": "thrower"
+        },
+        {
+          "id": "A1798098394656-14",
+          "attacker": "E1",
+          "target": "player",
+          "time": 7.95,
+          "event": "damage",
+          "type": "thrower"
+        },
+        {
+          "id": "A1798098398453-15",
+          "attacker": "E1",
+          "target": "player",
+          "time": 8.65,
+          "event": "damage",
+          "type": "thrower"
+        },
+        {
+          "id": "A1798098405511-16",
+          "attacker": "E1",
+          "target": "player",
+          "time": 10.35,
+          "event": "damage",
+          "type": "thrower"
+        },
+        {
+          "id": "A1798098409017-17",
+          "attacker": "E1",
+          "target": "player",
+          "time": 11.6,
+          "event": "damage",
+          "type": "thrower"
+        },
+        {
+          "id": "A1798098412810-18",
+          "attacker": "E1",
+          "target": "player",
+          "time": 12.95,
+          "event": "damage",
+          "type": "thrower"
+        }
+      ],
+      "notes": "",
+      "mainRoute": true,
+      "sourceId": "R05",
+      "sourceName": "Last Order",
+      "area": "Dining room",
+      "originalReview": {
+        "id": "R05",
+        "name": "Last Order",
+        "cleared": true,
+        "mode": "play",
+        "time": 7.48,
+        "shots": 8,
+        "hits": 6,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 75,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 1,
+        "victims": 1,
+        "health": 100,
+        "cursorTravel": 610,
+        "actualActions": [
+          {
+            "attacker": "E2",
+            "target": "V1",
+            "time": 2.984,
+            "event": "damage",
+            "channel": "capture"
+          }
+        ],
+        "label": "CLEARED \u00b7 7.48s \u00b7 0/1 saved"
+      },
+      "sourceDelay": [
+        0.7,
+        1,
+        2.5
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Under the table",
+      "room": "dining",
+      "view": "push",
+      "description": "A low crawler slides from the washer row while an enormous infected lumbers down the center.",
+      "enemies": [
+        {
+          "type": "crawler",
+          "x": -1.4,
+          "z": -5.8,
+          "delay": 0,
+          "authoredDelay": 1.4,
+          "stagedEntry": false
+        },
+        {
+          "type": "heavy",
+          "x": 0.6,
+          "z": -9,
+          "delay": 0,
+          "authoredDelay": 7.8,
+          "stagedEntry": false
+        },
+        {
+          "type": "shambler",
+          "x": 2.1,
+          "z": -7.4,
+          "delay": 0,
+          "authoredDelay": 4.3,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "id": "S2-05",
+      "limit": 30.8,
+      "tags": [
+        "crawler",
+        "heavy",
+        "shambler"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.81,
+            3.1
+          ],
+          [
+            0,
+            1.16,
+            -7.5
+          ],
+          1
+        ],
+        [
+          2.4,
+          [
+            0,
+            1.72,
+            0.9
+          ],
+          [
+            0,
+            1.12,
+            -8.7
+          ],
+          0.92
+        ],
+        [
+          6,
+          [
+            0,
+            1.71,
+            -0.25
+          ],
+          [
+            0,
+            1.13,
+            -9
+          ],
+          0.83
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": false,
+      "sourceId": "R07",
+      "sourceName": "Spin Cycle",
+      "area": "Dining room",
+      "originalReview": {
+        "id": "R07",
+        "name": "Spin Cycle",
+        "cleared": false,
+        "mode": "observe",
+        "time": 18,
+        "shots": 0,
+        "hits": 0,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 0,
+        "remaining": 3,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 100,
+        "cursorTravel": 0,
+        "actualActions": [
+          {
+            "attacker": "E1",
+            "target": "player",
+            "time": 6.784,
+            "event": "damage",
+            "channel": "melee"
+          },
+          {
+            "attacker": "E1",
+            "target": "player",
+            "time": 8.184,
+            "event": "damage",
+            "channel": "melee"
+          },
+          {
+            "attacker": "E1",
+            "target": "player",
+            "time": 10.234,
+            "event": "damage",
+            "channel": "melee"
+          },
+          {
+            "attacker": "E1",
+            "target": "player",
+            "time": 11.635,
+            "event": "damage",
+            "channel": "melee"
+          },
+          {
+            "attacker": "E1",
+            "target": "player",
+            "time": 13.685,
+            "event": "damage",
+            "channel": "melee"
+          },
+          {
+            "attacker": "E1",
+            "target": "player",
+            "time": 15.085,
+            "event": "damage",
+            "channel": "melee"
+          },
+          {
+            "attacker": "E1",
+            "target": "player",
+            "time": 17.135,
+            "event": "damage",
+            "channel": "melee"
+          }
+        ],
+        "label": "FAILED \u00b7 18.00s"
+      },
+      "sourceDelay": [
+        0,
+        1.2,
+        2
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Flying cutlery",
+      "room": "dining",
+      "view": "sweep",
+      "description": "An infected lobs a drink cup while a quick infected rushes out from the seat row.",
+      "enemies": [
+        {
+          "type": "thrower",
+          "x": -2.1,
+          "z": -9.5,
+          "delay": 0,
+          "item": "can",
+          "authoredDelay": 0.6,
+          "stagedEntry": false
+        },
+        {
+          "type": "runner",
+          "x": 2.3,
+          "z": -8.3,
+          "delay": 0,
+          "authoredDelay": 5.4,
+          "stagedEntry": false
+        },
+        {
+          "type": "knife",
+          "x": 0,
+          "z": -10.9,
+          "delay": 0,
+          "authoredDelay": 10.0,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "id": "S2-06",
+      "limit": 33.0,
+      "tags": [
+        "thrower",
+        "runner",
+        "knife"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            -0.4,
+            1.85,
+            2.6
+          ],
+          [
+            -0.8,
+            1.1,
+            -7.5
+          ],
+          1.04
+        ],
+        [
+          2.8,
+          [
+            0.7,
+            1.73,
+            0.75
+          ],
+          [
+            1.15,
+            1.12,
+            -8.5
+          ],
+          0.93
+        ],
+        [
+          5.8,
+          [
+            -0.62,
+            1.73,
+            0.08
+          ],
+          [
+            -0.9,
+            1.1,
+            -9
+          ],
+          0.88
+        ],
+        [
+          9,
+          [
+            0,
+            1.7,
+            -0.12
+          ],
+          [
+            0,
+            1.12,
+            -10
+          ],
+          0.84
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": false,
+      "sourceId": "R38",
+      "sourceName": "Intermission",
+      "area": "Dining room",
+      "originalReview": {
+        "id": "R38",
+        "name": "Intermission",
+        "cleared": true,
+        "mode": "play",
+        "time": 7.62,
+        "shots": 6,
+        "hits": 6,
+        "sceneryHits": 1,
+        "sceneryBroken": 0,
+        "accuracy": 100,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 100,
+        "cursorTravel": 957,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 7.62s"
+      },
+      "sourceDelay": [
+        0.4,
+        1.3,
+        2.4
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Dish pit",
+      "room": "kitchen",
+      "view": "cross",
+      "description": "Two civilians are caught in a kitchen scramble while a tray sails over the counter.",
+      "enemies": [
+        {
+          "type": "rescue",
+          "x": -1.7,
+          "z": -8.1,
+          "delay": 0,
+          "victim": 0,
+          "authoredDelay": 0.3,
+          "stagedEntry": false
+        },
+        {
+          "type": "rescue",
+          "x": 1.5,
+          "z": -8.7,
+          "delay": 0,
+          "victim": 1,
+          "authoredDelay": 2.7,
+          "stagedEntry": false
+        },
+        {
+          "type": "thrower",
+          "x": 0.5,
+          "z": -10,
+          "delay": 0,
+          "item": "tray",
+          "authoredDelay": 5.6,
+          "stagedEntry": false
+        },
+        {
+          "type": "crawler",
+          "x": -0.5,
+          "z": -5.5,
+          "delay": 0,
+          "authoredDelay": 10.2,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [
+        {
+          "sex": "f",
+          "x": -1.3,
+          "z": -6.6,
+          "body": "curvy",
+          "name": "Jana"
+        },
+        {
+          "sex": "m",
+          "x": 1.5,
+          "z": -7.2,
+          "body": "broad",
+          "name": "Sol"
+        }
+      ],
+      "covers": [
+        {
+          "x": 0,
+          "z": -6.4,
+          "w": 1.4,
+          "h": 0.85,
+          "kind": "breakable",
+          "mat": "metal"
+        }
+      ],
+      "id": "S2-07",
+      "limit": 33.2,
+      "tags": [
+        "rescue",
+        "thrower",
+        "crawler"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.686,
+            0.9502
+          ],
+          [
+            0,
+            1.12,
+            -7.5
+          ],
+          1.06
+        ],
+        [
+          0.05,
+          [
+            0,
+            1.686,
+            0.9502
+          ],
+          [
+            0,
+            1.12,
+            -7.5
+          ],
+          1.06
+        ],
+        [
+          0.4,
+          [
+            -1.9022,
+            1.3298,
+            -2.1197
+          ],
+          [
+            -1.9022,
+            0.9702,
+            -7.49
+          ],
+          1.06
+        ]
+      ],
+      "cameraMode": "custom",
+      "cameraInterpolation": "linear",
+      "cameraSpace": "orbit",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": true,
+      "sourceId": "R64",
+      "sourceName": "Dish Pit",
+      "area": "Kitchen",
+      "originalReview": {
+        "id": "R64",
+        "name": "Dish Pit",
+        "cleared": true,
+        "mode": "play",
+        "time": 7.55,
+        "shots": 8,
+        "hits": 5,
+        "sceneryHits": 1,
+        "sceneryBroken": 0,
+        "accuracy": 63,
+        "remaining": 0,
+        "saved": 2,
+        "lost": 0,
+        "victims": 2,
+        "health": 100,
+        "cursorTravel": 1212,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 7.55s \u00b7 2/2 saved"
+      },
+      "sourceDelay": [
+        0.3,
+        1.1,
+        0.6,
+        2
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Flying crockery",
+      "room": "kitchen",
+      "view": "sweep",
+      "description": "A pair of throwers lob kitchen objects at staggered intervals, with a walker between them.",
+      "enemies": [
+        {
+          "type": "thrower",
+          "x": -2.2,
+          "z": -8,
+          "delay": 0,
+          "item": "mug",
+          "authoredDelay": 0.8,
+          "stagedEntry": false
+        },
+        {
+          "type": "thrower",
+          "x": 2.2,
+          "z": -9,
+          "delay": 0,
+          "item": "tray",
+          "authoredDelay": 6.4,
+          "stagedEntry": false
+        },
+        {
+          "type": "shambler",
+          "x": 0.3,
+          "z": -10.5,
+          "delay": 0,
+          "authoredDelay": 10.7,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "id": "S2-08",
+      "limit": 33.7,
+      "tags": [
+        "thrower",
+        "shambler"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            -0.4,
+            1.85,
+            2.6
+          ],
+          [
+            -0.8,
+            1.1,
+            -7.5
+          ],
+          1.04
+        ],
+        [
+          2.8,
+          [
+            0.7,
+            1.73,
+            0.75
+          ],
+          [
+            1.15,
+            1.12,
+            -8.5
+          ],
+          0.93
+        ],
+        [
+          5.8,
+          [
+            -0.62,
+            1.73,
+            0.08
+          ],
+          [
+            -0.9,
+            1.1,
+            -9
+          ],
+          0.88
+        ],
+        [
+          9,
+          [
+            0,
+            1.7,
+            -0.12
+          ],
+          [
+            0,
+            1.12,
+            -10
+          ],
+          0.84
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": false,
+      "sourceId": "R29",
+      "sourceName": "Flying Crockery",
+      "area": "Kitchen",
+      "originalReview": {
+        "id": "R29",
+        "name": "Flying Crockery",
+        "cleared": true,
+        "mode": "play",
+        "time": 7.73,
+        "shots": 15,
+        "hits": 4,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 27,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 100,
+        "cursorTravel": 1063,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 7.73s"
+      },
+      "sourceDelay": [
+        0.2,
+        1.4,
+        2.3
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Kitchen panic",
+      "room": "kitchen",
+      "view": "wide",
+      "description": "Two staff members scream for help as separate infected close toward them.",
+      "enemies": [
+        {
+          "type": "rescue",
+          "x": -2.4,
+          "z": -9,
+          "delay": 0,
+          "victim": 0,
+          "authoredDelay": 0.5,
+          "stagedEntry": false
+        },
+        {
+          "type": "rescue",
+          "x": 2.4,
+          "z": -9.3,
+          "delay": 0,
+          "victim": 1,
+          "authoredDelay": 3.7,
+          "stagedEntry": false
+        },
+        {
+          "type": "knife",
+          "x": 0,
+          "z": -11,
+          "delay": 0,
+          "authoredDelay": 8,
+          "stagedEntry": false
+        },
+        {
+          "type": "crawler",
+          "x": -1.7,
+          "z": -8.7,
+          "delay": 0,
+          "authoredDelay": 12,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [
+        {
+          "sex": "m",
+          "x": -1.7,
+          "z": -7.1,
+          "body": "heavy",
+          "name": "Rafi"
+        },
+        {
+          "sex": "f",
+          "x": 1.6,
+          "z": -7.2,
+          "body": "average",
+          "name": "Tess"
+        }
+      ],
+      "id": "S2-09",
+      "limit": 35,
+      "tags": [
+        "rescue",
+        "knife",
+        "crawler"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0.236,
+            1.3033,
+            -3.7995
+          ],
+          [
+            0,
+            0.78,
+            -8.0
+          ],
+          1.12
+        ]
+      ],
+      "cameraMode": "custom",
+      "cameraInterpolation": "linear",
+      "cameraSpace": "orbit",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": false,
+      "sourceId": "R30",
+      "sourceName": "Kitchen Panic",
+      "area": "Kitchen",
+      "originalReview": {
+        "id": "R30",
+        "name": "Kitchen Panic",
+        "cleared": true,
+        "mode": "play",
+        "time": 6.72,
+        "shots": 12,
+        "hits": 6,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 50,
+        "remaining": 0,
+        "saved": 2,
+        "lost": 0,
+        "victims": 2,
+        "health": 100,
+        "cursorTravel": 1325,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 6.72s \u00b7 2/2 saved"
+      },
+      "sourceDelay": [
+        0.4,
+        1.2,
+        2.7,
+        3.3
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage",
+      "cameraRevision": "Kitchen camera pulled back five feet; ground-level crawler flank."
+    },
+    {
+      "name": "A sound in the hall",
+      "room": "hall",
+      "view": "low",
+      "description": "A low infected lurks among the partitions while a tall, crooked walker looms at the back.",
+      "enemies": [
+        {
+          "type": "crawler",
+          "x": 1.1,
+          "z": -6.8,
+          "delay": 0,
+          "concealed": true,
+          "ambush": true,
+          "authoredDelay": 1.2,
+          "stagedEntry": false
+        },
+        {
+          "type": "thin",
+          "x": -1.5,
+          "z": -8.6,
+          "delay": 0,
+          "authoredDelay": 5.8,
+          "stagedEntry": false
+        },
+        {
+          "type": "runner",
+          "x": 0.3,
+          "z": -10.5,
+          "delay": 0,
+          "authoredDelay": 10.5,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "id": "S2-10",
+      "limit": 33.5,
+      "tags": [
+        "crawler",
+        "thin",
+        "runner"
+      ],
+      "breakableShots": 3,
+      "covers": [
+        {
+          "x": 0.913,
+          "z": -4.449999999999999,
+          "w": 1.08,
+          "h": 1.78,
+          "kind": "occluder"
+        }
+      ],
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.82,
+            2.8
+          ],
+          [
+            0,
+            0.95,
+            -7.1
+          ],
+          1.05
+        ],
+        [
+          2.8,
+          [
+            -0.35,
+            1.55,
+            0.9
+          ],
+          [
+            -0.3,
+            0.8,
+            -8.5
+          ],
+          0.92
+        ],
+        [
+          6,
+          [
+            0.35,
+            1.68,
+            0.1
+          ],
+          [
+            0.4,
+            1.1,
+            -9
+          ],
+          0.86
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": true,
+      "sourceId": "R25",
+      "sourceName": "Washroom Echo",
+      "area": "Hallway",
+      "originalReview": {
+        "id": "R25",
+        "name": "Washroom Echo",
+        "cleared": true,
+        "mode": "play",
+        "time": 7.22,
+        "shots": 14,
+        "hits": 8,
+        "sceneryHits": 3,
+        "sceneryBroken": 1,
+        "accuracy": 57,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 100,
+        "cursorTravel": 1242,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 7.22s"
+      },
+      "sourceDelay": [
+        1.65,
+        0.9,
+        2.6
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Flying debris",
+      "room": "hall",
+      "view": "push",
+      "description": "A slow thrower hurls a file box; a knife infected and low crawler arrive in succession.",
+      "enemies": [
+        {
+          "type": "thrower",
+          "x": -2,
+          "z": -9.6,
+          "delay": 0,
+          "item": "box",
+          "authoredDelay": 0.7,
+          "stagedEntry": false
+        },
+        {
+          "type": "knife",
+          "x": 2,
+          "z": -8.6,
+          "delay": 0,
+          "authoredDelay": 5.3,
+          "stagedEntry": false
+        },
+        {
+          "type": "crawler",
+          "x": 0,
+          "z": -10.8,
+          "delay": 0,
+          "authoredDelay": 10.4,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "id": "S2-11",
+      "limit": 33.4,
+      "tags": [
+        "thrower",
+        "knife",
+        "crawler"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.81,
+            3.1
+          ],
+          [
+            0,
+            1.16,
+            -7.5
+          ],
+          1
+        ],
+        [
+          2.4,
+          [
+            0,
+            1.72,
+            0.9
+          ],
+          [
+            0,
+            1.12,
+            -8.7
+          ],
+          0.92
+        ],
+        [
+          6,
+          [
+            0,
+            1.71,
+            -0.25
+          ],
+          [
+            0,
+            1.13,
+            -9
+          ],
+          0.83
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": false,
+      "sourceId": "R44",
+      "sourceName": "Missing Files",
+      "area": "Hallway",
+      "originalReview": {
+        "id": "R44",
+        "name": "Missing Files",
+        "cleared": true,
+        "mode": "play",
+        "time": 8.67,
+        "shots": 12,
+        "hits": 7,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 58,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 100,
+        "cursorTravel": 1174,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 8.67s"
+      },
+      "sourceDelay": [
+        0.2,
+        0.8,
+        2.4
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Room 209",
+      "room": "bedroom",
+      "view": "right",
+      "description": "A woman is pinned between a bedside table and two infected.",
+      "enemies": [
+        {
+          "type": "rescue",
+          "x": 0.2,
+          "z": -7.2,
+          "delay": 0,
+          "victim": 0,
+          "authoredDelay": 0.8,
+          "stagedEntry": false
+        },
+        {
+          "type": "rescue",
+          "x": 2.7,
+          "z": -6.7,
+          "delay": 0,
+          "victim": 0,
+          "authoredDelay": 3.9,
+          "stagedEntry": false
+        },
+        {
+          "type": "heavy",
+          "x": -2.5,
+          "z": -9,
+          "delay": 0,
+          "authoredDelay": 10.2,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [
+        {
+          "sex": "f",
+          "x": 1.1,
+          "z": -6.1,
+          "body": "curvy",
+          "name": "Nina",
+          "hiding": true
+        }
+      ],
+      "id": "S2-12",
+      "limit": 33.2,
+      "tags": [
+        "rescue",
+        "heavy"
+      ],
+      "breakableShots": 3,
+      "covers": [
+        {
+          "x": 0.924,
+          "z": -4.05,
+          "w": 1.05,
+          "h": 1.63,
+          "kind": "shelter"
+        }
+      ],
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.84,
+            2.9
+          ],
+          [
+            0.6,
+            1.2,
+            -7
+          ],
+          1
+        ],
+        [
+          2.2,
+          [
+            0.68,
+            1.73,
+            0.8
+          ],
+          [
+            1.1,
+            1.12,
+            -8
+          ],
+          0.91
+        ],
+        [
+          5.4,
+          [
+            -0.48,
+            1.73,
+            0.05
+          ],
+          [
+            -0.7,
+            1.12,
+            -9
+          ],
+          0.83
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [
+        {
+          "id": "A1798098090611-11",
+          "attacker": "E1",
+          "target": "V1",
+          "time": 5.45,
+          "event": "damage",
+          "type": "rescue"
+        },
+        {
+          "id": "A1798098108420-12",
+          "attacker": "E1",
+          "target": "V1",
+          "time": 9.27,
+          "event": "damage",
+          "type": "rescue"
+        }
+      ],
+      "notes": "",
+      "mainRoute": true,
+      "sourceId": "R02",
+      "sourceName": "Room 209",
+      "area": "Bedroom",
+      "originalReview": {
+        "id": "R02",
+        "name": "Room 209",
+        "cleared": true,
+        "mode": "play",
+        "time": 15.6,
+        "shots": 14,
+        "hits": 9,
+        "sceneryHits": 4,
+        "sceneryBroken": 1,
+        "accuracy": 64,
+        "remaining": 0,
+        "saved": 1,
+        "lost": 0,
+        "victims": 1,
+        "health": 100,
+        "cursorTravel": 2338,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 15.60s \u00b7 1/1 saved"
+      },
+      "sourceDelay": [
+        0.8,
+        1.9,
+        2.7
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Behind the bed",
+      "room": "bedroom",
+      "view": "right",
+      "description": "A frightened warehouse worker has one pursuer behind them and another closing from the side.",
+      "enemies": [
+        {
+          "type": "rescue",
+          "x": 2.2,
+          "z": -9,
+          "delay": 0,
+          "victim": 0,
+          "authoredDelay": 0.5,
+          "stagedEntry": false
+        },
+        {
+          "type": "rescue",
+          "x": -0.3,
+          "z": -8.1,
+          "delay": 0,
+          "victim": 0,
+          "authoredDelay": 4.5,
+          "stagedEntry": false
+        },
+        {
+          "type": "knife",
+          "x": -2.3,
+          "z": -11,
+          "delay": 0,
+          "authoredDelay": 10.1,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [
+        {
+          "sex": "f",
+          "x": 1.2,
+          "z": -6.8,
+          "body": "broad",
+          "name": "Sasha",
+          "hiding": true
+        }
+      ],
+      "id": "S2-13",
+      "limit": 33.1,
+      "tags": [
+        "rescue",
+        "knife"
+      ],
+      "breakableShots": 3,
+      "covers": [
+        {
+          "x": 1.008,
+          "z": -4.75,
+          "w": 1.05,
+          "h": 1.63,
+          "kind": "shelter"
+        }
+      ],
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            -0.0375,
+            1.29,
+            -3.038
+          ],
+          [
+            0.6,
+            1.2,
+            -7
+          ],
+          1
+        ]
+      ],
+      "cameraMode": "custom",
+      "cameraInterpolation": "linear",
+      "cameraSpace": "orbit",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": false,
+      "sourceId": "R24",
+      "sourceName": "Inventory Error",
+      "area": "Bedroom",
+      "originalReview": {
+        "id": "R24",
+        "name": "Inventory Error",
+        "cleared": true,
+        "mode": "play",
+        "time": 7.35,
+        "shots": 8,
+        "hits": 4,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 50,
+        "remaining": 0,
+        "saved": 1,
+        "lost": 0,
+        "victims": 1,
+        "health": 100,
+        "cursorTravel": 867,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 7.35s \u00b7 1/1 saved"
+      },
+      "sourceDelay": [
+        0.1,
+        1.2,
+        2.9
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Paperweight",
+      "room": "homeoffice",
+      "view": "left",
+      "description": "A thrower makes a distraction while a knife infected approaches along the desk row.",
+      "enemies": [
+        {
+          "type": "thrower",
+          "x": -2.1,
+          "z": -8,
+          "delay": 0,
+          "item": "box",
+          "authoredDelay": 0.8,
+          "stagedEntry": false
+        },
+        {
+          "type": "knife",
+          "x": 2.2,
+          "z": -9.3,
+          "delay": 0,
+          "authoredDelay": 5.8,
+          "stagedEntry": false
+        },
+        {
+          "type": "runner",
+          "x": -0.2,
+          "z": -11,
+          "delay": 0,
+          "authoredDelay": 11.8,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "id": "S2-14",
+      "limit": 34.8,
+      "tags": [
+        "thrower",
+        "knife",
+        "runner"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.84,
+            2.9
+          ],
+          [
+            -0.6,
+            1.2,
+            -7
+          ],
+          1
+        ],
+        [
+          2.2,
+          [
+            -0.68,
+            1.73,
+            0.8
+          ],
+          [
+            -1.1,
+            1.12,
+            -8
+          ],
+          0.91
+        ],
+        [
+          5.4,
+          [
+            0.48,
+            1.73,
+            0.05
+          ],
+          [
+            0.7,
+            1.12,
+            -9
+          ],
+          0.83
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": true,
+      "sourceId": "R20",
+      "sourceName": "Paperweight",
+      "area": "Home office",
+      "originalReview": {
+        "id": "R20",
+        "name": "Paperweight",
+        "cleared": true,
+        "mode": "play",
+        "time": 7.43,
+        "shots": 11,
+        "hits": 6,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 55,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 100,
+        "cursorTravel": 1732,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 7.43s"
+      },
+      "sourceDelay": [
+        0.5,
+        1.4,
+        2.6
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Help desk",
+      "room": "homeoffice",
+      "view": "push",
+      "description": "A panicked clerk is surrounded by two infected with different approach speeds.",
+      "enemies": [
+        {
+          "type": "rescue",
+          "x": -2.2,
+          "z": -9,
+          "delay": 0,
+          "victim": 0,
+          "authoredDelay": 0.6,
+          "stagedEntry": false
+        },
+        {
+          "type": "rescue",
+          "x": 1,
+          "z": -8.8,
+          "delay": 0,
+          "victim": 0,
+          "body": "thin",
+          "authoredDelay": 4.8,
+          "stagedEntry": false
+        },
+        {
+          "type": "crawler",
+          "x": 2.2,
+          "z": -10,
+          "delay": 0,
+          "authoredDelay": 10.5,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [
+        {
+          "sex": "f",
+          "x": -0.8,
+          "z": -6.9,
+          "body": "curvy",
+          "name": "Lena"
+        }
+      ],
+      "id": "S2-15",
+      "limit": 33.5,
+      "tags": [
+        "rescue",
+        "crawler"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.4834,
+            -2.2256
+          ],
+          [
+            0,
+            1.16,
+            -7.5
+          ],
+          1
+        ],
+        [
+          0.8,
+          [
+            -0.9531,
+            1.2951,
+            -4.2827
+          ],
+          [
+            0,
+            1.16,
+            -7.5
+          ],
+          1
+        ]
+      ],
+      "cameraMode": "custom",
+      "cameraInterpolation": "linear",
+      "cameraSpace": "orbit",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": false,
+      "sourceId": "R21",
+      "sourceName": "Help Desk",
+      "area": "Home office",
+      "originalReview": {
+        "id": "R21",
+        "name": "Help Desk",
+        "cleared": true,
+        "mode": "play",
+        "time": 5.78,
+        "shots": 7,
+        "hits": 3,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 43,
+        "remaining": 0,
+        "saved": 1,
+        "lost": 0,
+        "victims": 1,
+        "health": 100,
+        "cursorTravel": 850,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 5.78s \u00b7 1/1 saved"
+      },
+      "sourceDelay": [
+        0.2,
+        1.4,
+        2.2
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Desk drawer",
+      "room": "homeoffice",
+      "view": "sweep",
+      "description": "A brief false peek precedes the first shot. A second figure appears farther inside.",
+      "enemies": [
+        {
+          "type": "gunner",
+          "x": -1,
+          "z": -7,
+          "delay": 0,
+          "coverIndex": 0,
+          "side": -1,
+          "pace": "fake",
+          "authoredDelay": 2.3,
+          "stagedEntry": false
+        },
+        {
+          "type": "gunner",
+          "x": 1.35,
+          "z": -9.2,
+          "delay": 0,
+          "coverIndex": 1,
+          "side": 1,
+          "pace": "quick",
+          "authoredDelay": 8.7,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "covers": [
+        {
+          "x": -0.9,
+          "z": -5.7,
+          "w": 1.35,
+          "h": 1.92,
+          "kind": "breakable",
+          "mat": "wood"
+        },
+        {
+          "x": 1.18,
+          "z": -7.9,
+          "w": 1.33,
+          "h": 1.95,
+          "kind": "breakable",
+          "mat": "wood"
+        }
+      ],
+      "id": "S2-16",
+      "limit": 31.7,
+      "tags": [
+        "gunner"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            -0.4,
+            1.85,
+            2.6
+          ],
+          [
+            -0.8,
+            1.1,
+            -7.5
+          ],
+          1.04
+        ],
+        [
+          2.8,
+          [
+            0.7,
+            1.73,
+            0.75
+          ],
+          [
+            1.15,
+            1.12,
+            -8.5
+          ],
+          0.93
+        ],
+        [
+          5.8,
+          [
+            -0.62,
+            1.73,
+            0.08
+          ],
+          [
+            -0.9,
+            1.1,
+            -9
+          ],
+          0.88
+        ],
+        [
+          9,
+          [
+            0,
+            1.7,
+            -0.12
+          ],
+          [
+            0,
+            1.12,
+            -10
+          ],
+          0.84
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": true,
+      "sourceId": "R88",
+      "sourceName": "Desk Drawer",
+      "area": "Home office",
+      "originalReview": {
+        "id": "R88",
+        "name": "Desk Drawer",
+        "cleared": true,
+        "mode": "play",
+        "time": 8.78,
+        "shots": 10,
+        "hits": 5,
+        "sceneryHits": 1,
+        "sceneryBroken": 0,
+        "accuracy": 50,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 88,
+        "cursorTravel": 988,
+        "actualActions": [
+          {
+            "attacker": "E2",
+            "target": "player",
+            "time": 3.7,
+            "event": "damage",
+            "channel": "arcade-shot"
+          }
+        ],
+        "label": "CLEARED \u00b7 8.78s"
+      },
+      "sourceDelay": [
+        1.1,
+        2.1
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage",
+      "afterClearCutscene": "cinematics/evilgenuisgotthedata.mp4"
+    },
+    {
+      "name": "Down the steps",
+      "room": "stairs",
+      "view": "elevated",
+      "description": "The camera descends a short ramp into a low utility space; two infected wait below.",
+      "enemies": [
+        {
+          "type": "heavy",
+          "x": -0.9,
+          "z": -7.3,
+          "delay": 0,
+          "authoredDelay": 0.3,
+          "stagedEntry": false
+        },
+        {
+          "type": "crawler",
+          "x": 1.6,
+          "z": -5.9,
+          "delay": 0,
+          "authoredDelay": 5.9,
+          "stagedEntry": false
+        },
+        {
+          "type": "knife",
+          "x": -2.2,
+          "z": -9.6,
+          "delay": 0,
+          "authoredDelay": 10.5,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "id": "S2-17",
+      "limit": 33.5,
+      "tags": [
+        "heavy",
+        "crawler",
+        "knife"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            2.35,
+            3.2
+          ],
+          [
+            0,
+            1,
+            -7.2
+          ],
+          1.05
+        ],
+        [
+          2.7,
+          [
+            0.42,
+            1.85,
+            1
+          ],
+          [
+            0.4,
+            1.1,
+            -8.4
+          ],
+          0.96
+        ],
+        [
+          6,
+          [
+            -0.2,
+            1.72,
+            0.05
+          ],
+          [
+            -0.3,
+            1.1,
+            -9.3
+          ],
+          0.86
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": true,
+      "sourceId": "R34",
+      "sourceName": "Down the Steps",
+      "area": "Stairwell",
+      "originalReview": {
+        "id": "R34",
+        "name": "Down the Steps",
+        "cleared": true,
+        "mode": "play",
+        "time": 5.23,
+        "shots": 7,
+        "hits": 4,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 57,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 100,
+        "cursorTravel": 661,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 5.23s"
+      },
+      "sourceDelay": [
+        0,
+        0.9,
+        2.3
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Power failure",
+      "room": "stairs",
+      "view": "low",
+      "description": "An infected throws debris from the generator bank, a crawler approaches in intermittent light.",
+      "enemies": [
+        {
+          "type": "thrower",
+          "x": 2,
+          "z": -8.8,
+          "delay": 0,
+          "item": "tool",
+          "authoredDelay": 0.8,
+          "stagedEntry": false
+        },
+        {
+          "type": "crawler",
+          "x": -1.6,
+          "z": -7.6,
+          "delay": 0,
+          "authoredDelay": 6.0,
+          "stagedEntry": false
+        },
+        {
+          "type": "runner",
+          "x": 0.4,
+          "z": -11,
+          "delay": 0,
+          "authoredDelay": 11.9,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "light": "flicker",
+      "id": "S2-18",
+      "limit": 34.9,
+      "tags": [
+        "thrower",
+        "crawler",
+        "runner"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.82,
+            2.8
+          ],
+          [
+            0,
+            0.95,
+            -7.1
+          ],
+          1.05
+        ],
+        [
+          2.8,
+          [
+            -0.35,
+            1.55,
+            0.9
+          ],
+          [
+            -0.3,
+            0.8,
+            -8.5
+          ],
+          0.92
+        ],
+        [
+          6,
+          [
+            0.35,
+            1.68,
+            0.1
+          ],
+          [
+            0.4,
+            1.1,
+            -9
+          ],
+          0.86
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": false,
+      "sourceId": "R35",
+      "sourceName": "Power Failure",
+      "area": "Stairwell",
+      "originalReview": {
+        "id": "R35",
+        "name": "Power Failure",
+        "cleared": true,
+        "mode": "play",
+        "time": 8.68,
+        "shots": 16,
+        "hits": 6,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 38,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 100,
+        "cursorTravel": 993,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 8.68s"
+      },
+      "sourceDelay": [
+        0.5,
+        1,
+        2.5
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "The first return fire",
+      "room": "stairs",
+      "view": "closeleft",
+      "description": "One armed figure makes a short peek from a divider; an infected wanders into the open.",
+      "enemies": [
+        {
+          "type": "gunner",
+          "x": 0.7,
+          "z": -7.7,
+          "delay": 0,
+          "coverIndex": 0,
+          "side": -1,
+          "pace": "fake",
+          "authoredDelay": 6.4,
+          "stagedEntry": false
+        },
+        {
+          "type": "shambler",
+          "x": -1.75,
+          "z": -8.8,
+          "delay": 0,
+          "authoredDelay": 1.0,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "covers": [
+        {
+          "x": 0.55,
+          "z": -6.35,
+          "w": 1.45,
+          "h": 1.9,
+          "kind": "breakable",
+          "mat": "wood"
+        }
+      ],
+      "id": "S2-19",
+      "limit": 29.4,
+      "tags": [
+        "gunner",
+        "shambler"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            -0.7,
+            1.77,
+            2.5
+          ],
+          [
+            -0.55,
+            1.1,
+            -6.6
+          ],
+          1.07
+        ],
+        [
+          2.1,
+          [
+            -0.92,
+            1.67,
+            0.55
+          ],
+          [
+            -0.8,
+            1,
+            -7.2
+          ],
+          0.88
+        ],
+        [
+          5.4,
+          [
+            0.28,
+            1.72,
+            -0.15
+          ],
+          [
+            0.45,
+            1.12,
+            -8.9
+          ],
+          0.92
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": true,
+      "sourceId": "R82",
+      "sourceName": "Room Service",
+      "area": "Stairwell",
+      "originalReview": {
+        "id": "R82",
+        "name": "Room Service",
+        "cleared": true,
+        "mode": "play",
+        "time": 3.2,
+        "shots": 6,
+        "hits": 3,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 50,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 100,
+        "cursorTravel": 564,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 3.20s"
+      },
+      "sourceDelay": [
+        1.25,
+        0.25
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Overflow",
+      "room": "store",
+      "view": "push",
+      "description": "Long shelves hold a close crawler, a heavy infected and a fast-moving shadow.",
+      "enemies": [
+        {
+          "type": "crawler",
+          "x": 0,
+          "z": -5,
+          "delay": 0,
+          "authoredDelay": 0.6,
+          "stagedEntry": false
+        },
+        {
+          "type": "heavy",
+          "x": -2.2,
+          "z": -9.8,
+          "delay": 0,
+          "authoredDelay": 6.1,
+          "stagedEntry": false
+        },
+        {
+          "type": "runner",
+          "x": 2,
+          "z": -9.2,
+          "delay": 0,
+          "authoredDelay": 10.8,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "id": "S2-20",
+      "limit": 33.8,
+      "tags": [
+        "crawler",
+        "heavy",
+        "runner"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.5731,
+            -0.7636
+          ],
+          [
+            0,
+            1.16,
+            -7.5
+          ],
+          1
+        ]
+      ],
+      "cameraMode": "custom",
+      "cameraInterpolation": "linear",
+      "cameraSpace": "orbit",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": true,
+      "sourceId": "R22",
+      "sourceName": "Overflow",
+      "area": "Storage",
+      "originalReview": {
+        "id": "R22",
+        "name": "Overflow",
+        "cleared": true,
+        "mode": "play",
+        "time": 6.1,
+        "shots": 6,
+        "hits": 4,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 67,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 100,
+        "cursorTravel": 972,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 6.10s"
+      },
+      "sourceDelay": [
+        0,
+        1.1,
+        2.5
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "High shelf",
+      "room": "store",
+      "view": "sweep",
+      "description": "Two infected alternate throwing loose boxes from different sides.",
+      "enemies": [
+        {
+          "type": "thrower",
+          "x": -2.2,
+          "z": -9,
+          "delay": 0,
+          "item": "box",
+          "authoredDelay": 1.0,
+          "stagedEntry": false
+        },
+        {
+          "type": "thrower",
+          "x": 2.2,
+          "z": -10,
+          "delay": 0,
+          "item": "can",
+          "authoredDelay": 6.3,
+          "stagedEntry": false
+        },
+        {
+          "type": "thin",
+          "x": 0.3,
+          "z": -11,
+          "delay": 0,
+          "authoredDelay": 11.8,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "id": "S2-21",
+      "limit": 34.8,
+      "tags": [
+        "thrower",
+        "thin"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            -0.6974,
+            1.2926,
+            -4.9078
+          ],
+          [
+            -0.8,
+            1.1,
+            -7.5
+          ],
+          1.04
+        ]
+      ],
+      "cameraMode": "custom",
+      "cameraInterpolation": "linear",
+      "cameraSpace": "orbit",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": false,
+      "sourceId": "R23",
+      "sourceName": "High Shelf",
+      "area": "Storage",
+      "originalReview": {
+        "id": "R23",
+        "name": "High Shelf",
+        "cleared": true,
+        "mode": "play",
+        "time": 6.07,
+        "shots": 10,
+        "hits": 6,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 60,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 100,
+        "cursorTravel": 964,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 6.07s"
+      },
+      "sourceDelay": [
+        0.2,
+        1.2,
+        3
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "The service hatch",
+      "room": "store",
+      "view": "elevated",
+      "description": "An armed figure pops up over a low cabinet while a second makes a short false peek behind a panel.",
+      "enemies": [
+        {
+          "type": "gunner",
+          "x": -1.2,
+          "z": -7.3,
+          "delay": 0,
+          "coverIndex": 0,
+          "side": 1,
+          "pace": "pop",
+          "authoredDelay": 0.7,
+          "stagedEntry": false
+        },
+        {
+          "type": "gunner",
+          "x": 1.4,
+          "z": -9.7,
+          "delay": 0,
+          "coverIndex": 1,
+          "side": -1,
+          "pace": "fake",
+          "authoredDelay": 8.8,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "covers": [
+        {
+          "x": -1.1,
+          "z": -5.95,
+          "w": 1.45,
+          "h": 1.23,
+          "kind": "breakable",
+          "mat": "wood"
+        },
+        {
+          "x": 1.26,
+          "z": -8.35,
+          "w": 1.5,
+          "h": 1.93,
+          "kind": "breakable",
+          "mat": "wood"
+        }
+      ],
+      "id": "S2-22",
+      "limit": 31.8,
+      "tags": [
+        "gunner"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            2.35,
+            3.2
+          ],
+          [
+            0,
+            1,
+            -7.2
+          ],
+          1.05
+        ],
+        [
+          2.7,
+          [
+            0.42,
+            1.85,
+            1
+          ],
+          [
+            0.4,
+            1.1,
+            -8.4
+          ],
+          0.96
+        ],
+        [
+          6,
+          [
+            -0.2,
+            1.72,
+            0.05
+          ],
+          [
+            -0.3,
+            1.1,
+            -9.3
+          ],
+          0.86
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": false,
+      "sourceId": "R98",
+      "sourceName": "The Service Hatch",
+      "area": "Storage",
+      "originalReview": {
+        "id": "R98",
+        "name": "The Service Hatch",
+        "cleared": true,
+        "mode": "play",
+        "time": 5.45,
+        "shots": 9,
+        "hits": 7,
+        "sceneryHits": 3,
+        "sceneryBroken": 1,
+        "accuracy": 78,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 88,
+        "cursorTravel": 567,
+        "actualActions": [
+          {
+            "attacker": "E1",
+            "target": "player",
+            "time": 2.084,
+            "event": "damage",
+            "channel": "arcade-shot"
+          }
+        ],
+        "label": "CLEARED \u00b7 5.45s"
+      },
+      "sourceDelay": [
+        0.5,
+        1.9
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Service technician",
+      "room": "utility2",
+      "view": "left",
+      "description": "A technician is trapped by a lanky infected; a heavy zombie closes slowly behind them.",
+      "enemies": [
+        {
+          "type": "rescue",
+          "x": -2.2,
+          "z": -9,
+          "delay": 0,
+          "victim": 0,
+          "body": "thin",
+          "authoredDelay": 0.3,
+          "stagedEntry": false
+        },
+        {
+          "type": "heavy",
+          "x": 0.7,
+          "z": -10.1,
+          "delay": 0,
+          "authoredDelay": 6.2,
+          "stagedEntry": false
+        },
+        {
+          "type": "thrower",
+          "x": 2,
+          "z": -10,
+          "delay": 0,
+          "item": "can",
+          "authoredDelay": 10.7,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [
+        {
+          "sex": "m",
+          "x": -1.4,
+          "z": -6.7,
+          "body": "broad",
+          "name": "Dale"
+        }
+      ],
+      "id": "S2-23",
+      "limit": 33.7,
+      "tags": [
+        "rescue",
+        "heavy",
+        "thrower"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            -2.0051,
+            2.3315,
+            -2.9432
+          ],
+          [
+            -0.6,
+            1.2,
+            -7
+          ],
+          1
+        ]
+      ],
+      "cameraMode": "custom",
+      "cameraInterpolation": "linear",
+      "cameraSpace": "orbit",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": true,
+      "sourceId": "R36",
+      "sourceName": "Service Technician",
+      "area": "Utility room",
+      "originalReview": {
+        "id": "R36",
+        "name": "Service Technician",
+        "cleared": true,
+        "mode": "play",
+        "time": 6.88,
+        "shots": 16,
+        "hits": 7,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 44,
+        "remaining": 0,
+        "saved": 1,
+        "lost": 0,
+        "victims": 1,
+        "health": 100,
+        "cursorTravel": 913,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 6.88s \u00b7 1/1 saved"
+      },
+      "sourceDelay": [
+        0.3,
+        1.2,
+        2.6
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage",
+      "cameraRevision": "Elevated camera pulled back five feet."
+    },
+    {
+      "name": "Electric shadows",
+      "room": "utility2",
+      "view": "right",
+      "description": "A gunman appears beside a frosted crate as an unusually heavy infected lumbers toward the doorway.",
+      "enemies": [
+        {
+          "type": "gunner",
+          "x": -1.3,
+          "z": -8.7,
+          "delay": 0,
+          "coverIndex": 0,
+          "side": 1,
+          "pace": "quick",
+          "authoredDelay": 6.8,
+          "stagedEntry": false
+        },
+        {
+          "type": "heavy",
+          "x": 1.5,
+          "z": -7.6,
+          "delay": 0,
+          "authoredDelay": 1.0,
+          "stagedEntry": false
+        },
+        {
+          "type": "crawler",
+          "x": 0,
+          "z": -10.8,
+          "delay": 0,
+          "authoredDelay": 11.2,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "covers": [
+        {
+          "x": -1.15,
+          "z": -7.35,
+          "w": 1.4,
+          "h": 1.92,
+          "kind": "breakable",
+          "mat": "metal"
+        }
+      ],
+      "light": "blue",
+      "id": "S2-24",
+      "limit": 34.2,
+      "tags": [
+        "gunner",
+        "heavy",
+        "crawler"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.84,
+            2.9
+          ],
+          [
+            0.6,
+            1.2,
+            -7
+          ],
+          1
+        ],
+        [
+          2.2,
+          [
+            0.68,
+            1.73,
+            0.8
+          ],
+          [
+            1.1,
+            1.12,
+            -8
+          ],
+          0.91
+        ],
+        [
+          5.4,
+          [
+            -0.48,
+            1.73,
+            0.05
+          ],
+          [
+            -0.7,
+            1.12,
+            -9
+          ],
+          0.83
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": true,
+      "sourceId": "R96",
+      "sourceName": "Walk-in Freezer",
+      "area": "Utility room",
+      "originalReview": {
+        "id": "R96",
+        "name": "Walk-in Freezer",
+        "cleared": true,
+        "mode": "play",
+        "time": 6.08,
+        "shots": 10,
+        "hits": 7,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 70,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 88,
+        "cursorTravel": 767,
+        "actualActions": [
+          {
+            "attacker": "E1",
+            "target": "player",
+            "time": 2.517,
+            "event": "damage",
+            "channel": "arcade-shot"
+          }
+        ],
+        "label": "CLEARED \u00b7 6.08s"
+      },
+      "sourceDelay": [
+        0.9,
+        0.1,
+        2
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Plant room",
+      "room": "utility2",
+      "view": "cross",
+      "description": "Breakable glass and two armed figures create changing sightlines; an infected throws a pot.",
+      "enemies": [
+        {
+          "type": "gunner",
+          "x": -1.1,
+          "z": -7.2,
+          "delay": 0,
+          "coverIndex": 0,
+          "side": 1,
+          "pace": "alternate",
+          "authoredDelay": 2.4,
+          "stagedEntry": false
+        },
+        {
+          "type": "gunner",
+          "x": 1.55,
+          "z": -9.8,
+          "delay": 0,
+          "coverIndex": 1,
+          "side": -1,
+          "authoredDelay": 9.6,
+          "stagedEntry": false
+        },
+        {
+          "type": "thrower",
+          "x": -0.35,
+          "z": -11,
+          "delay": 0,
+          "item": "pot",
+          "authoredDelay": 0.7,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "covers": [
+        {
+          "x": -1,
+          "z": -5.85,
+          "w": 1.55,
+          "h": 1.9,
+          "kind": "breakable",
+          "mat": "glass"
+        },
+        {
+          "x": 1.35,
+          "z": -8.45,
+          "w": 1.55,
+          "h": 1.95,
+          "kind": "breakable",
+          "mat": "glass"
+        }
+      ],
+      "id": "S2-25",
+      "limit": 32.6,
+      "tags": [
+        "gunner",
+        "thrower"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.83,
+            3.1
+          ],
+          [
+            0,
+            1.12,
+            -7.5
+          ],
+          1.06
+        ],
+        [
+          2.4,
+          [
+            0.85,
+            1.76,
+            1.35
+          ],
+          [
+            0.85,
+            1.1,
+            -7.8
+          ],
+          0.92
+        ],
+        [
+          4.9,
+          [
+            -0.86,
+            1.73,
+            0.6
+          ],
+          [
+            -0.8,
+            1.1,
+            -8.8
+          ],
+          0.9
+        ],
+        [
+          7.6,
+          [
+            0,
+            1.72,
+            0.1
+          ],
+          [
+            0,
+            1.1,
+            -9
+          ],
+          0.94
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": false,
+      "sourceId": "R97",
+      "sourceName": "Plant Room",
+      "area": "Utility room",
+      "originalReview": {
+        "id": "R97",
+        "name": "Plant Room",
+        "cleared": true,
+        "mode": "play",
+        "time": 7.53,
+        "shots": 11,
+        "hits": 8,
+        "sceneryHits": 2,
+        "sceneryBroken": 0,
+        "accuracy": 73,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 100,
+        "cursorTravel": 934,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 7.53s"
+      },
+      "sourceDelay": [
+        0.9,
+        2.6,
+        0.55
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Spilled drinks",
+      "room": "passage2",
+      "view": "wide",
+      "description": "One armed figure and an object-throwing infected compete for the player attention.",
+      "enemies": [
+        {
+          "type": "gunner",
+          "x": 1.3,
+          "z": -8.3,
+          "delay": 0,
+          "coverIndex": 0,
+          "side": -1,
+          "pace": "quick",
+          "authoredDelay": 6.2,
+          "stagedEntry": false
+        },
+        {
+          "type": "thrower",
+          "x": -1.6,
+          "z": -9.4,
+          "delay": 0,
+          "item": "mug",
+          "authoredDelay": 0.8,
+          "stagedEntry": false
+        },
+        {
+          "type": "crawler",
+          "x": 0,
+          "z": -6.3,
+          "delay": 0,
+          "authoredDelay": 10.5,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "covers": [
+        {
+          "x": 1.18,
+          "z": -6.95,
+          "w": 1.4,
+          "h": 1.9,
+          "kind": "breakable",
+          "mat": "wood"
+        }
+      ],
+      "id": "S2-26",
+      "limit": 33.5,
+      "tags": [
+        "gunner",
+        "thrower",
+        "crawler"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.86,
+            3.2
+          ],
+          [
+            0,
+            1.16,
+            -7.5
+          ],
+          1.12
+        ],
+        [
+          3,
+          [
+            0.38,
+            1.73,
+            0.9
+          ],
+          [
+            0.35,
+            1.12,
+            -8
+          ],
+          1.05
+        ],
+        [
+          6.2,
+          [
+            -0.35,
+            1.72,
+            0.25
+          ],
+          [
+            -0.25,
+            1.12,
+            -9.5
+          ],
+          0.96
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": false,
+      "sourceId": "R92",
+      "sourceName": "Spilled Drinks",
+      "area": "Service passage",
+      "originalReview": {
+        "id": "R92",
+        "name": "Spilled Drinks",
+        "cleared": true,
+        "mode": "play",
+        "time": 5.23,
+        "shots": 10,
+        "hits": 6,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 60,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 100,
+        "cursorTravel": 647,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 5.23s"
+      },
+      "sourceDelay": [
+        1.1,
+        0.4,
+        1.7
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "The last threshold",
+      "room": "passage2",
+      "view": "backwide",
+      "description": "A final mixed encounter contains two armed figures, one heavy infected and a survivor facing a grappler. Beyond it waits the next boss.",
+      "enemies": [
+        {
+          "type": "gunner",
+          "x": -1.2,
+          "z": -7.2,
+          "delay": 0,
+          "coverIndex": 0,
+          "side": 1,
+          "pace": "quick",
+          "authoredDelay": 1.2,
+          "stagedEntry": false
+        },
+        {
+          "type": "gunner",
+          "x": 1.55,
+          "z": -10.8,
+          "delay": 0,
+          "coverIndex": 1,
+          "side": -1,
+          "pace": "alternate",
+          "authoredDelay": 8.7,
+          "stagedEntry": false
+        },
+        {
+          "type": "heavy",
+          "x": -0.2,
+          "z": -9.2,
+          "delay": 0,
+          "authoredDelay": 12.9,
+          "stagedEntry": false
+        },
+        {
+          "type": "rescue",
+          "x": 2.1,
+          "z": -8.45,
+          "delay": 0,
+          "victim": 0,
+          "authoredDelay": 0.5,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [
+        {
+          "sex": "f",
+          "x": 2.05,
+          "z": -6.8,
+          "body": "average",
+          "name": "Cora"
+        }
+      ],
+      "covers": [
+        {
+          "x": -1.1,
+          "z": -5.85,
+          "w": 1.45,
+          "h": 1.95,
+          "kind": "breakable",
+          "mat": "metal"
+        },
+        {
+          "x": 1.3,
+          "z": -9.45,
+          "w": 1.45,
+          "h": 1.95,
+          "kind": "breakable",
+          "mat": "metal"
+        }
+      ],
+      "light": "red",
+      "destination": true,
+      "id": "S2-27",
+      "limit": 35.9,
+      "tags": [
+        "gunner",
+        "heavy",
+        "rescue"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.4519,
+            -3.6748
+          ],
+          [
+            0,
+            1.04,
+            -8.4
+          ],
+          1.12
+        ]
+      ],
+      "cameraMode": "custom",
+      "cameraInterpolation": "linear",
+      "cameraSpace": "orbit",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": true,
+      "sourceId": "R100",
+      "sourceName": "The Last Threshold",
+      "area": "Service passage",
+      "originalReview": {
+        "id": "R100",
+        "name": "The Last Threshold",
+        "cleared": true,
+        "mode": "play",
+        "time": 10.18,
+        "shots": 14,
+        "hits": 8,
+        "sceneryHits": 2,
+        "sceneryBroken": 0,
+        "accuracy": 57,
+        "remaining": 0,
+        "saved": 1,
+        "lost": 0,
+        "victims": 1,
+        "health": 76,
+        "cursorTravel": 976,
+        "actualActions": [
+          {
+            "attacker": "E1",
+            "target": "player",
+            "time": 2.45,
+            "event": "damage",
+            "channel": "arcade-shot"
+          },
+          {
+            "attacker": "E2",
+            "target": "player",
+            "time": 4.484,
+            "event": "damage",
+            "channel": "arcade-shot"
+          }
+        ],
+        "label": "CLEARED \u00b7 10.18s \u00b7 1/1 saved"
+      },
+      "sourceDelay": [
+        0.85,
+        2.3,
+        0.7,
+        0.2
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Final rescue",
+      "room": "staging",
+      "view": "cross",
+      "description": "Four infected squeeze around two destructible cargo stacks. A worker calls for help from behind one.",
+      "enemies": [
+        {
+          "type": "rescue",
+          "x": 2.5,
+          "z": -9.7,
+          "delay": 0,
+          "victim": 0,
+          "authoredDelay": 0.2,
+          "stagedEntry": false
+        },
+        {
+          "type": "thrower",
+          "x": -1.8,
+          "z": -9.5,
+          "delay": 0,
+          "item": "box",
+          "authoredDelay": 5.9,
+          "stagedEntry": false
+        },
+        {
+          "type": "heavy",
+          "x": 0.2,
+          "z": -7.6,
+          "delay": 0,
+          "authoredDelay": 9.8,
+          "stagedEntry": false
+        },
+        {
+          "type": "runner",
+          "x": -2.1,
+          "z": -11.1,
+          "delay": 0,
+          "authoredDelay": 13.4,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [
+        {
+          "sex": "m",
+          "x": 1.7,
+          "z": -8.1,
+          "body": "broad",
+          "name": "Jory",
+          "hiding": true
+        }
+      ],
+      "covers": [
+        {
+          "x": 1.4,
+          "z": -6.4,
+          "w": 1.4,
+          "h": 1.65,
+          "kind": "breakable",
+          "mat": "wood"
+        },
+        {
+          "x": -1.2,
+          "z": -4.9,
+          "w": 1.25,
+          "h": 1.3,
+          "kind": "breakable",
+          "mat": "wood"
+        }
+      ],
+      "id": "S2-28",
+      "limit": 36.4,
+      "tags": [
+        "rescue",
+        "thrower",
+        "heavy",
+        "runner"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.83,
+            3.1
+          ],
+          [
+            0,
+            1.12,
+            -7.5
+          ],
+          1.06
+        ],
+        [
+          2.4,
+          [
+            0.85,
+            1.76,
+            1.35
+          ],
+          [
+            0.85,
+            1.1,
+            -7.8
+          ],
+          0.92
+        ],
+        [
+          4.9,
+          [
+            -0.86,
+            1.73,
+            0.6
+          ],
+          [
+            -0.8,
+            1.1,
+            -8.8
+          ],
+          0.9
+        ],
+        [
+          7.6,
+          [
+            0,
+            1.72,
+            0.1
+          ],
+          [
+            0,
+            1.1,
+            -9
+          ],
+          0.94
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": true,
+      "sourceId": "R68",
+      "sourceName": "Handle With Care",
+      "area": "Warehouse staging bay",
+      "originalReview": {
+        "id": "R68",
+        "name": "Handle With Care",
+        "cleared": true,
+        "mode": "play",
+        "time": 8.68,
+        "shots": 10,
+        "hits": 7,
+        "sceneryHits": 3,
+        "sceneryBroken": 1,
+        "accuracy": 70,
+        "remaining": 0,
+        "saved": 1,
+        "lost": 0,
+        "victims": 1,
+        "health": 100,
+        "cursorTravel": 1261,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 8.68s \u00b7 1/1 saved"
+      },
+      "sourceDelay": [
+        0.1,
+        1.7,
+        0.4,
+        2.7
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "Packing slip \u2014 hostage",
+      "room": "staging",
+      "view": "push",
+      "description": "Three armed figures emerge at contrasting tempos among cargo panels.",
+      "enemies": [
+        {
+          "type": "gunner",
+          "x": -0.12,
+          "z": -3.18,
+          "delay": 0,
+          "coverIndex": -1,
+          "side": 1,
+          "authoredDelay": 1.4,
+          "stagedEntry": false,
+          "hostage": true,
+          "pace": "normal"
+        },
+        {
+          "type": "gunner",
+          "x": 1.6,
+          "z": -8.9,
+          "delay": 0,
+          "coverIndex": 1,
+          "side": -1,
+          "pace": "fake",
+          "authoredDelay": 7.3,
+          "stagedEntry": false
+        },
+        {
+          "type": "gunner",
+          "x": 0.3,
+          "z": -11.2,
+          "delay": 0,
+          "coverIndex": 2,
+          "side": -1,
+          "pace": "slow",
+          "authoredDelay": 12.4,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [
+        {
+          "name": "DANIEL",
+          "sex": "m",
+          "x": 0,
+          "z": -2.42,
+          "body": "average",
+          "hostage": true
+        }
+      ],
+      "covers": [
+        {
+          "x": -1.65,
+          "z": -6.1,
+          "w": 1.45,
+          "h": 1.95,
+          "kind": "breakable",
+          "mat": "wood"
+        },
+        {
+          "x": 1.45,
+          "z": -7.55,
+          "w": 1.4,
+          "h": 2,
+          "kind": "breakable",
+          "mat": "wood"
+        },
+        {
+          "x": 0.25,
+          "z": -9.85,
+          "w": 1.25,
+          "h": 1.9,
+          "kind": "breakable",
+          "mat": "wood"
+        }
+      ],
+      "id": "S2-29",
+      "limit": 35.4,
+      "tags": [
+        "gunner",
+        "rescue"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.81,
+            3.1
+          ],
+          [
+            0,
+            1.16,
+            -7.5
+          ],
+          1
+        ],
+        [
+          2.4,
+          [
+            0,
+            1.72,
+            0.9
+          ],
+          [
+            0,
+            1.12,
+            -8.7
+          ],
+          0.92
+        ],
+        [
+          6,
+          [
+            0,
+            1.71,
+            -0.25
+          ],
+          [
+            0,
+            1.13,
+            -9
+          ],
+          0.83
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": true,
+      "sourceId": "R84",
+      "sourceName": "Packing Slip",
+      "area": "Warehouse staging bay",
+      "originalReview": {
+        "id": "R84",
+        "name": "Packing Slip",
+        "cleared": true,
+        "mode": "play",
+        "time": 6.75,
+        "shots": 15,
+        "hits": 9,
+        "sceneryHits": 6,
+        "sceneryBroken": 2,
+        "accuracy": 60,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 88,
+        "cursorTravel": 570,
+        "actualActions": [
+          {
+            "attacker": "E3",
+            "target": "player",
+            "time": 5.567,
+            "event": "damage",
+            "channel": "arcade-shot"
+          }
+        ],
+        "label": "CLEARED \u00b7 6.75s"
+      },
+      "sourceDelay": [
+        0.5,
+        1.45,
+        3.6
+      ],
+      "hostageScenario": true,
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    },
+    {
+      "name": "The way to Behemoth",
+      "room": "aisle",
+      "view": "push",
+      "description": "A final mixed encounter guards the sealed chamber. Clear the room to reach the unknown presence.",
+      "enemies": [
+        {
+          "type": "heavy",
+          "x": -0.8,
+          "z": -9.1,
+          "delay": 0,
+          "authoredDelay": 0.5,
+          "stagedEntry": false
+        },
+        {
+          "type": "knife",
+          "x": 2,
+          "z": -8.2,
+          "delay": 0,
+          "authoredDelay": 4,
+          "stagedEntry": false
+        },
+        {
+          "type": "thrower",
+          "x": -2.4,
+          "z": -10,
+          "delay": 0,
+          "item": "box",
+          "authoredDelay": 8.3,
+          "stagedEntry": false
+        },
+        {
+          "type": "crawler",
+          "x": 0.4,
+          "z": -6.6,
+          "delay": 0,
+          "authoredDelay": 12.2,
+          "stagedEntry": false
+        },
+        {
+          "type": "runner",
+          "x": 0.3,
+          "z": -11,
+          "delay": 0,
+          "authoredDelay": 15.1,
+          "stagedEntry": false
+        }
+      ],
+      "victims": [],
+      "light": "red",
+      "destination": true,
+      "id": "S2-30",
+      "limit": 38.1,
+      "tags": [
+        "heavy",
+        "knife",
+        "thrower",
+        "crawler",
+        "runner"
+      ],
+      "breakableShots": 3,
+      "cameraKeyframes": [
+        [
+          0,
+          [
+            0,
+            1.81,
+            3.1
+          ],
+          [
+            0,
+            1.16,
+            -7.5
+          ],
+          1
+        ],
+        [
+          2.4,
+          [
+            0,
+            1.72,
+            0.9
+          ],
+          [
+            0,
+            1.12,
+            -8.7
+          ],
+          0.92
+        ],
+        [
+          6,
+          [
+            0,
+            1.71,
+            -0.25
+          ],
+          [
+            0,
+            1.13,
+            -9
+          ],
+          0.83
+        ]
+      ],
+      "cameraMode": "default",
+      "cameraInterpolation": "smooth",
+      "cameraSpace": "cartesian",
+      "enemyActions": [],
+      "notes": "",
+      "mainRoute": true,
+      "sourceId": "R54",
+      "sourceName": "The Sealed Door",
+      "area": "Warehouse aisle",
+      "originalReview": {
+        "id": "R54",
+        "name": "The Sealed Door",
+        "cleared": true,
+        "mode": "play",
+        "time": 7.65,
+        "shots": 13,
+        "hits": 7,
+        "sceneryHits": 0,
+        "sceneryBroken": 0,
+        "accuracy": 54,
+        "remaining": 0,
+        "saved": 0,
+        "lost": 0,
+        "victims": 0,
+        "health": 100,
+        "cursorTravel": 1233,
+        "actualActions": [],
+        "label": "CLEARED \u00b7 7.65s"
+      },
+      "sourceDelay": [
+        0.2,
+        0.7,
+        1.3,
+        1.8,
+        3.4
+      ],
+      "activation": "visible / immediate",
+      "victimReactionSeconds": {
+        "easy": 3.5,
+        "standard": 3,
+        "hard": 2.5,
+        "elite": 2
+      },
+      "exit": "destructible doorway / connecting passage"
+    }
+  ],
+  "arrival": {
+    "id": "S2-END",
+    "area": "Warehouse aisle",
+    "room": "arena2",
+    "name": "The Behemoth awaits",
+    "description": "The staging bay is clear. Turn toward the warehouse charge lane.",
+    "sourceId": "ARENA",
+    "view": "wide",
+    "enemies": [],
+    "victims": [],
+    "covers": [],
+    "tags": [],
+    "limit": 10,
+    "cameraMode": "default",
+    "cameraInterpolation": "smooth",
+    "cameraKeyframes": [
+      [
+        0,
+        [
+          -2.6,
+          1.8,
+          2.6
+        ],
+        [
+          -1.5,
+          1.3,
+          -7.8
+        ],
+        1.0
+      ],
+      [
+        2.5,
+        [
+          0,
+          1.78,
+          1.5
+        ],
+        [
+          0,
+          1.5,
+          -10.8
+        ],
+        1.02
+      ],
+      [
+        5,
+        [
+          0,
+          1.75,
+          0.4
+        ],
+        [
+          0,
+          1.8,
+          -11.5
+        ],
+        0.91
+      ]
+    ],
+    "enemyActions": []
+  }
+}

@@ -1,0 +1,116 @@
+[
+  {
+    "file": "TZ_01_swipe.wav",
+    "event": "swipe",
+    "line": "",
+    "seconds": 1.688
+  },
+  {
+    "file": "TZ_02_double_grunt.wav",
+    "event": "double_grunt",
+    "line": "",
+    "seconds": 2.021
+  },
+  {
+    "file": "TZ_03_lunge.wav",
+    "event": "lunge",
+    "line": "",
+    "seconds": 2.073
+  },
+  {
+    "file": "TZ_04_lift.wav",
+    "event": "lift",
+    "line": "",
+    "seconds": 1.958
+  },
+  {
+    "file": "TZ_05_ground_slam.wav",
+    "event": "ground_slam",
+    "line": "",
+    "seconds": 1.688
+  },
+  {
+    "file": "TZ_06_hurt.wav",
+    "event": "hurt",
+    "line": "",
+    "seconds": 2.021
+  },
+  {
+    "file": "TZ_07_death_roar.wav",
+    "event": "death_roar",
+    "line": "",
+    "seconds": 4.99
+  },
+  {
+    "file": "TZ_08_entrance.wav",
+    "event": "entrance",
+    "line": "Something in here still breathes.",
+    "seconds": 3.082
+  },
+  {
+    "file": "TZ_09_clear_path.wav",
+    "event": "clear_path",
+    "line": "OUT OF MY WAY!",
+    "seconds": 3.165
+  },
+  {
+    "file": "TZ_10_grab.wav",
+    "event": "grab",
+    "line": "MINE!",
+    "seconds": 2.835
+  },
+  {
+    "file": "TZ_11_lift_taunt.wav",
+    "event": "lift_taunt",
+    "line": "This one kicks.",
+    "seconds": 2.706
+  },
+  {
+    "file": "TZ_12_restrain.wav",
+    "event": "restrain",
+    "line": "Hold still!",
+    "seconds": 3.176
+  },
+  {
+    "file": "TZ_13_rescue_interrupted.wav",
+    "event": "rescue_interrupted",
+    "line": "GIVE IT BACK!",
+    "seconds": 3.089
+  },
+  {
+    "file": "TZ_14_eye_hit.wav",
+    "event": "eye_hit",
+    "line": "That was my good eye!",
+    "seconds": 2.776
+  },
+  {
+    "file": "TZ_15_retreat.wav",
+    "event": "retreat",
+    "line": "Come find me.",
+    "seconds": 2.753
+  },
+  {
+    "file": "TZ_16_ambush.wav",
+    "event": "ambush",
+    "line": "FOUND YOU!",
+    "seconds": 3.0
+  },
+  {
+    "file": "TZ_17_knockdown.wav",
+    "event": "knockdown",
+    "line": "STAY DOWN!",
+    "seconds": 3.165
+  },
+  {
+    "file": "TZ_18_enrage.wav",
+    "event": "enrage",
+    "line": "I SAID I WAS HUNGRY!",
+    "seconds": 3.118
+  },
+  {
+    "file": "TZ_19_last_words.wav",
+    "event": "last_words",
+    "line": "Still... hungry.",
+    "seconds": 4.106
+  }
+]

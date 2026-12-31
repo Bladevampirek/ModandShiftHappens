@@ -1,0 +1,66 @@
+{
+  "Behemoth_Attack_01": {
+    "path": "cinematics/Attacks/Behemoth_Attack_01.mp4",
+    "duration": 3.645533
+  },
+  "Behemoth_Attack_02": {
+    "path": "cinematics/Attacks/Behemoth_Attack_02.mp4",
+    "duration": 2.043356
+  },
+  "08_Failed_Dodge": {
+    "path": "cinematics/Combat/08_Failed_Dodge.mp4",
+    "duration": 5.041667
+  },
+  "09_Stagger": {
+    "path": "cinematics/Combat/09_Stagger.mp4",
+    "duration": 3.250794
+  },
+  "10_Enraged": {
+    "path": "cinematics/Combat/10_Enraged.mp4",
+    "duration": 6.041667
+  },
+  "01_Beam": {
+    "path": "cinematics/Cover/01_Beam.mp4",
+    "duration": 4.041667
+  },
+  "02_Beam": {
+    "path": "cinematics/Cover/02_Beam.mp4",
+    "duration": 5.01551
+  },
+  "03_Beam": {
+    "path": "cinematics/Cover/03_Beam.mp4",
+    "duration": 5.041667
+  },
+  "04_Beam": {
+    "path": "cinematics/Cover/04_Beam.mp4",
+    "duration": 3.970612
+  },
+  "05_Beam": {
+    "path": "cinematics/Cover/05_Beam.mp4",
+    "duration": 12.817415
+  },
+  "06_Barrier": {
+    "path": "cinematics/Cover/06_Barrier.mp4",
+    "duration": 5.041667
+  },
+  "07_Shoulder_Charge": {
+    "path": "cinematics/Cover/07_Shoulder_Charge.mp4",
+    "duration": 2.438095
+  },
+  "Behemoth_Intro": {
+    "path": "cinematics/Intro/Behemoth_Intro.mp4",
+    "duration": 6.041667
+  },
+  "behemoth_dies": {
+    "path": "cinematics/Combat/behemoth_dies.mp4",
+    "duration": 7.041667
+  },
+  "BehemothGotYou": {
+    "path": "cinematics/Combat/BehemothGotYou.mp4",
+    "duration": 3.436553
+  },
+  "behemothgetsvictim": {
+    "path": "cinematics/Combat/behemothgetsvictim.mp4",
+    "duration": 4.041667
+  }
+}

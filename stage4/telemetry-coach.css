@@ -1,0 +1,20 @@
+/* Dark charcoal / warm sand report family, matching Stage 1. Only result elements. */
+.cs-report{color:#e8decd!important;background:linear-gradient(145deg,#202b30,#10181d)!important;border:1px solid #59676c!important;box-shadow:0 20px 90px #0009}
+.cs-report .eyebrow{color:#d9b784!important;letter-spacing:.14em;font-size:11px;font-weight:700}
+.cs-report h2{color:#f1e4ce;margin:8px 0;font-size:clamp(25px,4vw,40px);letter-spacing:.015em}
+.cs-report p{color:#c0cbcb;font-size:12px;line-height:1.5}
+.cs-report .result-stats,.cs-report .stats,.cs-report #resultMeta,.cs-report .result-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:14px 0;background:#425156;padding:1px}
+.cs-report .result-stats>div,.cs-report .stats>div,.cs-report #resultMeta>span,.cs-report .result-cards>div{background:#172228;padding:10px 12px;min-width:0;color:#b7c2c5;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.cs-report .result-stats strong,.cs-report .stats strong,.cs-report .result-cards strong{display:block;color:#f0dfbb;font-size:22px;line-height:1.25;margin-top:4px}
+.cs-report .result-stats span,.cs-report .stats span{display:block;color:#b7c2c5;font-size:10px}
+.cs-goal{border-top:1px solid #59676c;border-bottom:1px solid #59676c;background:#131e24;padding:12px 14px;margin:12px 0;font-size:12px}
+.cs-goal h3,.cs-reloads h3{font-size:12px!important;letter-spacing:.08em;color:#e1bd85!important;margin:0 0 8px!important;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cs-goal p{margin:7px 0!important;color:#eee2ce!important;font-size:14px!important;line-height:1.45}
+.cs-goal small{display:block;color:#a8b7bc;font-size:10px;line-height:1.4}.cs-good{color:#7ed4b3}.cs-gap{color:#e5a575}
+.cs-reloads{margin:13px 0}.cs-reload-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#435057;padding:1px}.cs-reload-grid>div{background:#172228;padding:10px 12px;color:#b7c2c5;font-size:11px}.cs-reload-grid strong{display:block;color:#f0dfbb;font-size:23px;margin-top:4px}.cs-reloads p{margin:6px 0!important}
+.cs-report .cs-wavebar{display:flex;min-width:45px;height:4px;background:#354249;margin-top:6px;overflow:hidden}.cs-wavebar i{height:100%;display:block}.cs-report .cs-winner{font-weight:800}.cs-report .cs-winner.cyan{color:#62e0e8}.cs-report .cs-winner.purple{color:#cf82ff}.cs-report .cs-result-legend{font-size:11px;color:#a8b7bc;margin:7px 0}.cs-report .results tr:nth-child(even){background:#19262c}
+@media(max-width:660px){.cs-report .result-stats,.cs-report .stats,.cs-report #resultMeta,.cs-report .result-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-report .result-stats strong,.cs-report .stats strong{font-size:18px}}
+
+.cs-earned-rank{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 10px;margin-top:10px;border-top:1px solid #55666b;background:#17242b}.cs-earned-rank span{font-size:11px;letter-spacing:.08em;color:#d8c7a5}.cs-earned-rank strong{font-size:20px;color:#8be3b2;text-align:right}.cs-earned-rank .cs-gap{color:#efae8d}
+
+.cs-earned-rank.cs-rank-top{margin:9px 0 12px;border:1px solid #596e70;border-left:4px solid #bada9e;background:#172a2d;padding:12px 15px}.cs-rank-top strong{font-size:clamp(19px,3vw,30px)}

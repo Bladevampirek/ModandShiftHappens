@@ -1,0 +1,735 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Combative Sticks — Midnight Signal</title>
+<style>
+:root{--bone:#f0e9db;--warm:#d9b480;--muted:#b3b7b5;--dark:#12191d}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10191e;color:var(--bone);font:14px Inter,Segoe UI,Arial,sans-serif}body{background:radial-gradient(ellipse at 70% 30%,#293e43 0,#141e24 45%,#080d11 100%)}/* The gameplay document retains its authored logical viewport at every
+   display size; the browser scales the complete iframe and maps input into
+   its local coordinates. Menus and all other root screens stay responsive. */
+#gameFrame{position:fixed;inset:auto;left:50%;top:50%;width:1280px;height:768px;transform:translate(-50%,-50%) scale(var(--cs-game-scale-x,1),var(--cs-game-scale-y,1));transform-origin:center center;border:0;background:black}
+body:has(#gameFrame:not([hidden])){background:#000}#menu,#campaignEnd,#loading{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;padding:24px}#campaignEnd{background:radial-gradient(ellipse,#23333a,#080e12)}#loading{background:#0c1319;z-index:4;pointer-events:none}.hidden,[hidden]{display:none!important}.panel{width:min(810px,100%);padding:38px 42px;background:#111a20eF;border:1px solid #736a58;box-shadow:0 30px 80px #0009;max-height:95vh;overflow:auto}.eyebrow{letter-spacing:.22em;font-size:11px;font-weight:700;color:var(--warm)}h1{font-size:clamp(35px,6vw,66px);letter-spacing:-.055em;line-height:.95;margin:12px 0 15px}h2{font-size:32px;margin:12px 0}p{line-height:1.65;color:#b9c5c5;margin:8px 0 18px}.mode-grid,.difficulty-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.difficulty-grid{grid-template-columns:repeat(4,1fr);margin:8px 0 24px}button{font:inherit;cursor:pointer;text-align:center;border:1px solid #536368;color:#e8e9df;background:#26343c;padding:12px 15px;font-weight:700;letter-spacing:.065em}button:hover,button.campaignMatched{border-color:#edc89b;background:#3a4649}button:disabled{cursor:default;opacity:.4}button.chosen{border-color:var(--warm);color:var(--warm);background:#352f28}button.primary{background:#d9b480;color:#172025;border-color:#e1c59e}button.primary:hover{background:#edc99b}.mode-grid button{text-align:left;padding:17px;font-size:18px}.mode-grid small,.difficulty-grid small{display:block;color:#b7c2c0;font-size:11px;margin-top:5px;letter-spacing:0;font-weight:400}.section-label{color:var(--warm);font-size:11px;font-weight:700;letter-spacing:.16em;margin:20px 0 5px}.actions{display:flex;gap:8px;flex-wrap:wrap}.sub{font-size:12px;color:#a6b3b7;margin-top:12px}.route{border-top:1px solid #3c4d50;margin:24px 0 0;padding-top:14px;font-size:12px;color:#c0ccca;letter-spacing:.03em}.result-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}.result-card{background:#202d33;border:1px solid #435358;padding:16px}.result-card small{color:var(--warm);font-weight:700;text-transform:uppercase;letter-spacing:.1em}.result-card strong{display:block;font-size:26px;color:#f1e3ce;margin:10px 0}.result-card p{font-size:12px;margin:4px 0}.loadingpanel{text-align:center;color:var(--warm);font-size:14px;letter-spacing:.1em}.loadingpanel small{display:block;margin-top:15px;color:#aab7b8;letter-spacing:0}.mode-note{font-size:12px;color:#aebdbe;min-height:25px;margin:6px 0}.status{margin:8px 0;color:var(--warm);font-size:13px}.progress{height:4px;background:#36444a;width:240px;margin:15px auto;overflow:hidden}.progress:after{content:'';display:block;width:40%;height:100%;background:var(--warm);animation:load 1.3s infinite alternate}@keyframes load{to{transform:translateX(150%)}}@media(max-width:620px){.panel{padding:24px}.difficulty-grid{grid-template-columns:1fr 1fr}.result-cards{grid-template-columns:1fr}.mode-grid button{font-size:15px}}
+#replayPanel{position:fixed;inset:0;background:#040809;z-index:8;overflow:hidden;padding:0}
+#replay3D{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;height:100%;border:0;background:#080c10}
+#replayOverlay{position:absolute;z-index:10;bottom:0;left:0;right:0;padding:7px 14px 10px;background:linear-gradient(0deg,rgba(6,13,17,.97),rgba(6,13,17,.77) 70%,rgba(6,13,17,.35));color:#e8e3d6;font-size:12px;pointer-events:auto}
+.replay-statusline{display:flex;align-items:center;flex-wrap:wrap;gap:7px 14px;line-height:1.4;min-height:18px;text-shadow:0 1px 3px black}
+.replay-tag{color:#d9b480;letter-spacing:.15em;font-size:11px;flex-shrink:0}
+#replayOverlay .sub{color:#e1e6e2;font-size:11px}
+#replayOverlay .control-state{color:#efcda0;font-size:11px;font-weight:700;margin-left:auto}
+#replayEvents{font:12px/1.5 ui-monospace,Consolas,monospace;color:#e4eae4;min-height:0;max-height:76px;overflow:hidden;margin:4px 0;text-shadow:1px 1px 3px #000;pointer-events:none}
+.replay-event{display:flex;gap:9px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.replay-event time{color:#e7ba7d;flex:none;font-variant-numeric:tabular-nums}
+.replay-event[data-kind="shot"]{color:#b9f1d9}.replay-event[data-kind="input"]{color:#cbdcf5}
+#replayTime{display:block;width:100%;height:14px;margin:3px 0;accent-color:#d9b480}
+.replay-transport{display:flex;align-items:center;gap:5px 8px;flex-wrap:wrap;line-height:1.1;font-size:11px}
+.replay-transport button{font-size:11px;padding:7px 10px;white-space:nowrap;background:#17252de8}
+.replay-transport select{background:#17252de8;color:#eee;border:1px solid #536368;padding:6px;max-width:min(40vw,420px);font-size:11px}
+#replayClock{font:11px ui-monospace,monospace;color:#eacd99;white-space:nowrap}
+#replayColor{width:38px;height:27px;cursor:pointer;background:#26343c;border:1px solid #536368;padding:2px}
+@media(max-width:800px){#replayOverlay{padding:5px 8px 7px}#replayEvents{max-height:54px;font-size:11px}.replay-transport{gap:4px}.replay-transport button{padding:6px}.replay-transport select{padding:5px}.replay-statusline{gap:5px}.replay-tag{letter-spacing:.08em}}
+#ghostHud{position:fixed;z-index:3;pointer-events:none;bottom:1.5%;left:50%;transform:translateX(-50%);color:#eee7d7;padding:6px 12px;background:#111b22dd;border:1px solid #556368;font-size:11px;white-space:nowrap}#ghostResults{margin-top:15px}.ghostRow{display:flex;justify-content:space-between;gap:8px;margin:5px 0;border-top:1px solid #38474c;padding:8px}.win{color:#8be3b2}.loss{color:#e7a392}
+/* The original, left-aligned survival menu, over the live Stage 1 scene. */
+#menuBackdrop{position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent;pointer-events:none;z-index:0}
+#gameFrame{z-index:1}
+#menu,#namePanel{z-index:2!important;display:flex!important;align-items:center;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;background:linear-gradient(90deg,rgba(4,8,10,.97),rgba(5,9,12,.88) 32%,rgba(6,10,15,.40) 66%,rgba(5,9,12,.16));padding:clamp(18px,3vh,36px) clamp(24px,8vw,138px)!important;scrollbar-width:thin;scrollbar-color:#766859 transparent}
+#menu[hidden],#namePanel[hidden]{display:none!important}
+#menu>.panel,#namePanel>.panel{background:none;border:0;box-shadow:none;padding:0;max-height:none;overflow:visible;width:min(550px,100%);margin:auto 0}
+#namePanel>.panel{max-width:360px!important}
+#menu .eyebrow,#namePanel .eyebrow{font-size:12px;font-weight:600;letter-spacing:.25em;color:#ae9380}
+#menu #currentPlayer{margin:6px 0 0;font-size:10px;letter-spacing:.10em;color:#b9aa95}
+#menu h1{font:800 clamp(44px,6.3vw,91px)/.91 Georgia,'Times New Roman',serif;letter-spacing:-.046em;margin:10px 0 14px;text-transform:uppercase;text-shadow:0 2px 12px #0009}
+#menu h1 em{display:block;color:#d1a573;font-style:normal}
+#menu .tagline{font-size:14px;letter-spacing:.075em;color:#d9cbb9;line-height:1.5}
+#menu .intro{max-width:425px;font-size:13px;line-height:1.65;color:#b7bcb9;margin:14px 0 17px}
+#menu .primary,#namePanel .primary{background:#e2b985;color:#20170f;border:1px solid #eed4ac;font-size:12px;font-weight:850;letter-spacing:.12em;box-shadow:0 4px 22px #0008}
+#menu .primary:hover,#namePanel .primary:hover{background:#ffe1b2}
+#menu button:not(.primary){background:#181f24d9;color:#dbd8d0;border:1px solid #6370777a;padding:9px 12px;font-size:10px;font-weight:680;letter-spacing:.07em}
+#menu button:not(.primary):hover{border-color:#e2b985;color:#ffdab0}
+#menu button.chosen:not(.primary){border-color:#e4bd88;background:#423426df;color:#f1d2a6}
+#menu .mode-grid{grid-template-columns:1fr;max-width:310px;gap:8px}
+#menu .mode-grid button{text-align:left;padding:13px 17px;font-size:14px}
+#menu .mode-grid small{color:#4f3f2a;font-size:11px;font-weight:600;margin-top:4px}
+#menu .mode-note{margin:7px 0;min-height:0;color:#c5beb1;font-size:12px}
+#menu .section-label{margin:11px 0 4px;color:#d5b68d;font-size:10px;letter-spacing:.09em}
+#menu .difficulty-grid{margin:5px 0 10px;gap:5px}
+#menu .difficulty-grid small{font-size:10px;margin-top:3px;color:#c0b7a7}
+#menu .actions{gap:6px;align-items:center}
+#menu #modeActions label{font-size:11px;color:#d3c7b5}
+#menu #modeActions select{font:inherit;background:#181f24d9!important;color:#e9c998!important;border:1px solid #6370777a!important;padding:5px!important}
+#menu #modeActions input[type=color]{height:25px;width:34px;border:1px solid #6370777a;background:#181f24}
+#menu #modeActions .status:empty,#menu #typed{display:none}
+#menu #modeActions #checkpointInfo{font-size:11px;color:#b9aa95;margin:4px 0}
+#menu #modeActions .actions:has(#backModes){margin-top:0!important}
+#menu #modeActions .actions:has(#menuSound){margin:7px 0!important}
+#menu:has(#modeActions:not([hidden])) .intro{margin:8px 0 11px;font-size:12px;line-height:1.5}
+#menu:has(#modeActions:not([hidden])) h1{font-size:clamp(42px,5.5vw,74px)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#namePanel h2{font:700 clamp(30px,4vw,50px)/1 Georgia,serif;color:#e1b985;margin:16px 0 18px}
+@media(max-height:650px){#menu h1,#menu:has(#modeActions:not([hidden])) h1{font-size:clamp(38px,6vw,62px)}#menu .intro{margin:9px 0}#menu,#namePanel{padding-top:18px!important;padding-bottom:18px!important}}
+@media(max-width:620px){#menu,#namePanel{background:linear-gradient(90deg,rgba(4,8,10,.93),rgba(5,9,12,.70));padding:20px!important}#menu .difficulty-grid{grid-template-columns:1fr 1fr}}
+#achievementsPanel[hidden]{display:none!important}#achievementsPanel{position:fixed;inset:0;z-index:20;background:#070b0edf;display:grid;place-items:center;padding:18px;overflow:auto}
+#achievementsPanel>.panel{width:min(540px,100%);max-height:90vh;overflow:auto;background:#10191dee;border:1px solid #74756a;padding:22px;box-shadow:0 10px 45px #0009}
+#achievementsPanel h2{font:700 29px Georgia,serif;margin:0 0 10px;color:#e2bd86}#achievementModes{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}#achievementModes button.chosen{background:#d7b17b;color:#15110d}#achievementList{display:grid;grid-template-columns:1fr;gap:3px;margin:10px 0 15px}#achievementList .achievement-row{display:flex;align-items:center;gap:10px;padding:7px 9px;border-bottom:1px solid #79817a28;font-size:12px}#achievementList .achievement-row.locked{color:#979f9d}#achievementList .achievement-row.unlocked{color:#ead4aa;background:#b1975e11}#achievementList small{display:block;font-size:10px;color:#9fa7a3;margin-top:2px}#achievementList .achievement-status{font-size:9px;letter-spacing:.075em;margin-left:auto;white-space:nowrap}#achievementCount{font-size:11px;color:#b9c4bc}
+</style><link rel="stylesheet" href="shared/telemetry-coach.css"><link rel="stylesheet" href="shared/word-form.css"></head><body>
+<iframe id="menuBackdrop" title="Stormy trailer environment" aria-hidden="true" tabindex="-1" inert></iframe>
+<iframe id="gameFrame" title="Combative Sticks campaign" allow="autoplay; fullscreen" allowfullscreen hidden></iframe>
+<div id="namePanel" style="position:fixed;inset:0;display:grid;place-items:center;padding:24px;z-index:7"><form id="nameForm" class="panel" style="max-width:480px"><div class="eyebrow">COMBATIVE STICKS</div><h2>Type Name:</h2><label for="playerInput">Player name</label><input id="playerInput" maxlength="24" required autocomplete="nickname" style="display:block;width:100%;padding:13px;background:#152229;border:1px solid #68777c;color:#f1e9db;margin:9px 0 16px;font:inherit" placeholder="Your name"><button type="submit" class="primary">CONTINUE</button></form></div><div id="menu" hidden><div class="panel">
+<div class="eyebrow">THE MIDNIGHT SIGNAL</div><div class="sub" id="currentPlayer"></div>
+<h1 id="menuTitle">COMBATIVE<em>STICKS</em></h1>
+<div class="tagline">2:17 AM. The radio is not alone.</div>
+<p class="intro">A county emergency transmission leads you into a storm-battered trailer park. The infected are outside. Something worse is coming. Survive the night and find out who is really on the other end of the radio.</p>
+<div id="rootChoices"><div class="mode-grid"><button id="chooseMouse" class="primary chosen" data-mode="mouse">MOUSE OF THE DEAD<small>Mouse / Sinden</small></button><button id="chooseType" class="primary" data-mode="type">SHIFT HAPPENS<small>Keyboard</small></button></div>
+<div class="actions" style="margin-top:8px"><button type="button" data-fullscreen-button>FULLSCREEN</button><button type="button" id="displayStretch" aria-pressed="false" title="Fill the entire display without cropping the game">STRETCH: OFF</button><button id="changeName">CHANGE PLAYER NAME</button><button id="openAchievements">ACHIEVEMENTS</button></div></div><div id="modeActions" hidden><h2 id="modeHeading" class="sr-only">Mouse of the Dead</h2><div class="actions" style="margin-top:10px"><button id="backModes">BACK TO MAIN MENU</button></div><div class="mode-note" id="modeNote">Aim and fire. Lean, crouch, and reload.</div>
+<section id="wordStudio" hidden style="margin-top:12px"><button type="button" id="wordToggle" aria-expanded="false">CUSTOM</button></section><div class="section-label">DIFFICULTY / PERFORMANCE GOAL</div><div class="difficulty-grid"><button data-diff="easy">CASUAL<small>Top 20%</small></button><button data-diff="standard" class="chosen">STANDARD<small>Top 10% · default</small></button><button data-diff="hard">HARD<small>Top 5%</small></button><button data-diff="elite">ELITE<small>Top 1%</small></button></div>
+<div class="actions" style="margin:10px 0;align-items:center"><label><input id="menuSound" type="checkbox" checked> Sound</label><label hidden><input id="menuBorder" type="checkbox"> Sinden border</label><label hidden>Boss tracking ring <select id="menuTrackSize" style="background:#26343c;color:#eee;border:1px solid #536368;padding:7px"><option value="66">Large</option><option value="82" selected>Extra large</option><option value="100">Maximum</option></select></label><label hidden>Boss cursor <select id="menuCursor"><option value="original">Original</option><option value="custom">Custom</option></select></label><label style="display:flex;align-items:center;gap:6px;font-size:12px">Player's Color <input type="color" id="menuCursorColor" value="#64e3ef" title="Player's Color" style="width:35px;height:24px;padding:1px"></label><label style="display:flex;align-items:center;gap:6px;font-size:12px">Clone Color <input type="color" id="menuCloneColor" value="#d28aff" title="Clone Color" style="width:35px;height:24px;padding:1px"></label></div><div class="actions"><button id="newRun" class="primary">BEGIN THE NIGHT</button><button id="continueRun" class="primary" hidden>CONTINUE CAMPAIGN</button><button id="openLeaderboard" class="primary">LEADERBOARD</button><button id="full">FULLSCREEN</button></div>
+<p style="font-size:11px;margin:6px 0;color:#c1c8c7">Ranked campaigns automatically share your name, stats and ghost recording after each cleared stage.</p><div class="section-label">RUN RECORDINGS · <span id="importMode">MOD</span></div><div class="actions"><button id="importReplay" hidden>WATCH REPLAY</button><button id="importGhost">GHOST A RUN</button><button id="importBoss">LOAD RUN</button><input id="importFile" type="file" accept=".json,.json.gz,.gz,application/json,application/gzip,application/x-gzip" hidden></div><div id="importStatus" class="status"></div><div class="status" id="checkpointInfo"></div><div class="sub" id="typed">Click any menu button.</div>
+</div>
+</div></div>
+<div id="wordDialog" hidden style="position:fixed;inset:0;z-index:9;background:#071016ee;display:grid;place-items:center;padding:18px"><div class="panel" style="width:min(895px,100%)"><h2>Shift Happens · Custom</h2><div id="wordForm"></div><div class="actions" style="margin-top:16px"><button id="wordApply" class="primary">APPLY &amp; BACK</button></div></div></div><div id="loading" hidden><div class="loadingpanel"><span id="loadTitle">LOADING</span><div class="progress"></div><small>Preparing approved scenes, models, and cinematics.</small></div></div>
+<div id="achievementsPanel" hidden role="dialog" aria-modal="true" aria-labelledby="achievementTitle"><section class="panel"><h2 id="achievementTitle">Achievements</h2><div id="achievementModes"><button id="achMouse" class="chosen">MOD · MOUSE OF THE DEAD</button><button id="achType">SHIFT HAPPENS</button></div><div id="achievementCount"></div><div id="achievementList"></div><button id="closeAchievements">BACK TO MAIN MENU</button></section></div><div id="campaignEnd" hidden><div class="panel"><div class="eyebrow">AFTER ACTION REPORT / CAMPAIGN</div><h2>SIGNAL SURVIVED</h2><p>Review the recorded campaign.</p><div id="finalStats" class="result-cards"></div><div class="actions"><button id="mainMenu">MAIN MENU</button><button type="button" data-fullscreen-button>FULLSCREEN</button></div><div class="actions" style="margin-top:8px"><button id="saveCompressed" class="primary">EXPORT RUN</button><button id="watchCurrent" hidden>WATCH REPLAY</button></div><div class="sub" id="exportInfo">Includes all available stage reports, recorded inputs, camera paths and replay events. No server required.</div></div></div>
+
+<div id="replayPanel" hidden>
+<iframe id="replay3D" allow="autoplay; fullscreen" allowfullscreen title="Recorded first-person gameplay"></iframe>
+<section id="replayOverlay" aria-label="Replay playback controls">
+<div class="replay-statusline"><strong class="replay-tag">REPLAY</strong><span id="replayState" class="sub"></span><span id="replayControls" class="control-state"></span></div>
+<div id="replayEvents" aria-label="Timestamped gameplay events" aria-live="off"></div>
+<input type="range" id="replayTime" min="0" value="0" aria-label="Replay timeline">
+<div class="replay-transport"><button id="replayPlay">PLAY</button><select id="replayStage" aria-label="Recorded stage"></select><select id="replaySpeed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><span id="replayClock"></span><label hidden style="display:none">Cursor <select id="replayCursor"><option value="original">Original</option><option value="custom">Custom</option></select></label><input id="replayColor" type="color" value="#64e3ef" title="Replay cursor color" aria-label="Replay cursor color"><button id="replayLogToggle" aria-pressed="true">HIDE INPUT LOG</button><button type="button" data-fullscreen-button>FULLSCREEN</button><button id="replayBack">BACK</button></div>
+</section></div>
+<script src="shared/ghost-engine.js"></script><script src="shared/boss-ghost-defense.js"></script><script src="shared/achievements.js"></script><script src="shared/achievement-toast.js"></script><script src="shared/replay.js"></script><script src="shared/wordlist.js"></script><script src="shared/word-form.js"></script><script>
+const vocabularyForm=CSWordForm.mount(document.getElementById('wordForm'));function getVocabulary(){return vocabularyForm.value()}document.getElementById('wordToggle').onclick=()=>{document.getElementById('wordDialog').hidden=false;document.getElementById('wordToggle').setAttribute('aria-expanded','true')};document.getElementById('wordApply').onclick=()=>{vocabularyForm.applyPasted();vocabularyForm.validate();document.getElementById('wordDialog').hidden=true;document.getElementById('wordToggle').setAttribute('aria-expanded','false')};</script>
+<script>
+// Campaign bridge, viable under file:// without same-origin DOM access.
+const CS_CAMPAIGN='combative-campaign-v1';
+const campaignEmbedded=typeof window!=='undefined'&&!!window.parent&&window.parent!==window;
+let campaignConfig=null;
+function campaignSend(event,data={}){if(campaignEmbedded)window.parent.postMessage({channel:CS_CAMPAIGN,event,...data},'*')}
+function campaignListen(fn){window.addEventListener('message',e=>{if(e.source!==window.parent||e.data?.channel!==CS_CAMPAIGN||e.data.event!=='configure')return;campaignConfig=e.data.config;fn(campaignConfig)})}
+function campaignClone(o){return JSON.parse(JSON.stringify(o))}
+function campaignSeed(){try{return crypto.getRandomValues(new Uint32Array(1))[0]||1}catch{return ((Date.now()^Math.floor(Math.random()*4294967296))>>>0)||1}}
+function campaignPeak(events,ms=1000){
+ let list=events.filter(x=>Number.isFinite(x.ms)),best=null;
+ for(let i=0,j=0;j<list.length;j++){
+  while(i<j&&(list[j].epoch!==list[i].epoch||list[j].ms-list[i].ms>=ms))i++;
+  let count=j-i+1,span=list[j].ms-list[i].ms;
+  if(!best||count>best.count||count===best.count&&span<best.spanMs){let a=list.slice(i,j+1),offsets=a.map(e=>e.ms-a[0].ms);best={count,spanMs:span,offsets,splitsMs:offsets.slice(1).map((v,n)=>v-offsets[n]),correctCount:a.filter(e=>e.correct).length,room:a[0].room,at:a[0].ms}}
+ }
+ return best;
+}
+function campaignButton(id,label,fn,container,cls='primary'){
+ let b=document.getElementById(id);if(!b||!b.parentElement){b=document.createElement('button');b.id=id;container.appendChild(b)}
+ b.className=cls;b.textContent=label;b.onclick=fn;return b
+}
+function campaignKeyMenu(active,getButtons){
+ let buffer='',last=0;
+ window.addEventListener('keydown',e=>{
+  if(!active()||e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.isComposing||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))return;
+  let items=getButtons().filter(b=>b&&!['full','fullBtn','menuFull'].includes(b.id)&&!b.hasAttribute('data-fullscreen-button')&&!b.disabled&&!b.hidden&&!b.classList.contains('hidden'));
+  let key=e.key?.toUpperCase();if(e.code==='Enter'&&!buffer){let b=items.find(x=>x.classList.contains('primary'))||items[0];if(b){e.preventDefault();e.stopImmediatePropagation?.();b.click()}return}
+  if(Date.now()-last>2500)buffer='';last=Date.now();
+  if(e.code==='Backspace'){buffer=buffer.slice(0,-1);e.preventDefault();e.stopImmediatePropagation?.();return}
+  if(!key||key.length!==1||!/[A-Z0-9 ]/.test(key))return;
+  let name=b=>b.textContent.trim().toUpperCase().replace(/\s+/g,' ');buffer+=key;
+  if(!items.some(b=>name(b).startsWith(buffer)))buffer=items.some(b=>name(b).startsWith(key))?key:'';
+  for(let b of items)b.classList.toggle('campaignMatched',!!buffer&&name(b).startsWith(buffer));
+  let b=items.find(b=>name(b)===buffer);
+  e.preventDefault();e.stopImmediatePropagation?.();if(b){buffer='';for(let x of items)x.classList.remove('campaignMatched');b.click()}
+ },true)
+}
+const $=id=>document.getElementById(id),frame=$('gameFrame');
+// V54: the reference first-person screenshot is 1280x768 (5:3).
+// Evil Genius is authored in 1280x720. Fit the entire frame, never crop it.
+let campaignFrameStage='stage1';
+let campaignStretch=false;try{campaignStretch=localStorage.getItem('cs.display.stretch')==='1'}catch{}
+function refreshCampaignStretch(){const b=$('displayStretch');b.textContent='STRETCH: '+(campaignStretch?'ON':'OFF');b.setAttribute('aria-pressed',String(campaignStretch));b.classList.toggle('chosen',campaignStretch)}
+$('displayStretch').onclick=()=>{campaignStretch=!campaignStretch;try{localStorage.setItem('cs.display.stretch',campaignStretch?'1':'0')}catch{}refreshCampaignStretch();fitCampaignFrame()};
+refreshCampaignStretch();
+function fitCampaignFrame(stage=campaignFrameStage){
+ campaignFrameStage=stage;
+ const width=1280,height=stage==='stage4'?720:768;
+ const sx=Math.max(.01,window.innerWidth/width),sy=Math.max(.01,window.innerHeight/height),scale=Math.min(sx,sy);
+ frame.style.width=width+'px';frame.style.height=height+'px';
+ frame.style.setProperty('--cs-game-scale-x',String(campaignStretch?sx:scale));
+ frame.style.setProperty('--cs-game-scale-y',String(campaignStretch?sy:scale));
+}
+window.addEventListener('resize',()=>fitCampaignFrame());
+document.addEventListener('fullscreenchange',()=>fitCampaignFrame());
+// When stages offer a fullscreen button, fullscreen the outer campaign
+// document instead of the child iframe, which would bypass the fit.
+frame.addEventListener('load',()=>{
+ if(!frame.hidden)frame.contentWindow?.postMessage({channel:'cs-framing-v54',event:'host-ready'},'*')
+});
+window.addEventListener('message',e=>{
+ if(e.source!==frame.contentWindow||frame.hidden||e.data?.channel!=='cs-framing-v54'||e.data.event!=='toggle-fullscreen')return;
+ try{const op=document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();op?.catch(()=>{});}
+ catch(_){}
+});
+fitCampaignFrame();
+
+let achievementMode='mouse';function renderAchievements(){const rows=CSAchievements.list(achievementMode);$('achMouse').classList.toggle('chosen',achievementMode==='mouse');$('achType').classList.toggle('chosen',achievementMode==='type');$('achievementCount').textContent=rows.filter(a=>a.unlocked).length+' / '+rows.length+' unlocked · stored on this device';$('achievementList').replaceChildren();for(let a of rows){let el=document.createElement('div'),body=document.createElement('div'),title=document.createElement('strong'),desc=document.createElement('small'),status=document.createElement('span');el.className='achievement-row '+(a.unlocked?'unlocked':'locked');title.textContent=a.title;desc.textContent=a.detail;status.className='achievement-status';status.textContent=a.unlocked?'UNLOCKED':'LOCKED';body.append(title,desc);el.append(body,status);$('achievementList').append(el)}}
+$('openAchievements').onclick=()=>{achievementMode=chosenMode;renderAchievements();$('achievementsPanel').hidden=false;$('achMouse').focus()};$('achMouse').onclick=()=>{achievementMode='mouse';renderAchievements()};$('achType').onclick=()=>{achievementMode='type';renderAchievements()};$('closeAchievements').onclick=()=>{$('achievementsPanel').hidden=true;$('openAchievements').focus()};window.addEventListener('keydown',e=>{if(!$('achievementsPanel').hidden&&e.key==='Escape'){e.preventDefault();$('closeAchievements').click()}});
+CSAchievements.setup(a=>{if(document.fullscreenElement===frame)frame.contentWindow?.postMessage({channel:'cs-achievement-toast',achievement:a},'*');else CSAchievementToast(a);if(!$('achievementsPanel').hidden)renderAchievements()});
+const shiftEntry=new URLSearchParams(location.search).get('mode')==='type';let shiftEntryPending=shiftEntry,modeSelected=false;let playerName='';function cleanPlayer(v){return String(v||'').trim().replace(/[\x00-\x1f\x7f]/g,'').replace(/\s+/g,' ').slice(0,24)}
+try{$('playerInput').value=cleanPlayer(localStorage.getItem('cs.player.name'))}catch{}
+$('nameForm').onsubmit=e=>{e.preventDefault();let n=cleanPlayer($('playerInput').value);if(!n){$('playerInput').focus();return}playerName=n;try{localStorage.setItem('cs.player.name',n)}catch{}$('currentPlayer').textContent='PLAYER · '+n;$('namePanel').hidden=true;$('menu').hidden=false;$('modeActions').hidden=true;if(shiftEntryPending){shiftEntryPending=false;modeSelected=true;chosenMode='type';$('modeActions').hidden=false}refreshMenu();window.CSOnline?.recover()};
+$('changeName').onclick=()=>{$('menu').hidden=true;$('namePanel').hidden=false;$('playerInput').focus()};
+try{let p=JSON.parse(localStorage.getItem('cs.menu.prefs')||'null');if(p){$('menuSound').checked=p.sound!==false;$('menuBorder').checked=!!p.border;if([66,82,100].includes(+p.trackRadius))$('menuTrackSize').value=String(p.trackRadius);if(p.cursorStyle)$('menuCursor').value=p.cursorStyle;if(/^#[0-9a-f]{6}$/i.test(p.cursorColor||''))$('menuCursorColor').value=p.cursorColor;if(/^#[0-9a-f]{6}$/i.test(p.cloneColor||''))$('menuCloneColor').value=p.cloneColor}}catch{}
+for(const id of ['menuSound','menuBorder','menuTrackSize','menuCursor','menuCursorColor'])$(id).onchange=()=>{if(id==='menuCursorColor')$('menuCursor').value='custom';try{localStorage.setItem('cs.menu.prefs',JSON.stringify(menuPrefs()))}catch{}};
+for(let id of ['menuCursorColor','menuCloneColor'])$(id).addEventListener('input',()=>{if(state?.prefs){state.prefs.cursorStyle='custom';state.prefs.cursorColor=$('menuCursorColor').value;state.prefs.cloneColor=$('menuCloneColor').value}try{localStorage.setItem('cs.menu.prefs',JSON.stringify(menuPrefs()))}catch{}});
+function menuPrefs(){return {sound:$('menuSound').checked,border:false,trackRadius:+$('menuTrackSize').value||82,cursorStyle:'custom',cursorColor:$('menuCursorColor').value||'#64e3ef',cloneColor:$('menuCloneColor').value||'#d28aff'}}
+
+const STORAGE='cs.combative.campaign.v2',STAGES=['stage1','stage2','behemoth'],ALL_STAGES=[...STAGES,'stage4'];
+const paths={stage1:{mouse:'stage1/MOD.html',type:'stage1/Shift_Happens.html'},stage2:{mouse:'stage2/MOD.html',type:'stage2/Shift_Happens.html'},behemoth:{mouse:'behemoth/Behemoth.html',type:'behemoth/Behemoth.html'},stage4:{mouse:'stage4/index.html',type:'stage4/index.html'}};
+const names={stage1:'STAGE 1 / MIDNIGHT SIGNAL',stage2:'STAGE 2 / HOUSE OF THE BEHEMOTH',behemoth:'BEHEMOTH BOSS FIGHT',stage4:'STAGE 4 / EVIL GENIUS'};
+let chosenMode='mouse',chosenDiff='standard',state=null,current=null,lastResult=null,launchResume=false,launchFresh=false,db=null,bossReplayRun=null,bossReplayAttempt=null,bossReplayAuto=false;
+const CAPTURE_TRACKS=['strings','entityMeta','pointer','camera','states','actorFrames','events'];
+function storageOpen(){return new Promise(resolve=>{try{let req=indexedDB.open('cs-campaign-v2',2);req.onupgradeneeded=()=>{let d=req.result;if(!d.objectStoreNames.contains('campaign'))d.createObjectStore('campaign');if(!d.objectStoreNames.contains('captureChunks'))d.createObjectStore('captureChunks',{keyPath:'key'}).createIndex('runId','runId')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>resolve(null);setTimeout(()=>resolve(null),2000)}catch{resolve(null)}})}
+function mergePacket(target,packet){if(!packet?.header||!packet.delta||!packet.starts)return false;let h=packet.header,stage=h.stage;if(!STAGES.includes(stage))return false;target.recordings??={};let arr=target.recordings[stage]??=[];let a=arr.find(x=>x.attemptId===h.attemptId);if(!a){a={...h};for(const k of CAPTURE_TRACKS)a[k]=[];arr.push(a)}
+ for(const k of CAPTURE_TRACKS){const rows=packet.delta[k];if(!Array.isArray(rows)||!Number.isInteger(packet.starts[k])||packet.starts[k]>a[k].length){target.captureGap=true;return false}}
+ for(const k of CAPTURE_TRACKS){const rows=packet.delta[k],skip=Math.max(0,a[k].length-packet.starts[k]);for(let i=skip;i<rows.length;i++)a[k].push(rows[i])}
+ if((h.durationMs||0)>=(a.durationMs||0))Object.assign(a,h);return true
+}
+function savePacket(packet){if(!db||!state)return;try{let h=packet.header,key=[state.runId,h.stage,h.attemptId,String(packet.seq).padStart(10,'0')].join('|');let req=db.transaction('captureChunks','readwrite').objectStore('captureChunks').put({key,runId:state.runId,packet});req.onerror=()=>{state.storageWarning=true}}catch{state.storageWarning=true}}
+function dbLoad(){return new Promise(resolve=>{if(!db)return resolve(null);try{let tx=db.transaction(['campaign','captureChunks']),r=tx.objectStore('campaign').get('active');r.onsuccess=()=>{let active=r.result;if(!active)return resolve(null);let q=tx.objectStore('captureChunks').index('runId').getAll(active.runId);q.onsuccess=()=>{let list=q.result||[];for(const v of list.sort((a,b)=>a.key.localeCompare(b.key)))mergePacket(active,v.packet);if(list.length)delete active.captureReduced;resolve(active)};q.onerror=()=>resolve(active)};r.onerror=()=>resolve(null)}catch{resolve(null)}})}
+function migrateTracks(){if(!db||!state)return;for(let st of STAGES)for(let a of state.recordings?.[st]||[]){if(a.actorFrameMode==='delta-v1')continue;let {strings,entityMeta,pointer,camera,states,actorFrames,events,...header}=a;let delta={strings,entityMeta,pointer,camera,states,actorFrames,events};savePacket({header,starts:Object.fromEntries(CAPTURE_TRACKS.map(k=>[k,0])),delta,seq:0})}}
+function compactReport(r){if(!r)return null;return {stageId:r.stageId,win:r.win,outcome:r.outcome,elapsed:r.elapsed??r.activeSeconds,shots:r.shots,hits:r.hits,accuracy:r.accuracy,health:r.health??r.finalHealth,victimsSaved:r.victimsSaved??r.rescues,victimsLost:r.victimsLost??r.casualties,difficulty:r.difficulty,typing:r.typing?{wpm:r.typing.wpm??r.typing.summary?.wpm,accuracy:r.typing.accuracy??r.typing.summary?.accuracy,correct:r.typing.correct,errors:r.typing.errors,bestCleanStreak:r.typing.bestCleanStreak??r.typing.bestStreak}:null,telemetry:r.telemetry?{peak1:r.telemetry.peak1,peak5:r.telemetry.peak5,peakBurst:r.telemetry.peakBurst,typing:r.telemetry.typing?{wpm:r.telemetry.typing.wpm,accuracy:r.telemetry.typing.accuracy}:null}:null,fastestBurst:r.fastestBurst,compact:true}}
+function persist(){if(!state)return;state.savedAt=Date.now();
+ // The active IDB record is checkpoint/report metadata only. Recording rows are separate append-only chunks.
+ let meta={...state,recordings:{stage4:state.recordings?.stage4||[]}};if(db){try{db.transaction('campaign','readwrite').objectStore('campaign').put(meta,'active')}catch{state.storageWarning=true}}
+ // Small localStorage fallback only; never stringify the accumulated recording during combat.
+ let thin={...meta,ghostBossCalibration:undefined,recordings:{},captureReduced:true,reports:Object.fromEntries(Object.entries(state.reports||{}).map(([k,v])=>[k,compactReport(v)])),checkpoint2:db?null:state.checkpoint2,checkpoint1Data:db?null:state.checkpoint1Data};
+ try{localStorage.setItem(STORAGE,JSON.stringify(thin))}catch{}
+ refreshMenu()
+}
+function readLocal(){try{return JSON.parse(localStorage.getItem(STORAGE)||'null')}catch{return null}}
+function refreshMenu(){let root=$('modeActions').hidden;$('rootChoices').hidden=!root;const title=$('menuTitle');const key=root?'root':chosenMode;if(title.dataset.mode!==key){title.dataset.mode=key;title.replaceChildren(document.createTextNode(root?'COMBATIVE':chosenMode==='type'?'SHIFT':'MOUSE'));let em=document.createElement('em');em.textContent=root?'STICKS':chosenMode==='type'?'HAPPENS':'OF THE DEAD';title.append(em);}$('modeHeading').textContent=chosenMode==='type'?'Shift Happens':'Mouse of the Dead';$('wordStudio').hidden=chosenMode!=='type';$('importMode').textContent=chosenMode==='type'?'SHIFT HAPPENS':'MOD';let can=state&&state.mode===chosenMode&&state.stage!=='complete';$('continueRun').hidden=!can;if(can){$('checkpointInfo').textContent=names[state.stage]+' · '+(state.mode==='type'?'Shift Happens':'MOD')+(state.stage==='stage1'&&state.checkpoint1?' · checkpoint '+state.checkpoint1+'/'+(state.mode==='type'&&state.difficulty==='easy'?6:4):state.stage==='stage2'&&state.checkpoint2Id?' · checkpoint '+state.checkpoint2Id+'/'+(state.mode==='type'&&state.difficulty==='easy'?18:4):state.stage==='behemoth'?(state.checkpoint3?' · charge checkpoint '+state.checkpoint3.id:' · retry entire boss'):'');$('continueRun').textContent='CONTINUE CAMPAIGN'}else $('checkpointInfo').textContent=state?.stage==='complete'?'Previous campaign complete.':'';
+ if(state?.captureReduced||state?.captureGap)$('importStatus').textContent='Some earlier replay tracks were unavailable after recovery. Export only after a complete local run for full detail.';
+ for(let b of document.querySelectorAll('[data-mode]'))b.classList.toggle('chosen',b.dataset.mode===chosenMode);
+ for(let b of document.querySelectorAll('[data-diff]'))b.classList.toggle('chosen',b.dataset.diff===chosenDiff);
+ $('modeNote').textContent=chosenMode==='type'?'Type target words. Only typos spend error rounds; Enter / Backspace reload.':'Aim and fire. Lean, crouch, and reload.';
+}
+function nextCampaignStage(run,stage){let route=run?.runKind==='ghost'?(run.ghostStages||STAGES):ALL_STAGES,i=route.indexOf(stage);return i>=0?route[i+1]||null:null}
+function configure(){if(!current||!state&&!bossReplayRun)return;if(state?.prefs){state.prefs.cursorStyle='custom';state.prefs.cursorColor=$('menuCursorColor').value;state.prefs.cloneColor=$('menuCloneColor').value}if(current==='stage4'){frame.contentWindow?.postMessage({channel:CS_CAMPAIGN,event:'configure',config:{run:bossReplayRun||exportData(),replay:!!bossReplayRun,attempt:bossReplayAttempt,ghost:!bossReplayRun&&state?.runKind==='ghost',rivalAttempt:!bossReplayRun&&state?.runKind==='ghost'?state.ghostBossAttempt:null,rivalCalibration:!bossReplayRun&&state?.runKind==='ghost'?state.ghostBossCalibration:null,showGhostCursor:!bossReplayRun&&state?.runKind==='ghost'&&state.ghostCursor===true,ghostRetryMarkers:!bossReplayRun&&state?.runKind==='ghost'?state.ghostRace?.stage4?.retryMarkers||[]:[],autoStart:true,autoplay:true,playerName:bossReplayRun?.playerName||state?.playerName||playerName,prefs:bossReplayRun?{...bossReplayRun.prefs,cursorStyle:$('replayCursor').value,cursorColor:$('replayColor').value}:state?.prefs||{}}},'*');return}let config={autoStart:true,playerName:state.playerName||playerName,runId:state.runId,recordSeed:state.seeds?.[current],wordlist:state.wordlist||null,ghost:state.runKind==='ghost',nextStage:nextCampaignStage(state,current),ghostRace:state.ghostRace?.[current]||null,mode:state.mode,difficulty:state.difficulty,ammo:state.entryAmmo,prefs:state.prefs||{},fresh:launchFresh||(current==='stage1'&&launchResume&&!state.checkpoint1),resume:launchResume,checkpoint:launchResume?(current==='stage2'?state.checkpoint2:current==='stage1'?state.checkpoint1Data:current==='behemoth'?state.checkpoint3:null):null,introWatched:current==='behemoth'&&!!state.introWatched};frame.contentWindow?.postMessage({channel:CS_CAMPAIGN,event:'configure',config},'*')}
+function launch(stage,resume=false,fresh=false){
+ fitCampaignFrame(stage);current=stage;lastResult=null;state.seeds??=Object.fromEntries(STAGES.map(st=>[st,campaignSeed()]));state.recordings??={};launchResume=resume;launchFresh=fresh;state.stage=stage;persist();
+ $('menu').hidden=$('campaignEnd').hidden=true;frame.hidden=false;$('loading').hidden=false;$('loadTitle').textContent=names[stage];
+ frame.src=paths[stage][state.mode];frame.focus()
+}
+function openBossReplay(run,attempt,autoplay=false){fitCampaignFrame('stage4');bossReplayAuto=autoplay;bossReplayRun=run;bossReplayAttempt=attempt;current='stage4';$('replayPanel').hidden=true;$('menu').hidden=$('campaignEnd').hidden=true;frame.hidden=false;$('loading').hidden=false;$('loadTitle').textContent='STAGE 4 REPLAY';frame.src=paths.stage4[run.mode];}
+window.openBossReplay=openBossReplay;
+function showMenu(){const shiftReplay=bossReplayRun?.mode==='type';$('modeActions').hidden=!shiftReplay;if(shiftReplay)chosenMode='type';bossReplayRun=null;bossReplayAttempt=null;current=null;lastResult=null;frame.hidden=true;frame.removeAttribute('src');$('loading').hidden=$('campaignEnd').hidden=true;$('menu').hidden=false;refreshMenu();window.CSOnline?.recover()}
+function startNew(){if($('modeActions').hidden)return;let custom=chosenMode==='type'?getVocabulary():null;if(chosenMode==='type'&&!vocabularyForm.validate()){$('importStatus').textContent='Check the missing custom phrase length groups before starting.';$('wordForm').hidden=false;$('wordToggle').setAttribute('aria-expanded','true');return}state={version:2,playerName,runKind:'campaign',wordlist:chosenMode==='type'?getVocabulary():null,leaderboardEligible:!custom,rankResumePolicy:2,...(custom?{rankDisqualified:'custom_vocabulary'}:{}),recordings:{},seeds:Object.fromEntries(STAGES.map(st=>[st,campaignSeed()])),runId:String(Date.now())+'-'+campaignSeed().toString(16),mode:chosenMode,difficulty:chosenDiff,stage:'stage1',entryAmmo:8,checkpoint1:0,checkpoint2Id:0,checkpoint2:null,introWatched:false,reports:{},prefs:menuPrefs(),startedAt:new Date().toISOString()};launch('stage1',false,true)}
+function continueRun(){if(!state||state.mode!==chosenMode||state.stage==='complete')return;if(!CSLeaderboardMetrics.samePlayer(state.playerName,playerName)){state.sourcePlayerName??=state.playerName;state.rankDisqualified='player_changed';state.leaderboardEligible=false;}state.playerName=playerName;state.prefs={...state.prefs,...menuPrefs()};chosenMode=state.mode;chosenDiff=state.difficulty;launch(state.stage,true,false)}
+function prefs(p){if(!p)return;let priorBindings=state.prefs?.bindings;state.prefs={...state.prefs,...p};if(p.bindings&&priorBindings)state.prefs.bindings={...priorBindings,...p.bindings};if(typeof p.sound==='boolean')$('menuSound').checked=p.sound;$('menuBorder').checked=false;state.prefs.border=false;if([66,82,100].includes(+p.trackRadius))$('menuTrackSize').value=String(p.trackRadius);try{localStorage.setItem('cs.menu.prefs',JSON.stringify(menuPrefs()))}catch{}if(state.prefs.bindings)delete state.prefs.bindings.fullscreen;if(['easy','standard','hard','elite'].includes(p.difficulty)){state.difficulty=p.difficulty;chosenDiff=p.difficulty}}
+window.addEventListener('message',e=>{
+ const d=e.data;if(e.source!==frame.contentWindow||d?.channel!==CS_CAMPAIGN||(!state&&!bossReplayRun)||!current||d.stage!==current)return;if(bossReplayRun){if(d.event==='ready'){configure();$('loading').hidden=true;}else if(d.event==='launchError'){$('loading').hidden=true;$('importStatus').textContent=d.message||'Unable to start recorded Evil Genius.'}else if(d.event==='menu')showMenu();return;}
+ if(d.event==='ready'){if(d.ready){configure();frame.focus()}else{$('loading').hidden=true}} 
+ else if(d.event==='started'){$('loading').hidden=true;prefs(d.prefs);launchFresh=false;persist()}
+ else if(d.event==='launchError'){$('loading').hidden=true;if(current!=='stage4'){showMenu();$('modeActions').hidden=false;refreshMenu()}$('importStatus').textContent=d.message||'Unable to start the stage.'}
+ else if(d.event==='checkpoint'){prefs(d.prefs);if(current==='stage1'){state.checkpoint1=d.id;state.checkpoint1Data=d.checkpoint;}if(current==='stage2'){state.checkpoint2Id=d.id;state.checkpoint2=d.checkpoint}if(current==='behemoth')state.checkpoint3=d.checkpoint;persist()}
+ else if(d.event==='achievementInput'){if(CSAchievements.input(state,d.attempt,d.ms,d.kind,d.ok))persist()}
+ else if(d.event==='achievementBoss'&&current==='stage4'&&['better_than_yesterday','final_attack'].includes(d.id)){if(CSAchievements.award(state,d.id))persist()}
+ else if(d.event==='achievementDoor'){if(CSAchievements.door(state,d.id))persist()}
+ else if(d.event==='achievementLair'&&current==='stage2'&&d.stage==='stage2'&&/^S2-(17|18|19)$/.test(d.room||'')){if(CSAchievements.award(state,'developer_lair'))persist()}
+ else if(d.event==='captureDelta'){if(d.packet?.header?.stage!==current)return;if(mergePacket(state,d.packet)){savePacket(d.packet);if(d.packet.header.outcome==='victory'&&lastResult?.win)window.CSOnline?.submitCurrent();}}
+ else if(d.event==='capture'){if(!d.recording||d.recording.stage!==current)return;state.recordings??={};let arr=state.recordings[current]??=[];let i=arr.findIndex(x=>x.attemptId===d.recording.attemptId);if(i<0)arr.push(d.recording);else arr[i]=d.recording;if(d.recording.outcome==='victory'&&lastResult?.win)window.CSOnline?.submitCurrent();}
+ else if(d.event==='restartStage'){prefs(d.prefs);delete state.reports[current];if(current==='stage1'){state.checkpoint1=0;state.checkpoint1Data=null;}if(current==='stage2'){state.checkpoint2Id=0;state.checkpoint2=null;}if(current==='behemoth')state.checkpoint3=null;state.partial=false;state.outcome=null;launch(current,false,true);}
+
+ 
+ else if(d.event==='bossAttempts'&&current==='stage4'){state.recordings.stage4=d.attempts||[];persist()}
+ else if(d.event==='result'){prefs(d.prefs);lastResult={win:!!d.win,ammo:d.ammo,introWatched:d.introWatched};state.reports[current]={...d.report,playerName:state.playerName};if(window.CSTelemetry)state.reports[current].earnedRank=CSTelemetry.rankForReport(current,state.reports[current],state.mode);if(state.mode==='type')state.reports[current].earnedRankModel='shift-benchmark-v55';state.lastAmmo=d.ammo;state.introWatched=state.introWatched||!!d.introWatched;if(current==='stage4'){state.recordings.stage4=d.attempts||state.recordings.stage4||[];state.stage=d.win?'complete':'stage4';state.outcome=d.win?'victory':'defeat';state.finishedAt=new Date().toISOString();state.partial=!d.win}else if(current==='behemoth'&&d.win&&state.runKind==='ghost'&&!nextCampaignStage(state,current)){state.stage='complete';state.outcome='victory';state.finishedAt=new Date().toISOString();state.partial=false}else if(current==='behemoth'&&d.win){state.stage='stage4';state.partial=false}CSAchievements.result(state,current);persist();window.CSOnline?.stageResult(current,!!d.win)}
+ else if(d.event==='partial'){state.partial=true;state.finishedAt=new Date().toISOString();persist();showEnd()}
+ else if(d.event==='download'){downloadRun(true)}
+ 
+ else if(d.event==='next'&&lastResult?.win){let next=nextCampaignStage(state,current);if(!next){state.stage='complete';state.outcome='victory';state.partial=false;state.finishedAt=new Date().toISOString();persist();showEnd()}else{state.entryAmmo=Number.isInteger(lastResult.ammo)?Math.max(0,Math.min(8,lastResult.ammo)):8;state.stage=next;launch(state.stage,false,true)}}
+ else if(d.event==='menu'){if(current==='stage4'&&d.attempts)state.recordings.stage4=d.attempts;prefs(d.prefs);persist();showMenu()}
+});
+function showEnd(){current=null;frame.hidden=true;frame.removeAttribute('src');$('menu').hidden=$('loading').hidden=true;$('campaignEnd').hidden=false;$('campaignEnd').querySelector('h2').textContent=state.stage==='complete'&&state.outcome==='victory'?'SIGNAL SURVIVED':'PARTIAL CAMPAIGN REPORT';$('campaignEnd').querySelector('p').textContent=state.stage==='complete'&&state.outcome==='victory'?'Completed encounters recorded. Export the compressed run for replay.':'Your completed and attempted stages remain available; this is not a complete campaign.';$('finalStats').replaceChildren();for(let st of ALL_STAGES){let r=state.reports[st];if(!r)continue;let card=document.createElement('div');card.className='result-card';let small=document.createElement('small');small.textContent=names[st]+' · '+(CSTelemetry.rankLabels[CSTelemetry.rankForReport(st,r,state.mode)]||'NOT ENOUGH DATA').toUpperCase();let main=document.createElement('strong');let t=r.typing?.summary?.wpm??r.typing?.wpm??r.telemetry?.typing?.wpm;main.textContent=state.mode==='type'&&Number.isFinite(t)?t+' WPM':r.shots!=null?r.shots+' shots':'CLEARED';let detail=document.createElement('p');let sec=r.elapsed??r.activeSeconds??0;detail.textContent='Time '+Math.floor(sec/60)+':'+String(Math.floor(sec%60)).padStart(2,'0')+(r.win!==false&&r.outcome!=='defeat'?' · Cleared':' · Incomplete');let rank=document.createElement('p');rank.textContent='EARNED PERFORMANCE · '+(CSTelemetry.rankLabels[CSTelemetry.rankForReport(st,r,state.mode)]||'NOT ENOUGH DATA').toUpperCase();card.append(small,main,detail);if(state.mode==='type'&&window.CSShiftReport){let detail=document.createElement('details'),heading=document.createElement('summary'),content=document.createElement('div');heading.textContent='KEYSTROKE & FLOW ANALYSIS';detail.append(heading,content);card.append(detail);detail.addEventListener('toggle',()=>{card.style.gridColumn=detail.open?'1 / -1':'';if(detail.open&&!content.classList.contains('cs-shift-report'))CSShiftReport.mount(content,st,r,{events:st==='stage4'?state.recordings?.stage4?.at(-1)?.events:undefined})})}$('finalStats').append(card)}if(state.runKind==='ghost'){let rows=(state.ghostStages||STAGES).filter(st=>st!=='stage4').map(st=>({name:names[st],...state.reports?.[st]?.attackRace})),p=0,g=0,pm=0,gm=0;for(let r of rows){p+=r.player||0;g+=r.clone||0;pm+=r.playerMs||0;gm+=r.cloneMs||0;let el=document.createElement('div');el.className='result-card';el.textContent=r.name+' · YOU '+(r.player||0)+' / CLONE '+(r.clone||0)+' · unmatched '+(r.unmatched||0);$('finalStats').append(el)}let a=document.createElement('div');a.className='result-card';a.textContent=(state.stage==='complete'?'ATTACK GHOST RESULT · ':'PARTIAL ATTACK GHOST · ')+(p===g?pm===gm?'TIE':pm<gm?'YOU WIN':'CLONE WINS':p>g?'YOU WIN':'CLONE WINS')+' · '+p+' / '+g+' · non-leaderboard';$('finalStats').append(a)}}
+$('newRun').onclick=startNew;$('continueRun').onclick=continueRun;$('mainMenu').onclick=showMenu;$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>{})};
+$('backModes').onclick=()=>{$('modeActions').hidden=true;$('importStatus').textContent='';refreshMenu()};for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{modeSelected=true;chosenMode=b.dataset.mode;$('modeActions').hidden=false;$('importStatus').textContent='';refreshMenu()};for(let b of document.querySelectorAll('[data-diff]'))b.onclick=()=>{chosenDiff=b.dataset.diff;refreshMenu()};
+
+$('saveCompressed').onclick=()=>downloadRun(true);
+$('watchCurrent').onclick=()=>{try{CSReplay.open(exportData())}catch(e){$('exportInfo').textContent=e.message}};
+
+const commands={'ACHIEVEMENTS':()=>$('openAchievements').click(),'CUSTOM':()=>$('wordToggle').click(),'MOD':()=>$('chooseMouse').click(),'MOUSE OF THE DEAD':()=>$('chooseMouse').click(),'BACK TO ROOT MENU':()=>$('backModes').click(),'BACK TO MAIN MENU':()=>$('backModes').click(),'SHIFT HAPPENS':()=>$('chooseType').click(),'CASUAL':()=>document.querySelector('[data-diff=easy]').click(),'STANDARD':()=>document.querySelector('[data-diff=standard]').click(),'HARD':()=>document.querySelector('[data-diff=hard]').click(),'ELITE':()=>document.querySelector('[data-diff=elite]').click(),'BEGIN THE NIGHT':startNew,'CONTINUE CAMPAIGN':continueRun,'LOAD JSON':()=>$('importBoss').click(),'LOAD RUN':()=>$('importBoss').click(),'LEADERBOARD':()=>$('openLeaderboard').click(),'GHOST A RUN':()=>$('importGhost').click(),'ATTACK GHOST':()=>$('importGhost').click()};
+let cmd='';window.addEventListener('keydown',e=>{if(!document.getElementById('leaderboardPanel')?.hidden||!$('achievementsPanel').hidden||!$('namePanel').hidden||$('menu').hidden||!$('wordDialog').hidden||!$('replayPanel').hidden||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;if(e.code==='Enter'){e.preventDefault();if(cmd&&commands[cmd]&&(!$('modeActions').hidden||['MOD','MOUSE OF THE DEAD','SHIFT HAPPENS','ACHIEVEMENTS'].includes(cmd)))commands[cmd]();else if(!$('modeActions').hidden)startNew();cmd='';$('typed').textContent='Click any menu button.';return}if(e.code==='Backspace'){cmd=cmd.slice(0,-1);e.preventDefault()}else if(e.key?.length===1&&/[a-z0-9 ]/i.test(e.key)){e.preventDefault();let k=e.key.toUpperCase();cmd+=k;if(!Object.keys(commands).some(x=>x.startsWith(cmd)))cmd=Object.keys(commands).some(x=>x.startsWith(k))?k:'';if(commands[cmd]&&(!$('modeActions').hidden||['MOD','MOUSE OF THE DEAD','SHIFT HAPPENS','ACHIEVEMENTS'].includes(cmd))){commands[cmd]();cmd=''}}else return;$('typed').textContent=cmd||'Click any menu button.'});
+campaignKeyMenu(()=>$('campaignEnd').hidden===false,()=>[$('saveCampaign'),$('saveCompressed'),$('watchCurrent'),$('mainMenu')]);
+
+function calibrationProfile(){let stages=Object.fromEntries(STAGES.map(st=>{let r=state.reports?.[st];if(!r)return [st,null];let m=metrics(r,state.mode),q=r.telemetry||{},p=r.performance||{},typing=r.typing?.summary||r.typing||q.typing||{};let attack=q.performance?.attacks||[];let response=attack.map(x=>x.responseSeconds).filter(Number.isFinite).sort((a,b)=>a-b);return [st,{...m,mode:state.mode,peakBurst:q.peak1||r.fastestBurst||null,reloadTiming:q.reloadTiming||q.performance?.reloadTiming||p.reloadTiming||null,cursorTravel:r.cursorTravel??q.cursorTravel??null,typingWpm:typing.wpm??null,typingAccuracy:typing.accuracy??null,medianBossResponseSeconds:response.length?response[Math.floor(response.length/2)]:null,reportAvailable:true,recordedAttempts:state.recordings?.[st]?.length||0}]}));let values=Object.values(stages).filter(Boolean),shots=values.reduce((n,s)=>n+s.shots,0),hits=values.reduce((n,s)=>n+s.hits,0);return {schema:'cs-stage4-calibration-v1',mode:state.mode,difficulty:state.difficulty,allThreeReports:STAGES.every(st=>!!stages[st]),allThreeVictorious:STAGES.every(st=>stages[st]?.cleared),stages,totals:{shots,hits,accuracy:state.mode==='mouse'&&shots?100*hits/shots:null,activeSeconds:values.reduce((n,s)=>n+s.time,0),saved:values.reduce((n,s)=>n+s.saved,0),lost:values.reduce((n,s)=>n+s.lost,0)}}}
+function exportData(){CSAchievements.data(state);return {format:'cs-combative-run-v2',...state,ghostRace:undefined,ghostBossCalibration:undefined,gameVersion:'campaign-v23-leaderboards',captureFormat:'delta-v1',leaderboardEligible:state.leaderboardEligible===true&&state.runKind==='campaign'&&!state.wordlist,checkpoint2:state.stage==='stage2'?state.checkpoint2:undefined,checkpoint1Data:state.stage==='stage1'?state.checkpoint1Data:undefined,checkpoint3:state.stage==='behemoth'?state.checkpoint3:undefined,_captureSavedAt:undefined,completed:(state.runKind==='ghost'?(state.ghostStages||STAGES):ALL_STAGES).every(st=>metrics(state.reports?.[st],state.mode)?.cleared),calibration:calibrationProfile(),exportedAt:new Date().toISOString()}}
+async function downloadRun(){if(!state)return;try{if(!window.CompressionStream)throw Error('This browser does not support compressed export. Use a current Edge, Chrome or Firefox.');window.CSOnline?.submitCurrent();let raw=JSON.stringify(exportData()),blob=new Blob([raw],{type:'application/json'}),rawSize=blob.size;let ext='.json.gz';blob=await new Response(blob.stream().pipeThrough(new CompressionStream('gzip'))).blob();let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='Combative_Sticks_'+(state.mode==='type'?'Shift':'MOD')+'_Campaign_Run'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(u),10000);let msg='Exported '+Math.round(blob.size/1024)+' KB ('+Math.round(rawSize/1024)+' KB JSON).';$('exportInfo').textContent=msg;$('importStatus').textContent=msg}catch(e){$('exportInfo').textContent=$('importStatus').textContent=e.message}}
+let importAction='replay';
+function chooseFile(action){importAction=action;$('importFile').value='';$('importFile').click()}
+$('importBoss').onclick=()=>chooseFile('boss');$('importReplay').onclick=()=>chooseFile('replay');$('importGhost').onclick=()=>chooseFile('ghost');
+async function readRun(file){if(!file||file.size>50*1024*1024)throw Error('Choose a run JSON or JSON.GZ under 50 MB.');let header=new Uint8Array(await file.slice(0,2).arrayBuffer()),raw;if(header[0]===31&&header[1]===139){if(!window.DecompressionStream)throw Error('This browser cannot decompress gzip.');let reader=file.stream().pipeThrough(new DecompressionStream('gzip')).getReader(),chunks=[],total=0;while(true){let {done,value}=await reader.read();if(done)break;total+=value.length;if(total>80*1024*1024){await reader.cancel();throw Error('Uncompressed recording is too large.')}chunks.push(value)}raw=await new Blob(chunks).text()}else raw=await file.text();let d=JSON.parse(raw);if(!['cs-combative-run-v2','cs-combative-campaign-v1'].includes(d.format)||!['mouse','type'].includes(d.mode)||!d.reports||typeof d.reports!=='object')throw Error('This is not a full Combative Sticks campaign run.');if(d.mode!==chosenMode)throw Error('Select '+(d.mode==='type'?'Shift Happens':'MOD')+' before importing this run.');return d}
+$('importFile').onchange=async()=>{try{let d=await readRun($('importFile').files[0]);if(importAction==='boss'){loadSavedRun(d)}else if(importAction==='ghost'){if(d.mode!=='type'&&state?.runKind==='campaign'&&state.stage!=='complete'&&!confirm('Starting a ghost replaces the active campaign slot. Export your run first if needed. Continue?'))return;await startAttackGhost(d)}else{CSReplay.open(d);$('importStatus').textContent='Replay opened.'}}catch(e){$('importStatus').textContent=e.message}};
+function loadSavedRun(d){if(d.runKind==='ghost'||d.captureReduced||d.captureGap)throw Error('Load a normal, complete-capture campaign recording. Ghost races are not resumable campaign saves.');let stage=ALL_STAGES.find(st=>!metrics(d.reports?.[st],d.mode)?.cleared)||'complete';if(stage==='stage4'&&!STAGES.every(st=>d.recordings?.[st]?.length))throw Error('A Stage 4 calibration needs all three recorded stages.');let sameOwner=CSLeaderboardMetrics.samePlayer(d.playerName,playerName)&&(d.sourcePlayerName==null||CSLeaderboardMetrics.samePlayer(d.sourcePlayerName,playerName));let ranked=CSLeaderboardMetrics.rankedResumeEligible(d,playerName);state={...d,version:2,playerName,sourcePlayerName:d.sourcePlayerName||d.playerName||null,stage,runKind:'campaign',partial:false,completed:stage==='complete',recordings:{...d.recordings},reports:{...d.reports},prefs:{...(d.prefs||{}),...menuPrefs()},leaderboardEligible:ranked,rankResumePolicy:2,...(!sameOwner?{rankDisqualified:'player_changed'}:{})};CSAchievements.restoreOwn(state,d);if(stage==='stage1'&&!state.checkpoint1Data)state.checkpoint1=0;if(stage==='stage2'&&!state.checkpoint2)state.checkpoint2Id=0;for(const st of STAGES)for(const a of state.recordings[st]||[]){let header={...a},delta={};for(const k of CAPTURE_TRACKS){delta[k]=header[k]||[];delete header[k]}savePacket({header,delta,starts:Object.fromEntries(CAPTURE_TRACKS.map(k=>[k,0])),seq:0})}chosenDiff=state.difficulty||'standard';if(stage==='stage2'&&!state.checkpoint2||stage==='behemoth')state.entryAmmo=state.lastAmmo??state.entryAmmo??8;if(stage==='complete'){persist();showEnd()}else {launch(stage,stage==='stage1'&&!!state.checkpoint1Data||stage==='stage2'&&!!state.checkpoint2||stage==='behemoth',false)}window.CSOnline?.submitCurrent();}
+function chooseGhostCursor(mode){
+ return new Promise(resolve=>{let dlg=document.createElement('dialog');dlg.style.cssText='background:#152027;color:#e6e9e9;border:1px solid #64717a;padding:22px;max-width:min(420px,90vw);box-sizing:border-box;z-index:100';dlg.innerHTML='<h2 style="font-size:23px;margin:0 0 12px;color:#e4bd86">GHOST RUN</h2><label style="display:flex;align-items:center;gap:9px;font-size:14px"><input type="checkbox" checked> Show clone cursor + laser trail</label><p style="font-size:12px;color:#bac6cb">Optional. Shows the clone aiming at live targets, with an 80-pixel laser trail. Impact markers remain visible even with the cursor off.</p><div class="actions"><button class="primary" value="start">START GHOST RUN</button><button value="cancel">CANCEL</button></div>';
+ if(mode==='type'&&state?.runKind==='campaign'&&state.stage!=='complete'){
+  let warning=document.createElement('p');warning.style.cssText='font-size:12px;color:#e4bd86';warning.textContent='Starting this ghost replaces the unfinished '+(state.mode==='mouse'?'MOD':'Shift Happens')+' campaign in the active slot. Export it first if you want to keep it.';dlg.querySelector('.actions').before(warning);
+ }
+ let finish=val=>{dlg.close();dlg.remove();resolve(val)};dlg.querySelector('[value=start]').onclick=()=>finish(dlg.querySelector('input').checked);dlg.querySelector('[value=cancel]').onclick=()=>finish(null);dlg.addEventListener('cancel',e=>{e.preventDefault();finish(null)});document.body.append(dlg);dlg.showModal()
+ })
+}
+function ghostSuccessfulAttempts(list,st){
+ // A checkpoint restore briefly runs reset(), which can log a zero-time Stage 1 frame
+ // before restoring the saved clock. Use the explicit restored checkpoint event instead.
+ const name=(a,e)=>a.strings?.[e[1]];
+ const valid=(a,q)=>st==='behemoth'?!['film','paused','death','deathFilm','done'].includes(a.strings?.[q[2]]):a.strings?.[q[2]]==='play';
+ const useful=(a,e)=>/^(race:|shot$|typed$|contact$|eliminate$|door:broken$)/.test(name(a,e)||'');
+ let result=[];
+ for(const original of list){
+  const events=original.events||[],states=original.states||[];
+  // CR.begin() can be interrupted by reset during restore, yielding a tiny "restarted"
+  // marker attempt. It is not a gameplay segment and must never replace a valid prefix.
+  if(original.outcome==='restarted'&&!events.some(e=>useful(original,e)))continue;
+  const restored=events.find(e=>name(original,e)==='stage:started'&&Number.isInteger(e[2])&&e[2]>0);
+  let first=states.find(q=>valid(original,q)&&(!restored||q[0]>=restored[0]));
+  if(!first)continue;
+  // Events can share a millisecond. If reset and restore were sampled together, the
+  // large clock jump identifies the actual checkpoint rather than the transient reset.
+  if(restored&&first[3]<=1){const jumped=states.find(q=>valid(original,q)&&q[0]>=restored[0]&&q[0]-restored[0]<=250&&q[3]>1000);if(jumped)first=jumped}
+  const start=Number(first[3]);if(!Number.isFinite(start))continue;
+  const id=restored?.[2]??null;
+  const retried=id!=null&&['defeat','restarted','restart stage'].includes(result.at(-1)?.outcome);
+  // A real full-stage restart supersedes the whole failed run. A retry supersedes only
+  // footage after its restored checkpoint, preserving all successful earlier encounters.
+  if(start<=0&&!restored)result=[];
+  else result=result.flatMap(prev=>{
+   if(prev._ghostStart>=start-1)return [];
+   let boundary=(prev.states||[]).find(q=>q[3]>=start);
+   if(!boundary)return [prev];
+   let cutAt=boundary[0],eventCut=-1;
+   if(id!=null){
+    // Prefer the actual saved checkpoint marker near the active-time boundary; preserve
+    // shot/kill/door events earlier in that millisecond rather than losing a completed action.
+    const matches=(prev.events||[]).map((e,i)=>({e,i})).filter(({e})=>name(prev,e)==='checkpoint'&&e[2]===id&&Math.abs(e[0]-cutAt)<=1000);
+    if(matches.length){const hit=matches.reduce((a,b)=>Math.abs(a.e[0]-cutAt)<=Math.abs(b.e[0]-cutAt)?a:b);cutAt=hit.e[0];eventCut=hit.i}
+   }
+   return [{...prev,events:eventCut>=0?prev.events.slice(0,eventCut+1):prev.events.filter(e=>e[0]<cutAt),pointer:(prev.pointer||[]).filter(p=>p[0]<=cutAt),states:prev.states.filter(q=>q[0]<=cutAt)}];
+  });
+  // Drop the transient zero-time pre-restore state and pointer. Preserve the original
+  // event wall clock (relative boss and room timings remain intact).
+  const from=restored?first[0]:-Infinity;
+  result.push({...original,_ghostStart:start,_ghostRetryCheckpoint:retried?id:null,events:restored?events.slice(events.indexOf(restored)):events,states:restored?states.slice(states.indexOf(first)):states,pointer:(original.pointer||[]).filter(q=>q[0]>=from)});
+ }
+ return result
+}
+function ghostPointerTrack(list,st){
+ let track=[];for(let a of list){let states=a.states||[],pts=a.pointer||[],valid=s=>{let status=a.strings?.[s[2]];return st==='behemoth'?!['film','paused','death','deathFilm','done'].includes(status):status==='play'},first=states.find(valid);if(!first||!pts.length)continue;
+ let start=first[3];track=track.filter(v=>v[0]<start);let i=0,last=-Infinity;
+ for(let p of pts){while(i+1<states.length&&states[i+1][0]<=p[0])i++;let s=states[i],b=states[i+1];if(!valid(s)||p[0]<s[0])continue;let f=b&&valid(b)&&b[0]>s[0]?Math.max(0,Math.min(1,(p[0]-s[0])/(b[0]-s[0]))):0,ms=Math.round(s[3]+(b?b[3]-s[3]:0)*f);
+ if(ms<start||ms-last<25)continue;track.push([ms,p[1],p[2],1]);last=ms
+ }}return track.sort((a,b)=>a[0]-b[0])
+}
+// Legacy captures contain all actor identities, first samples, contacts and eliminations,
+// but no race key for Crawler's panic spawns. Recover only enemies born after the boss,
+// in the real spawn order (including enemies that survived); never infer a kill without
+// an elimination event. New captures also supply exact spawn timestamps and keys.
+function ghostCrawlerPanic(attempt){
+ const S=attempt.strings||[],ss=attempt.states||[],events=attempt.events||[];
+ if(!ss.length)return [];
+ const val=v=>Array.isArray(v)&&v[0]==='s'?S[v[1]]:v;
+ const begin=ss[0][0],end=Math.max(ss.at(-1)[0],events.at(-1)?.[0]??0);
+ const msAt=t=>{let lo=0,hi=ss.length-1;while(lo<hi){let m=(lo+hi+1)>>1;if(ss[m][0]<=t)lo=m;else hi=m-1}let a=ss[lo],b=ss[lo+1],f=b&&b[0]>a[0]?Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0]))):0;return a[3]+(b?b[3]-a[3]:0)*f};
+ const meta=new Map((attempt.entityMeta||[]).map(q=>[q[0],q]));
+ const eliminations=new Map(events.filter(e=>S[e[1]]==='eliminate').map(e=>[e[2],e[0]]));
+ const explicit=events.filter(e=>S[e[1]]==='race:spawn'&&/^s3:panic[0-8]$/.test(val(e[2]))).map(e=>({entity:e[3],key:val(e[2]),base:e[4]}));
+ let spawned=explicit;
+ if(!spawned.length){
+  let first=new Map();for(let [t,...rows] of attempt.actorFrames||[]){if(t<begin||t>end)continue;for(let q of rows)if(q.length>9&&!first.has(q[0]))first.set(q[0],t)}
+  let boss=[...first].find(([id,t])=>S[meta.get(id)?.[1]]==='boss'&&S[meta.get(id)?.[3]]==='OriginalCrawler');
+  if(!boss)return [];
+  const cycle=['EvilHippie','Redheadhippie','FemaleZombie','oldman2'];
+  let candidates=[...first].filter(([id,t])=>t>boss[1]&&id>boss[0]&&S[meta.get(id)?.[1]]==='enemy').sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
+  spawned=[];for(let [entity,t] of candidates){let n=spawned.length;if(n>=9||S[meta.get(entity)?.[3]]!==cycle[n%4])break;spawned.push({entity,key:'s3:panic'+n,base:msAt(t)})}
+ }
+ return spawned.filter(q=>Number.isFinite(q.base)).map(q=>({...q,killMs:eliminations.has(q.entity)?Math.max(0,Math.round(msAt(eliminations.get(q.entity))-q.base)):null}));
+}
+function ghostCivilianTracks(list,st){
+ const plans={};
+ for(const a of list){
+  let S=a.strings||[],ss=a.states||[],val=x=>Array.isArray(x)&&x[0]==='s'?S[x[1]]:x;
+  if(!ss.length)continue;
+  const es=(a.events||[]).map(e=>[e[0],S[e[1]],...e.slice(2).map(val)]);
+  function at(t){let lo=0,hi=ss.length-1;while(lo<hi){let m=(lo+hi+1)>>1;if(ss[m][0]<=t)lo=m;else hi=m-1}let x=ss[lo],y=ss[lo+1],f=y&&y[0]>x[0]?Math.max(0,Math.min(1,(t-x[0])/(y[0]-x[0]))):0;return {scene:S[x[1]],ms:x[3]+(y?y[3]-x[3]:0)*f}}
+  let first=new Map(),roomBase=new Map(),roomFallback=new Map(),entered=new Map();
+  for(let q of ss)if(S[q[2]]==='play'&&!roomFallback.has(S[q[1]]))roomFallback.set(S[q[1]],q[3]);
+  let end=Math.max(ss.at(-1)[0],es.at(-1)?.[0]??0);
+  if(st==='stage1')for(let [t,...rows] of a.actorFrames||[]){if(t<ss[0][0]||t>end)continue;for(let q of rows)if(q.length>9&&!first.has(q[0]))first.set(q[0],t)}
+  for(let e of es){
+   if(e[1]==='race:civilian-enter')entered.set(e[2],e[3]);
+   if(st==='stage2'&&e[1]==='race:kill'){let room=String(e[2]).split(':')[0];if(!roomBase.has(room))roomBase.set(room,at(e[0]).ms-e[3])}
+  }
+  for(let e of es){
+   if(e[1]!=='victim'||!['saved','lost'].includes(e[4]))continue;
+   let q=at(e[0]),key=q.scene+':'+String(e[3]).trim().toUpperCase();
+   if(!q.scene||!e[3])continue;
+   let base=st==='stage1'?(entered.get(key)??(first.has(e[2])?at(first.get(e[2])).ms:roomFallback.get(q.scene))):(roomBase.get(q.scene)??roomFallback.get(q.scene));
+   if(!Number.isFinite(base))continue;
+   plans[key]={outcome:e[4],ms:Math.max(0,Math.round(q.ms-base))};
+  }
+ }
+ return plans
+}
+// Stage 2's successful room report contains the actual incoming damage and
+// neutralization events. Match those to the captured health samples and the
+// stable room enemy IDs. Do not assume the live player's camera performed the
+// original lean or dodge; the source encounter's result is authoritative.
+function ghostStage2Disarms(report){
+ let out=[];
+ for(const r of report?.scenes||[])if(r.cleared&&/^S2-\d+$/.test(r.id||'')){
+  for(const a of r.actions||[])if(a.event==='disarmed'&&/^E\d+$/.test(a.attacker||'')&&Number.isFinite(a.time)&&a.time>=0){
+   out.push({room:r.id,key:r.id+':enemy'+(Number(a.attacker.slice(1))-1),attacker:a.attacker,ms:Math.round(a.time*1000)});
+  }
+ }
+ return out;
+}
+function ghostStage2EncounterPlan(list,report,rows,mode,bindings){
+ let rooms={},base=0;
+ const disarms=ghostStage2Disarms(report),kills=rows.filter(r=>r[0]==='kill');
+ for(const r of report?.scenes||[]){
+  let start=base;let duration=Math.round(Number(r.time)*1000);if(!Number.isFinite(duration)||duration<0)continue;base+=duration;
+  if(!r.cleared||!/^S2-\d+$/.test(r.id||''))continue;
+  const room=r.id,targets=kills.filter(q=>q[1].startsWith(room+':enemy')).map(q=>({key:q[1],ms:q[2],disarm:disarms.some(a=>a.key===q[1])}));
+  // Every source threat must have a real recorded terminal event; otherwise
+  // leave this room on the ordinary ghost path (no blanket damage protection).
+  if(!Number.isInteger(r.kills)||targets.length!==r.kills||targets.some(q=>!Number.isFinite(q.ms)||q.ms<0))continue;
+  if(!targets.every((q,i)=>targets.some(x=>x.key===room+':enemy'+i)))continue;
+  const actions=(r.actions||[]).filter(a=>a.event==='damage'&&a.target==='player').map(a=>({key:room+':enemy'+(Number(String(a.attacker).slice(1))-1),channel:a.channel||'melee',ms:Math.round(Number(a.time)*1000),amount:0})).sort((a,b)=>a.ms-b.ms);
+  if(actions.some(a=>!Number.isFinite(a.ms)||a.ms<0||!targets.some(q=>q.key===a.key)))continue;
+  // A checkpoint replay replaces the room's prior failed attempts.
+  let ss=[];
+  for(let a of list){
+   let q=(a.states||[]).filter(q=>a.strings[q[1]]===room&&['play','travel','film','paused','result'].includes(a.strings[q[2]]));
+   let plays=q.filter(q=>a.strings[q[2]]==='play');
+   if(plays.length)ss=q;
+  }
+  if(!ss.length)continue;
+  // Source active clock starts at the sum of completed source encounter times.
+  // Individual race event timings are native local room times and report
+  // actions use the same clock. Sampling is ~15 Hz, so match within 180 ms.
+  let before=ss[0][4],last=ss[0][3]-start,ok=Number.isFinite(before),used=new Set();
+  for(let q of ss.slice(1)){
+   if(!ok)break;
+   let hp=q[4],ms=q[3]-start;
+   if(!Number.isFinite(hp)||!Number.isFinite(ms)){ok=false;break}
+   if(hp<before){
+    let matches=actions.map((a,i)=>[a,i]).filter(([a,i])=>!used.has(i)&&a.ms>=last-100&&a.ms<=ms+100);
+    if(!matches.length){let near=actions.map((a,i)=>[a,i]).filter(([a,i])=>!used.has(i)&&Math.abs(a.ms-ms)<=180).sort((u,v)=>Math.abs(u[0].ms-ms)-Math.abs(v[0].ms-ms));if(near.length)matches=[near[0]]}
+    if(!matches.length){ok=false;break}
+    let left=before-hp;
+    // More than one simultaneous recorded damage action may share a sample.
+    // Keep the exact total and give each recorded action an integer share.
+    for(let j=0;j<matches.length;j++){
+     let [a,i]=matches[j],amount=j===matches.length-1?left:Math.floor(left/(matches.length-j));
+     if(amount<=0){ok=false;break}a.amount+=amount;left-=amount;used.add(i)
+    }
+   }
+   before=hp;last=ms;
+  }
+  // If the last shot ends a room between capture frames, use its confirmed
+  // report health only to close an existing recorded damage event.
+  if(ok&&Number.isFinite(r.health)&&r.health<before){
+   let pending=actions.filter(a=>!a.amount&&Math.abs(a.ms-duration)<=180);
+   if(pending.length===1){pending[0].amount=before-r.health;before=r.health}else ok=false
+  }
+  if(!ok||actions.some(a=>a.amount<=0)||!Number.isFinite(r.health)||before!==r.health)continue;
+  let moves=[];
+  for(const a of list){
+   let S=a.strings||[],states=a.states||[],decode=x=>Array.isArray(x)&&x[0]==='s'?S[x[1]]:x;
+   const inputAction=e=>mode==='type'?CSGhostEngine.shiftInputAction(decode(e[3]),decode(e[2]),bindings,'stage2',CSGhostEngine.shiftBoundLabels(a)):decode(e[3]);
+   let eventRows=(a.events||[]).filter(e=>S[e[1]]==='input'&&['left','right','up','down','crouch'].includes(inputAction(e)));
+   if(!states.length||!states.some(q=>S[q[1]]===room&&S[q[2]]==='play'))continue;
+   let local=[],held=new Set(),entered=false;
+   for(let e of eventRows){
+    let lo=0,hi=states.length-1;while(lo<hi){let m=(lo+hi+1)>>1;if(states[m][0]<=e[0])lo=m;else hi=m-1}
+    let q=states[lo],next=states[lo+1],f=next&&next[0]>q[0]?Math.max(0,Math.min(1,(e[0]-q[0])/(next[0]-q[0]))):0;
+    let ms=Math.round(q[3]+(next?next[3]-q[3]:0)*f-start),action=inputAction(e),down=!!e[4];
+    if(!entered&&S[q[1]]===room){entered=true;for(let x of held)local.push({ms:0,action:x,down:true})}
+    if(S[q[1]]===room&&ms<=duration+150)local.push({ms:Math.max(0,Math.min(duration,ms)),action,down});
+    if(down)held.add(action);else held.delete(action)
+   }
+   // The source may hold a direction without generating an event in this room.
+   if(!entered){
+    let first=states.find(q=>S[q[1]]===room&&S[q[2]]==='play'),at=first?.[0]??0;held.clear();
+    for(let e of eventRows)if(e[0]<at){let x=inputAction(e);if(e[4])held.add(x);else held.delete(x)}
+    for(let x of held)local.push({ms:0,action:x,down:true});
+   }
+   moves=local.sort((a,b)=>a.ms-b.ms);
+  }
+  rooms[room]={targets,damage:actions,sourceStart:ss[0][4],sourceEnd:r.health,duration,moves};
+ }
+ return {version:1,rooms};
+}
+
+function ghostActionTracks(list,st,report){
+ let tracks={};const add=(k,row)=>{if(Number.isFinite(row[0]))(tracks[k]??=[]).push(row)};
+ for(let attempt of list){let es=attempt.events||[],ss=attempt.states||[],S=attempt.strings||[],decode=x=>Array.isArray(x)&&x[0]==='s'?S[x[1]]:x;
+  const ev=es.map(e=>[e[0],S[e[1]],...e.slice(2).map(decode)]);
+  function stateAt(t){let lo=0,hi=ss.length-1;while(lo<hi){let m=(lo+hi+1)>>1;if(ss[m][0]<=t)lo=m;else hi=m-1}let a=ss[lo],b=ss[lo+1];if(!a)return {ms:t,scene:''};let f=b&&b[0]>a[0]?Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0]))):0;return {ms:a[3]+(b?b[3]-a[3]:0)*f,scene:S[a[1]]}}
+  let keys=new Map(),roomBase=new Map(),fallbackBase=new Map(),lastElim=null,doors=[],contacts=[],shots=[],explicit=[];
+  for(let e of ev){
+   if(e[1]==='eliminate')lastElim=e;
+   if(e[1]==='race:kill'&&lastElim&&Math.abs(lastElim[0]-e[0])<80){let k=e[2],room=String(k).split(':')[0],base=stateAt(e[0]).ms-e[3];keys.set(lastElim[2],{k,base});if(st==='stage2'&&!roomBase.has(room))roomBase.set(room,base)}
+   if(e[1]==='door:broken')doors.push({t:e[0],id:e[2]});
+   if(e[1]==='contact')contacts.push(e);
+   if(e[1]==='shot')shots.push(e);
+   if(e[1]==='race:object')explicit.push(e)
+  }
+  if(st==='stage1')for(let q of ghostCrawlerPanic(attempt))if(!keys.has(q.entity))keys.set(q.entity,{k:q.key,base:q.base});
+  if(st==='stage2')for(const q of ghostStage2Disarms(report)){
+   if([...keys.values()].some(o=>o.k===q.key))continue;
+   let base=roomBase.get(q.room);if(!Number.isFinite(base))base=ss.find(x=>S[x[1]]===q.room&&S[x[2]]==='play')?.[3];
+   if(!Number.isFinite(base))continue;
+   // Legacy recordings did not emit race:kill for a disarm. The final
+   // accepted weapon-arm contact identifies the actor in the source capture.
+   let c=contacts.filter(e=>e[3]>0&&e[5]===true&&/^(rightarm|rightforearm|righthand)$/.test(e[4])&&stateAt(e[0]).scene===q.room&&!keys.has(e[3])&&Math.abs(stateAt(e[0]).ms-base-q.ms)<=150).sort((a,b)=>Math.abs(stateAt(a[0]).ms-base-q.ms)-Math.abs(stateAt(b[0]).ms-base-q.ms))[0];
+   if(c)keys.set(c[3],{k:q.key,base});
+  }
+  for(let q of ss){let room=S[q[1]];if(S[q[2]]==='play'&&!fallbackBase.has(room))fallbackBase.set(room,q[3])}const local=(room,t)=>st==='stage1'?stateAt(t).ms:Math.max(0,stateAt(t).ms-(roomBase.get(room)??fallbackBase.get(room)??stateAt(t).ms));
+  let confirmed=contacts.filter(e=>keys.has(e[3])&&(st==='stage1'?!e[5]&&!e[6]:st==='stage2'?e[5]===true:false)),evidence=CSGhostEngine.contactEvidence(attempt,confirmed);
+  let enemyContact=new Set();for(let e of contacts){let q=keys.get(e[3]);if(!q||st==='stage1'&&(e[5]===true||e[6]===true)||st==='stage2'&&e[5]!==true)continue;
+   let ms=Math.max(0,stateAt(e[0]).ms-q.base);add('enemy:'+q.k,[ms,'enemy',e[4],0,0,'',evidence.get(e)||{damage:0,verified:false}]);enemyContact.add(e)
+  }
+  if(st==='stage1'){
+   for(let e of shots){let scene=stateAt(e[0]).scene,hit=e[5]===true,kind=e[8],part=e[7];
+    if(hit&&kind==='breach'){add('door:stage1',[stateAt(e[0]).ms,'door',part,e[3],e[4],'']);continue}
+    if(hit&&(kind==='boss'||keys.has(e[6])))continue;
+    add('scene:'+scene,[stateAt(e[0]).ms,'visual',part,e[3],e[4],hit?'hit':'miss'])
+   }
+  }else if(st==='stage2'){
+   let used=new Set();
+   for(let e of shots){let room=e[7]||stateAt(e[0]).scene,near=contacts.filter(c=>Math.abs(c[0]-e[0])<=30&&!used.has(c));
+    let linked=false;for(let c of near){used.add(c);if(enemyContact.has(c)){linked=true;continue}if(c[3]===0&&c[5]===true&&c[4]==='projectile'){linked=true;add('scene:'+room,[local(room,c[0]),'projectile','',e[3],e[4],'']);continue}if(c[3]===0&&c[5]===true&&c[4]!=='projectile'){
+      linked=true;let door=doors.find(d=>d.id?.startsWith('stage2:'+room+':')&&d.t>=c[0]&&d.t-c[0]<5000);
+      if(!explicit.some(q=>q[2]===room&&Math.abs(q[0]-c[0])<60))add('scene:'+room,[local(room,c[0]),'object',c[4],e[3],e[4],/door/i.test(c[4])?door?.id?.split(':').at(-1)||'':'']);
+    }}
+    if(!linked)add('scene:'+room,[local(room,e[0]),'visual','',e[3],e[4],e[5]?'hit':'miss'])
+   }
+   for(let e of explicit)add('scene:'+e[2],[e[3],'object',e[5],0,0,e[4]]);
+   // V23/V24 typing and door shots during camera travel may only record the completed door.
+   // Recreate the missing contacts for a known door, without duplicating recorded impacts.
+   for(let d of doors){let [,room,id]=String(d.id).split(':');if(!room||!id)continue;let a=tracks['scene:'+room]||[],known=a.filter(q=>q[1]==='object'&&q[5]===id);let n=Math.max(0,3-known.length);
+    if(n){let end=local(room,d.t);for(let j=0;j<n;j++)add('scene:'+room,[Math.max(0,end-(n-1-j)*130),'object','exit door',0,0,id])}
+   }
+  }else if(st==='behemoth'){let hitSet=new Set(ev.filter(e=>e[1]==='hit').map(e=>e[2]));for(let e of shots)if(!hitSet.has(e[2]))add('scene:behemoth',[stateAt(e[0]).ms,'visual','',e[3],e[4],'miss'])}
+ }
+ if(st==='stage2')for(let q of report?.typing?.phrases||[]){if(q.kind!=='cover'||!q.room||!q.target||!Number.isFinite(q.at))continue;let k='scene:'+q.room;if(!(tracks[k]||[]).some(a=>a[1]==='object'&&a[5]===q.target)){for(let i=0;i<3;i++)add(k,[Math.max(0,q.at*1000-(2-i)*110),'object','cover',0,0,q.target])}}
+ // A completed typed throw-stopper has a real room/projectile identity.
+ // Match it by that identity and room clock, not the live camera projection.
+ // Old anonymous contacts from the same completion are replaced, not added
+ // a second time. MOD and older runs without a typed report stay unchanged.
+ if(st==='stage2')for(const q of report?.typing?.phrases||[]){
+  if(q.kind!=='projectile'||!/^S2-\d+$/.test(q.room||'')||typeof q.target!=='string'||!q.target||typeof q.text!=='string'||q.text.length!==1||!Number.isFinite(q.at)||q.at<0)continue;
+  const ms=Math.round(q.at*1000),key='projectile:'+q.room+':'+q.target,scene=tracks['scene:'+q.room]||[];
+  if(tracks[key]?.length)continue;
+  const prior=scene.map((row,i)=>({row,i})).filter(v=>v.row[1]==='projectile'&&Math.abs(v.row[0]-ms)<=200).sort((a,b)=>Math.abs(a.row[0]-ms)-Math.abs(b.row[0]-ms))[0];
+  if(prior)scene.splice(prior.i,1);
+  add(key,[ms,'projectile',q.text,0,0,q.target]);
+ }
+ for(let a of Object.values(tracks))a.sort((x,y)=>x[0]-y[0]);return tracks
+}
+// Wave-scoped incoming evidence. Older waves with no actual HP losses
+// can safely protect against matched attacks. A legacy loss with missing
+// attacker evidence is never converted into blanket protection.
+function ghostStage1WavePlan(list,rows){
+ let waves={};
+ for(let wave of [1,2]){
+  let scene='S1-'+wave,keys=rows.filter(r=>r[0]==='kill'&&String(r[1]).startsWith('s'+wave+':spawn')).map(r=>r[1]),damage=[],valid=false,verified=true;
+  if(!keys.length)continue;
+  for(const a of list){
+   let S=a.strings||[],ss=(a.states||[]).filter(q=>S[q[1]]===scene&&S[q[2]]==='play');
+   if(ss.length<2)continue;valid=true;
+   let loss=0;for(let i=1;i<ss.length;i++)loss+=Math.max(0,ss[i-1][4]-ss[i][4]);
+   let val=x=>Array.isArray(x)&&x[0]==='s'?S[x[1]]:x;
+   let local=(a.events||[]).filter(e=>S[e[1]]==='race:incoming'&&e[0]>=ss[0][0]-100&&e[0]<=ss.at(-1)[0]+100&&keys.includes(val(e[2]))&&Number.isFinite(e[3])&&e[3]>0&&Number.isFinite(e[4])).map(e=>({key:val(e[2]),amount:e[3],ms:e[4]}));
+   if(local.reduce((n,d)=>n+d.amount,0)!==loss){verified=false;break}damage.push(...local);
+  }
+  if(valid&&verified)waves[wave]={keys:[...new Set(keys)],damage:damage.sort((a,b)=>a.ms-b.ms)};
+ }
+ return waves;
+}
+// Visual-only ghost camera turns. Exact successful report turns take precedence.
+function ghostCrawlerTurns(list,report,mode,bindings){
+ const exact=(Array.isArray(report?.cameraTurns)?report.cameraTurns:[]).filter(q=>q?.stage===3&&Number.isFinite(q.at)&&q.at>=0&&['front','rear'].includes(q.facing)&&['player','rear-attack-completed'].includes(q.source)).map(q=>({ms:Math.round(q.at*1000),facing:q.facing}));
+ if(exact.length)return exact.sort((a,b)=>a.ms-b.ms);
+ // Legacy captures: follow actual recorded camera direction, not a hardcoded
+ // key. Use normalized turn actions to refine the timestamp when available.
+ const out=[];
+ for(const a of list){
+  let ss=a.states||[],S=a.strings||[],camera=a.camera||[];
+  if(!ss.length)continue;
+  function at(t){let lo=0,hi=ss.length-1;while(lo<hi){let m=(lo+hi+1)>>1;if(ss[m][0]<=t)lo=m;else hi=m-1}let q=ss[lo],b=ss[lo+1],f=b&&b[0]>q[0]?Math.max(0,Math.min(1,(t-q[0])/(b[0]-q[0]))):0;return {ms:Math.round(q[3]+(b?b[3]-q[3]:0)*f),valid:S[q[1]]==='S1-3'&&S[q[2]]==='play'&&t>=ss[0][0]&&t<=ss.at(-1)[0]}}
+  const decode=x=>Array.isArray(x)&&x[0]==='s'?S[x[1]]:x;
+  let inputs=(a.events||[]).filter(e=>S[e[1]]==='input'&&(mode==='type'?CSGhostEngine.shiftInputAction(decode(e[3]),decode(e[2]),bindings,'stage1',CSGhostEngine.shiftBoundLabels(a)):(Array.isArray(e[3])?S[e[3][1]]:e[3]))==='turn'&&e[4]===1&&at(e[0]).valid),last=null,n=0;
+  for(const c of camera){
+   if(c.length<7||!at(c[0]).valid)continue;
+   let delta=c[6]-c[3],facing=delta>100?'rear':delta < -100?'front':null;if(!facing)continue;
+   if(last&&last!==facing){let input=inputs.findLast(e=>e[0]<=c[0]&&c[0]-e[0]<=1000),ms=at(input?.[0]??c[0]).ms;out.push({ms,facing});n++}
+   last=facing;
+  }
+  // Older captures with an action track but no camera samples can still show
+  // a generic recorded turn, without inventing its facing or automatic return.
+  if(!n&&!camera.length)for(let e of inputs)out.push({ms:at(e[0]).ms,facing:null});
+ }
+ return out.sort((a,b)=>a.ms-b.ms).filter((q,i,arr)=>!i||q.ms!==arr[i-1].ms||q.facing!==arr[i-1].facing);
+}
+// Build a Crawler encounter track from the *successful* checkpoint footage.
+// All times are active gameplay milliseconds, never wall-clock/cinematic time.
+// Keep the recording unchanged; this compact local plan also works with downloaded ghosts.
+function ghostCrawlerEncounterPlan(list){
+ for(const a of [...list].reverse()){
+  const S=a.strings||[],ss=a.states||[],decode=x=>Array.isArray(x)&&x[0]==='s'?S[x[1]]:x;
+  const ev=(a.events||[]).map(e=>[e[0],S[e[1]],...e.slice(2).map(decode)]);
+  const bossMeta=(a.entityMeta||[]).find(q=>S[q[1]]==='boss'&&S[q[3]]==='OriginalCrawler');
+  if(!bossMeta||!ss.length)continue;
+  const bid=bossMeta[0],death=ev.find(e=>e[1]==='eliminate'&&e[2]===bid);
+  if(!death)continue;
+  const firstWall=ss[0][0],lastWall=death[0];
+  function at(t){let lo=0,hi=ss.length-1;while(lo<hi){let m=(lo+hi+1)>>1;if(ss[m][0]<=t)lo=m;else hi=m-1}let p=ss[lo],q=ss[lo+1],f=q&&q[0]>p[0]?Math.max(0,Math.min(1,(t-p[0])/(q[0]-p[0]))):0;return p[3]+(q?q[3]-p[3]:0)*f}
+  let raw=[],actorLast=new Map(),firstActor=new Map(),allFrames=[];
+  for(let [wall,...rows] of a.actorFrames||[]){
+   if(wall<firstWall||wall>lastWall+150)continue;
+   for(let q of rows){if(q.length<10){if(q.length===2&&q[1]===-1)actorLast.delete(q[0]);continue}
+    actorLast.set(q[0],q);if(!firstActor.has(q[0]))firstActor.set(q[0],{wall,q});
+    if(q[0]===bid)raw.push({wall,q});
+   }
+   if(wall<=lastWall)allFrames.push({wall,actors:new Map(actorLast)});
+  }
+  if(raw.length<8||!raw.some(r=>r.q[5]<=0))continue;
+  const base=at(raw[0].wall),local=t=>Math.max(0,Math.round(at(t)-base));
+  let frames=[],encounters=[],enc=-1,lastVisible=false;
+  for(let {wall,q} of raw){
+   const state=S[q[6]],visible=q[9]===0&&!['exit','hidden','anticipate','warning','drag'].includes(state);
+   if(visible&&!lastVisible){enc++;encounters.push({start:local(wall),end:null,state,sequence:null,points:[],intent:null,phase2:false})}
+   if(!visible&&lastVisible&&enc>=0)encounters[enc].end=local(wall);
+   if(enc>=0&&visible){
+    if(state==='rear')encounters[enc].state='rear';
+    if(state==='playerRush')encounters[enc].intent='player';
+    if(state==='rescueRush'||state==='grapple')encounters[enc].intent='victim';
+   }
+   lastVisible=visible;
+   // [active ms,x,y,z,rotation,hp,state,motion,motionTime,visibility,mask,walkPhase,attack,attacking,encounter]
+   let f=[local(wall),q[1],q[2],q[3],q[4],q[5],state,S[q[7]],q[8],q[9],q[10],q[11]??q[8],q[13]??0,q[18]??0,enc];
+   if(frames.length&&frames.at(-1)[0]===f[0])frames[frames.length-1]=f;else frames.push(f);
+  }
+  if(!encounters.length||frames.at(-1)[5]>0)continue;
+  const finish=local(death[0]);
+  for(let e of encounters)if(e.end===null)e.end=finish;
+  const encounterAt=ms=>{for(let i=encounters.length-1;i>=0;i--)if(ms>=encounters[i].start-80)return i;return 0};
+  const contacts=ev.filter(e=>e[1]==='race:boss-hit'&&e[0]>=raw[0].wall&&e[0]<=lastWall);
+  let hits=contacts.map(e=>({ms:local(e[0]),wall:e[0],part:e[4]||'torso',key:String(e[2]).split(':hit:')[0],damage:0}));
+  if(!hits.length)hits=ev.filter(e=>e[1]==='contact'&&e[3]===bid&&!e[5]&&!e[6]&&e[0]>=raw[0].wall&&e[0]<=lastWall).map(e=>({ms:local(e[0]),wall:e[0],part:e[4]||'torso',key:'',damage:0}));
+  if(!hits.length)continue;
+  for(let h of hits){h.enc=encounterAt(h.ms);if(h.key.startsWith('points:')){let e=encounters[h.enc];e.phase2=true;if(e.points.length<3)e.points.push(h.part)}}
+  let sequences=ev.filter(e=>e[1]==='race:sequence'&&e[0]>=raw[0].wall&&e[0]<=lastWall).map(e=>({ms:local(e[0]),key:e[2],time:e[3],enc:encounterAt(local(e[0]))}));
+  for(let s of sequences){let e=encounters[s.enc];e.sequence=s.key;if(String(s.key).startsWith('points:'))e.phase2=true}
+  let phase2=false;for(let e of encounters){phase2=phase2||e.phase2||e.state==='rear';e.phase2=phase2}
+  // Assign the actual captured HP decreases to the corresponding real accepted contacts.
+  // One sampled frame can contain several contacts; split that frame's damage between them.
+  let prev=raw[0],unattributed=0;for(let r of raw.slice(1)){
+   const damage=(prev.q[5]-r.q[5])/10;
+   if(damage>0){
+    let near=hits.filter(h=>h.wall>prev.wall&&h.wall<=r.wall);
+    if(!near.length){let best=hits.reduce((a,b)=>Math.abs(b.wall-r.wall)<Math.abs(a.wall-r.wall)?b:a);if(Math.abs(best.wall-r.wall)<=300)near=[best]}
+    if(near.length)for(let h of near)h.damage+=damage/near.length;else unattributed+=damage;
+   }
+   prev=r;
+  }
+  // No fabricated finish for incomplete captures: require the real fatal hit and a complete damage ledger.
+  let total=hits.reduce((n,h)=>n+h.damage,0),initial=raw[0].q[5]/10;
+  if(unattributed>.2||total+0.2<initial||initial<=0)continue;
+  // The kill frame can show overkill; preserve recorded damage rather than resetting health.
+  let killsByEntity=new Map(),lastElim=null;
+  for(let e of ev){if(e[1]==='eliminate')lastElim=e;if(e[1]==='race:kill'&&lastElim&&Math.abs(e[0]-lastElim[0])<80)killsByEntity.set(lastElim[2],e[2])}
+  let panic=ghostCrawlerPanic(a).map(p=>{killsByEntity.set(p.entity,p.key);let q=firstActor.get(p.entity)?.q;
+   return {key:p.key,ms:Math.max(0,Math.round(p.base-base)),x:q?q[1]/100:0,z:q?q[3]/100:-15}
+  });
+  const enemyKeys=[...new Set([...killsByEntity.values()].filter(k=>String(k).startsWith('s3:')))];
+  let damage=[],hp=null,unknown=false;
+  for(let q of ss){
+   if(q[0]<raw[0].wall||q[0]>lastWall||q[3]<base||S[q[1]]!=='S1-3')continue;
+   if(hp!==null&&q[4]<hp){
+    let ms=Math.max(0,Math.round(q[3]-base)),ei=encounterAt(ms);
+    let sample=raw.findIndex(r=>r.wall>=q[0]);if(sample<0)sample=raw.length-1;
+    // A boss strike is evidenced by an attacking state changing to exit at the same HP drop.
+    let before=raw.slice(Math.max(0,sample-5),sample+1).reverse().find(r=>['rear','charge','playerRush'].includes(S[r.q[6]]));
+    let after=raw.slice(Math.max(0,sample-1),sample+5).find(r=>S[r.q[6]]==='exit'&&Math.abs(r.wall-q[0])<=200);
+    let attacker=before&&after&&Math.abs(before.wall-q[0])<=280?'boss':null;
+    if(!attacker){
+     let ff=allFrames.findLast(r=>r.wall<=q[0])||allFrames[0],near=[];
+     for(let [id,b] of ff?.actors||[]){if(id===bid||!killsByEntity.has(id)||!b[18]||b[9]!==0)continue;near.push({key:killsByEntity.get(id),dist:Math.hypot(b[1]/100,b[3]/100+3.5),attack:b[13]||0})}
+     near.sort((u,v)=>u.dist-v.dist);if(near[0]&&near[0].dist<4)attacker=near[0].key;
+    }
+    if(!attacker){unknown=true;break}
+    damage.push({ms,amount:hp-q[4],attacker,enc:ei});
+   }
+   hp=q[4];
+  }
+  if(unknown)continue;
+  const civilians=ev.filter(e=>e[1]==='victim'&&e[0]>=raw[0].wall&&e[0]<=lastWall&&['saved','lost'].includes(e[4])).map(e=>({ms:local(e[0]),name:String(e[3]).toUpperCase(),outcome:e[4]}));
+  return {version:1,frames,encounters,hits,sequences,damage,civilians,panic,enemyKeys,finish,initial,sourceFinalHealth:hp,activeBase:base};
+ }
+ return null;
+}
+
+// Count each real checkpoint restore, including repeated failures at the same
+// checkpoint. Display each retry at its corresponding checkpoint in the successful route.
+// Count actual starts, not just checkpoint restores. Stage 4 has a separate
+// recording format; zero-duration intermediate capture records are not attempts.
+function ghostRetryMarkers(list,selected,st){
+ const result=[];let previous=null;
+ for(const a of list||[]){
+  const ev=a.events||[];
+  if(st==='stage4'){
+   if(!ev.some(e=>e[1]==='stage:start')&&!ev.some(e=>e[1]==='trial:start'))continue;
+   if(previous)result.push({id:0});
+   for(const retry of a.waveRetries||[])if(Number.isInteger(retry.wave)&&retry.wave>=1&&retry.wave<=10)result.push({id:retry.wave});
+   previous=a;continue;
+  }
+  const starts=ev.filter(e=>a.strings?.[e[1]]==='stage:started');
+  const frames=a.states||[];
+  if(!starts.length&&frames.length<2)continue;
+  const cp=[...starts].reverse().find(e=>Number.isInteger(e[2])&&e[2]>0)?.[2]||0;
+  const explicit=/retry/i.test(String(a.reason||''));
+  const resumed=/resume|continue|suspend/i.test(String(a.reason||''))&&!explicit;
+  if(!resumed&&(previous||cp>0&&explicit))result.push({id:cp});
+  previous=a;
+ }
+ // The final retained route presents checkpoints in encounter order, even
+ // if an old abandoned attempt went back to the very beginning.
+ return result.sort((a,b)=>a.id-b.id);
+}
+async function startAttackGhost(d){
+ if(d.runKind==='ghost')throw Error('Use an original campaign recording, not a ghost race.');
+ if(d.mode!==chosenMode)throw Error('Choose the recorded input mode first.');
+ if(!['easy','standard','hard','elite'].includes(d.difficulty))throw Error('Unknown difficulty.');
+ let completed=[];for(const st of ALL_STAGES){if(!CSLeaderboardMetrics.cleared(d.reports?.[st]))break;completed.push(st)}if(!completed.length)throw Error('No completed stages in this recording.');let showCursor=await chooseGhostCursor(d.mode);if(showCursor===null)return false;
+ let race={};for(const st of completed.filter(x=>x!=='stage4')){let list=d.recordings?.[st]||[],a=list.find(x=>x.attemptId===d.reports?.[st]?.recordingId)||[...list].reverse().find(x=>x.outcome==='victory');if(!a||a.version<4||!a.events?.length)throw Error('Ghost needs a full recording for '+st+'.');let byKey=new Map(),selected=ghostSuccessfulAttempts(list.slice(0,list.indexOf(a)+1),st);for(let attempt of selected){if(attempt.version<4||!Array.isArray(attempt.events))continue;for(let e of attempt.events){let kind=attempt.strings[e[1]],val=x=>Array.isArray(x)&&x[0]==='s'?attempt.strings[x[1]]:x;if(['race:kill','race:sequence','race:word','race:boss-hit'].includes(kind)){let key=val(e[2]);byKey.set(kind+':'+key,[kind.slice(5),key,e[3],val(e[4])])}}}
+ if(st==='stage1')for(let attempt of selected)for(let q of ghostCrawlerPanic(attempt))if(q.killMs!==null&&!byKey.has('race:kill:'+q.key))byKey.set('race:kill:'+q.key,['kill',q.key,q.killMs,'']);
+ if(st==='stage2')for(const q of ghostStage2Disarms(d.reports[st]))if(!byKey.has('race:kill:'+q.key))byKey.set('race:kill:'+q.key,['kill',q.key,q.ms,'disarm']);
+ let rows=[...byKey.values()];if(!rows.some(x=>x[0]==='kill'||x[0]==='sequence'))throw Error('Missing race targets in '+st);let legacyFree=[];if(st==='stage1'&&!rows.some(x=>x[0]==='boss-hit')){
+ // V23 recorded genuine boss contacts and successful interruption times, but no individual race hits.
+ // Use unmatched boss contacts only in free, visible combat; replay interruptions with their existing timings.
+ let last=0;for(let attempt of selected){
+  let es=attempt.events||[],value=x=>Array.isArray(x)&&x[0]==='s'?attempt.strings[x[1]]:x;
+  let windows=es.filter(e=>attempt.strings[e[1]]==='race:sequence').map(e=>[e[0]-Math.max(0,e[3])-100,e[0]+100]);
+  for(let e of es){if(attempt.strings[e[1]]!=='shot'||e[5]!==true||value(e[8])!=='boss'||windows.some(([lo,hi])=>e[0]>=lo&&e[0]<=hi))continue;legacyFree.push({part:value(e[7])||'torso',gap:Math.max(145,Math.min(850,e[0]-last))});last=e[0]}
+ }
+ }const crawlerPlan=st==='stage1'?ghostCrawlerEncounterPlan(selected):null;race[st]={events:rows,legacyFree,showCursor,...(st==='stage2'?{casualRoomCheckpoints:d.reports[st]?.casualRoomCheckpoints===true}:{}),...(d.mode==='type'?{phrasePlan:CSGhostEngine.sourcePhrasePlan(selected,st,d.reports[st]),wordPlan:CSGhostEngine.sourceWordPlan(selected,st,d.reports[st],crawlerPlan)}:{}),movementPlan:st==='stage1'||st==='stage2'?CSGhostEngine.sourceMovement(selected,st,d.reports[st],d.prefs?.bindings,d.mode):null,movementName:d.playerName||'GHOST',retryCheckpoints:[...new Set(selected.map(a=>a._ghostRetryCheckpoint).filter(Number.isInteger))],retryMarkers:ghostRetryMarkers(list.slice(0,list.indexOf(a)+1),selected,st),civilianPlans:ghostCivilianTracks(selected,st),actions:ghostActionTracks(selected,st,d.reports[st]),...(st==='stage1'?{crawlerPlan,turns:ghostCrawlerTurns(selected,d.reports[st],d.mode,d.prefs?.bindings),wavePlan:ghostStage1WavePlan(selected,rows)}:st==='stage2'?{stage2Plan:{...ghostStage2EncounterPlan(selected,d.reports[st],rows,d.mode,d.prefs?.bindings),sourceName:d.playerName||'GHOST'},stage2Disarms:ghostStage2Disarms(d.reports[st])}:st==='behemoth'?{defensePlan:CSBossDefense.behemothPlan(selected,d.reports[st],d.playerName,d.prefs?.bindings,d.mode)}:{})}}
+ let bossList=d.recordings?.stage4||[],boss=[...bossList].reverse().find(x=>x.reason==='victory');if(completed.includes('stage4')&&!boss)completed.pop();
+ if(completed.includes('stage4'))race.stage4={retryMarkers:ghostRetryMarkers(bossList.slice(0,bossList.indexOf(boss)+1),null,'stage4')};
+ // Number real retries across the whole retained campaign, including stage 3
+ // and the restarted Evil Genius rap battle.
+ let retryTotal=Object.values(race).reduce((n,r)=>n+r.retryMarkers.length,0),retryIndex=0;
+ for(const st of completed)for(const marker of race[st]?.retryMarkers||[]){marker.index=++retryIndex;marker.total=retryTotal}
+ state={version:2,playerName,sourcePlayerName:d.playerName||null,runKind:'ghost',ghostCursor:showCursor,ghostRace:race,ghostStages:completed,ghostReports:Object.fromEntries(completed.map(st=>[st,CSLeaderboardMetrics.comparisonMetrics(st,d.reports[st],d.mode,d)])),ghostBossAttempt:boss||null,ghostBossCalibration:boss?CSBossDefense.stage4Calibration(d):null,ghostRunId:d.runId,wordlist:d.wordlist||null,leaderboardEligible:false,recordings:{},seeds:d.seeds||Object.fromEntries(STAGES.map(st=>[st,campaignSeed()])),runId:String(Date.now())+'-ghost-'+campaignSeed().toString(16),mode:d.mode,difficulty:d.difficulty,stage:'stage1',entryAmmo:8,checkpoint1:0,checkpoint2Id:0,checkpoint2:null,introWatched:false,reports:{},prefs:menuPrefs(),startedAt:new Date().toISOString()};chosenDiff=d.difficulty;launch('stage1',false,true);return true}
+
+function metrics(r,mode){if(!r)return null;let n=v=>Number.isFinite(+v)?+v:0;let shots=n(r.shots),hits=n(r.hits),saved=n(r.victimsSaved??r.rescues),lost=n(r.victimsLost??r.casualties),time=n(r.elapsed??r.activeSeconds),ty=r.typing?.summary||r.typing||r.telemetry?.typing||{};let acc=mode==='type'?n(ty.accuracy):shots?100*hits/shots:n(r.accuracy);let pace=mode==='type'?n(ty.wpm):time?hits/time:0;return {cleared:CSLeaderboardMetrics.cleared(r),shots,hits,saved,lost,time,acc,pace,health:n(r.health??r.finalHealth)}}
+(async()=>{state=readLocal();db=await storageOpen();let restored=await dbLoad();if(restored&&(!state||restored.runId===state.runId||restored.savedAt>=(state.savedAt||0)))state=restored;if(state?.runKind==='ghost'&&!state.ghostRace){delete state.ghost;state.runKind='campaign';state.leaderboardEligible=false}if(state?.mode){if(!modeSelected)chosenMode=state.mode;chosenDiff=state.difficulty||'standard';migrateTracks()}refreshMenu();if(state?.wordlist?.format==="cs-wordlist-v2")vocabularyForm.set(state.wordlist);else vocabularyForm.validate()})();
+</script><script src="shared/telemetry-coach.js"></script><script src="shared/shift-telemetry.js"></script><script>
+const csOldEnd=showEnd;showEnd=function(){let z=csOldEnd();$('finalStats').parentElement.classList.add('cs-report');return z};
+</script><script src="shared/fullscreen.js"></script><script>
+(()=>{const preview=document.getElementById('menuBackdrop'),menu=document.getElementById('menu'),name=document.getElementById('namePanel'),game=document.getElementById('gameFrame'),replay=document.getElementById('replayPanel');let open=false;
+ function updateBackdrop(){let visible=(!menu.hidden||!name.hidden)&&game.hidden&&replay.hidden;if(visible===open)return;open=visible;preview.hidden=!visible;if(visible)preview.src='stage1/MOD.html?menuBackdrop=1';else preview.removeAttribute('src');}
+ const watcher=new MutationObserver(updateBackdrop);for(const node of [menu,name,game,replay])watcher.observe(node,{attributes:true,attributeFilter:['hidden']});updateBackdrop();
+})();
+</script><script src="shared/leaderboard-metrics.js"></script><script src="shared/leaderboard.js"></script></body></html>
