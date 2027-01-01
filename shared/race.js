@@ -1,6 +1,7 @@
 /* Shared-target Attack Ghost Race: independent of read-only replay and normal campaigns. */
 (()=>{'use strict';
 let active=false,shiftMode=false,source=new Map(),awarded=new Set(),counts=fresh(),stage='',fx=null;
+let retryStage2Order=null;
 let retryIds=new Set(),retryMarkers=[],shownRetries=new Set(),retryNotice=null,retryQueue=[],retryEnabled=false,retryCurrent=null,retryLast=null,retrySpent=0,retryRecap=null;
 let civilianPlans={},rescueOwners=new Map();
 function fresh(){return {player:0,clone:0,playerMs:0,cloneMs:0,unmatched:0,playerKills:0,cloneKills:0,playerSequences:0,cloneSequences:0,playerBossHits:0,cloneBossHits:0,playerBossDamage:0,cloneBossDamage:0,playerRescues:0,cloneRescues:0,playerRescueMisses:0,cloneRescueMisses:0}}
@@ -125,7 +126,7 @@ function advanceBehemothGhostWords(){
  }
 }
 
-function configure(config,st){if(phrasePlan)CSGhostEngine.clearPhraseCue();phrasePlan=config?.ghostRace?.phrasePlan||null;wordPlan=config?.ghostRace?.wordPlan||null;phraseName=config?.ghostRace?.movementName||'GHOST';stage=st;active=!!config?.ghostRace;shiftMode=config?.mode==='type';CSGhostEngine.configureShiftGhostHud?.(active&&shiftMode,st);source=new Map();awarded=new Set();counts=fresh();for(const r of config?.ghostRace?.events||[]){if(r.length===4&&['kill','sequence','word','boss-hit'].includes(r[0])){let id=r[0]+':'+r[1];if(!source.has(id))source.set(id,{ms:r[2],text:r[3]})}}legacyFree=config?.ghostRace?.legacyFree||[];legacyIndex=0;legacyNext=0;actions=config?.ghostRace?.actions||{};actionPos={};civilianPlans=config?.ghostRace?.civilianPlans||{};rescueOwners=new Map();retryIds=new Set(config?.ghostRace?.retryCheckpoints||[]);configureRetries(config?.ghostRace?.retryMarkers||[...retryIds].map((id,i,a)=>({id,index:i+1,total:a.length})),active);configureCursor(null,config?.ghostRace?.showCursor,config?.prefs?.cloneColor);if(active){if(validColor(config?.prefs?.cursorColor)){let style=document.getElementById('cs-race-player-color');if(!style){style=document.createElement('style');style.id='cs-race-player-color';document.head.append(style)}style.textContent='#aim:before,#aim:after,#aim i{background:'+config.prefs.cursorColor+'!important}'}if(shiftMode&&stage==='behemoth')installBehemothStepRace();hud()}}
+function configure(config,st){if(phrasePlan)CSGhostEngine.clearPhraseCue();phrasePlan=config?.ghostRace?.phrasePlan||null;wordPlan=config?.ghostRace?.wordPlan||null;phraseName=config?.ghostRace?.movementName||'GHOST';stage=st;active=!!config?.ghostRace;shiftMode=config?.mode==='type';CSGhostEngine.configureShiftGhostHud?.(active&&shiftMode,st);source=new Map();awarded=new Set();counts=fresh();for(const r of config?.ghostRace?.events||[]){if(r.length===4&&['kill','sequence','word','boss-hit'].includes(r[0])){let id=r[0]+':'+r[1];if(!source.has(id))source.set(id,{ms:r[2],text:r[3]})}}legacyFree=config?.ghostRace?.legacyFree||[];legacyIndex=0;legacyNext=0;actions=config?.ghostRace?.actions||{};actionPos={};civilianPlans=config?.ghostRace?.civilianPlans||{};rescueOwners=new Map();retryStage2Order=st==='stage2'&&config?.ghostRace?.stage2CheckpointLayout==='v57'?(config.ghostRace.casualRoomCheckpoints?[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,19,16,17,18]:[1,2,20,3,21,4,19,5,6,7]):null;retryIds=new Set(config?.ghostRace?.retryCheckpoints||[]);configureRetries(config?.ghostRace?.retryMarkers||[...retryIds].map((id,i,a)=>({id,index:i+1,total:a.length})),active);configureCursor(null,config?.ghostRace?.showCursor,config?.prefs?.cloneColor);if(active){if(validColor(config?.prefs?.cursorColor)){let style=document.getElementById('cs-race-player-color');if(!style){style=document.createElement('style');style.id='cs-race-player-color';document.head.append(style)}style.textContent='#aim:before,#aim:after,#aim i{background:'+config.prefs.cursorColor+'!important}'}if(shiftMode&&stage==='behemoth')installBehemothStepRace();hud()}}
 function hud(){if(!active)return;let e=document.getElementById('attackRaceHud');if(!e){e=document.createElement('div');e.id='attackRaceHud';e.style.cssText='position:fixed;z-index:45;bottom:12px;left:50%;transform:translateX(-50%);background:#101a23df;color:#eee;border:1px solid '+cloneColor+';padding:7px 14px;font:700 13px system-ui;pointer-events:none';document.body.append(e)}e.style.borderColor=cloneColor;e.textContent='ATTACK GHOST · YOU '+counts.player+'  |  CLONE '+counts.clone}
 function emit(kind,key,ms,text=''){window.CSRecord?.event('race:'+kind,key,Math.max(0,Math.round(ms)),text)}
 function claim(kind,key,who,ms){let id=kind+':'+key;if(!CSGhostEngine.claimOnce(awarded,id))return false;if(!source.has(id)){counts.unmatched++;return false}counts[who]++;counts[who+(kind==='kill'?'Kills':'Sequences')]++;counts[who+'Ms']+=Math.round(ms);emit('claim',key,ms,who);hud();return true}
@@ -148,16 +149,18 @@ function configureRetries(markers,enabled=true){
 function showNextRetry(){
  if(retryCurrent||!retryQueue.length||!retryEnabled)return;
  const q=retryQueue.shift(),e=document.createElement('div');retryNotice=e;retryCurrent=q;retrySpent=0;e.id='cs-ghost-retry';
- e.setAttribute('role','status');e.textContent='GHOST RETRY '+q.index+'/'+q.total+' · '+(q.id?'CHECKPOINT '+q.id:'STAGE RESTART');
+ e.setAttribute('role','status');e.textContent='GHOST RETRY '+q.index+'/'+q.total+' · '+retryLabel(q.id);
  if(q.batch>1){const detail=document.createElement('div');detail.style.cssText='font-size:12px;margin-top:4px;text-align:center;color:inherit';detail.textContent=q.batch+' RETRIES HERE · '+q.first+'–'+q.last+'/'+q.total;e.append(detail)}
  e.style.cssText='position:fixed;z-index:46;top:27%;left:50%;transform:translate(-50%,-50%);padding:12px 22px;background:#151522e8;border:1px solid '+cloneColor+';color:'+cloneColor+';font:800 19px system-ui;letter-spacing:.045em;pointer-events:none;white-space:nowrap;box-shadow:0 4px 24px #0009';
  document.body.append(e);
 }
+function retryOrder(id){if(!retryStage2Order)return id;if(id===0)return -1;const i=retryStage2Order.indexOf(id);return i<0?Infinity:i}
+function retryLabel(id){if(!retryStage2Order)return id?'CHECKPOINT '+id:'STAGE RESTART';if(id===19)return 'S2-27 MID-ROOM';if(id===0)return 'STAGE RESTART';const n=retryStage2Order.filter(q=>q!==19).indexOf(id);return 'CHECKPOINT '+(n<0?id:n+1)}
 function checkpointRetry(id){
  if(!retryEnabled||!Number.isInteger(id))return false;
  const newlyReached=retryMarkers.some(q=>q.id===id&&!shownRetries.has(q.index));
  // A resume at a later checkpoint still accounts for preceding source retries.
- for(const prior of [...new Set(retryMarkers.map(q=>q.id))].filter(n=>n<id).sort((a,b)=>a-b))checkpointRetry(prior);
+ for(const prior of [...new Set(retryMarkers.map(q=>q.id))].filter(n=>retryOrder(n)<retryOrder(id)).sort((a,b)=>retryOrder(a)-retryOrder(b)))checkpointRetry(prior);
  const batch=retryMarkers.filter(q=>q.id===id&&!shownRetries.has(q.index));
  if(!batch.length)return newlyReached;
  // Keep every individual retry number; compress dense repeated retries to
@@ -177,7 +180,7 @@ function updateRetryRecap(){
  const summary=document.createElement('summary');summary.textContent='GHOST RETRIES IN SOURCE STAGE · '+retryMarkers.length+' / '+retryMarkers[0].total;box.append(summary);
  const list=document.createElement('div');list.style.cssText='margin:6px 0;max-height:108px;overflow:auto;line-height:1.5';
  for(const id of [...new Set(retryMarkers.map(q=>q.id))]){
-  const line=document.createElement('div');line.textContent=(id?'CHECKPOINT '+id:'STAGE RESTART')+' · '+retryMarkers.filter(q=>q.id===id).map(q=>q.index+'/'+q.total).join(' · ');list.append(line)
+  const line=document.createElement('div');line.textContent=retryLabel(id)+' · '+retryMarkers.filter(q=>q.id===id).map(q=>q.index+'/'+q.total).join(' · ');list.append(line)
  }
  box.append(list);(result.querySelector?.('.panel')||result).append(box);
 }

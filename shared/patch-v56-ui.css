@@ -1,0 +1,30 @@
+
+html.cs-lightgun button:not([hidden]){min-height:58px!important;font-size:clamp(13px,1.6vw,20px)!important;padding:12px 19px!important;touch-action:manipulation}
+html.cs-lightgun .actions,html.cs-lightgun .buttons{gap:13px!important}
+html.cs-lightgun input[type=checkbox]{width:24px;height:24px;vertical-align:middle}
+html.cs-lightgun select{min-height:48px}
+html[data-cs-player-cursor=none] #aim{visibility:hidden!important}
+html[data-cs-player-cursor=dot] #aim:before,html[data-cs-player-cursor=dot] #aim:after{display:none!important}
+html[data-cs-player-cursor=dot] #aim i{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:7px!important;height:7px!important;border-radius:50%!important;background:var(--cs-player-color)!important;box-shadow:0 0 3px #000!important}
+html[data-cs-player-cursor=crosshairs] #aim:before,html[data-cs-player-cursor=crosshairs] #aim:after,html[data-cs-player-cursor=crosshairs] #aim i{background:var(--cs-player-color)!important}
+
+body:not(.playing) #cs56Direction{display:none!important}
+html[data-cs-player-cursor=dot] #screen.postAttack #arena,html[data-cs-player-cursor=crosshairs] #screen.postAttack #arena,html[data-cs-player-cursor=none] #screen.postAttack #arena{cursor:none!important}
+/* V56 isolated No Cursor fix: keep the native system pointer hidden while
+   the campaign traverses Stage 2 rooms, even when .playing is removed.
+   Menus remain selectable with their usual pointer. */
+html[data-cs-player-cursor="none"] body.cs56-stage-active #viewport{cursor:none!important}
+html[data-cs-player-cursor="none"] body.cs56-stage-active #viewport .stage-pause-overlay,
+html[data-cs-player-cursor="none"] body.cs56-stage-active #viewport .stage-menu{cursor:default!important}
+
+/* The original cinematic layers explicitly use cursor:default (Stage 2/3)
+   or contain children with their own cursor styles. Hide just the pointer
+   for No Cursor; do not alter video, skip interactions or mouse controls. */
+html[data-cs-player-cursor="none"] :is(#crawlerOpening,#finaleVideoScene,#crawlerOutcomeScene,#radioEndScene,.stage-cinematic,#cinema),
+html[data-cs-player-cursor="none"] :is(#crawlerOpening,#finaleVideoScene,#crawlerOutcomeScene,#radioEndScene,.stage-cinematic,#cinema) * {
+ cursor:none!important
+}
+/* Evil Genius uses a separate video layer and credit canvas. */
+html[data-cs-player-cursor="none"] #screen:has(#cut:not([hidden])),
+html[data-cs-player-cursor="none"] :is(#cut,#creditCanvas,#cutLabel,#clipSkip){cursor:none!important}
+html[data-cs-player-cursor="none"] #screen:has(#cut:not([hidden])) :is(#overlay,#pausePanel,#resultPanel,#mediaPanel,#cuePanel,#bossReplayLog){cursor:default!important}

@@ -93,7 +93,7 @@ body.stage #dialog.cs2-report .result-stats{display:grid;grid-template-columns:r
 @media(max-height:650px){body.stage #dialog.cs2-report{padding:16px 20px}.cs2-report .result-stats strong{font-size:18px}.cs2-report .result-stats div{padding:7px 10px}}
 @media(max-width:650px){body.stage #dialog.cs2-report{padding:16px}.cs2-report .coach-grid{grid-template-columns:1fr}.cs2-report .result-stats strong{font-size:17px}.cs2-report .result-stats div{padding:9px 7px}}
 @media(max-width:475px){body.stage #dialog.cs2-report .result-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style><link rel="stylesheet" href="../shared/telemetry-coach.css"><style>#borderBtn,#stageBorder{display:none!important}body.border::after{display:none!important}</style></head><body>
+</style><link rel="stylesheet" href="../shared/telemetry-coach.css"><style>#borderBtn,#stageBorder{display:none!important}body.border::after{display:none!important}</style><link rel="stylesheet" href="../shared/patch-v56-ui.css"><script src="../shared/patch-v56-ui.js"></script></head><body>
 <header class="top"><div class="brand"><small>Combative Sticks / Stage 2</small><b>Mouse of the Dead — Stage 2</b></div><div class="top-actions"><span class="pill" id="selectionCount">Stage 2</span><button id="route">START STAGE</button><button id="export" class="primary">SAVE RUN JSON</button><button id="importBtn">LOAD RUN</button><button id="bindBtn">BIND KEYS</button><button id="soundBtn">SOUND ON</button><button id="fullBtn">FULLSCREEN</button><input type="file" id="importFile" accept=".json,application/json" hidden></div></header>
 <div class="shell"><aside class="catalog"><div class="catalog-tools"><h2>100 encounters</h2><div class="searchrow"><input id="search" placeholder="Search rooms…"><select id="filter"><option value="all">All types</option><option value="rescue">Rescue</option><option value="thrower">Throwers</option><option value="knife">Knife rush</option><option value="crawler">Crawlers</option><option value="ambush">Jump scares</option><option value="hidden">Hidden actors</option><option value="gunner">Armed arcade (20)</option><option value="new">New rooms (46)</option><option value="selected">Approved</option></select></div><div class="actions"><button id="allBtn">Approve shown</button><button id="noneBtn">Clear shown</button></div></div><div class="list" id="list"></div></aside>
 <main class="main"><section class="roomhead"><div class="roominfo"><div class="kicker" id="roomKicker"></div><h1 id="roomTitle"></h1><p id="roomDesc"></p></div><div class="room-nav"><button id="prev">←</button><button id="next">→</button><button id="keep" class="keep">✓ APPROVE</button><button id="notesBtn">NOTES</button></div></section>
@@ -1572,11 +1572,11 @@ function roomFull(){if(document.fullscreenElement)document.exitFullscreen?.();el
 function toggleBorder(){border=false;document.body.classList.remove('border');$('borderBtn').classList.remove('on')}
 function showBindings(){openDialog('bind','<h2>Bind lab controls</h2><p>Click any binding and press its key or mouse button. Esc cancels.</p><table id="bindTable"></table><div class="buttons"><button id="defaults">RESTORE DEFAULTS</button><button class="primary" onclick="closeDialog()">DONE</button></div><p id="bindHint"></p>');renderBinds();$('defaults').onclick=()=>{controls=clone(DEFAULT_BIND);savePrefs();renderBinds();refreshHints()}}
 function renderBinds(){let table=$('bindTable');table.innerHTML='';for(let [a,l] of Object.entries(BIND_LABELS)){let tr=document.createElement('tr');let td=document.createElement('td');td.textContent=l;tr.append(td);for(let i=0;i<2;i++){let cell=document.createElement('td'),b=document.createElement('button');b.textContent=nameKey(controls[a][i]);b.onclick=()=>{bindCapture={action:a,slot:i};$('bindHint').textContent='Press an input for '+l};cell.append(b);tr.append(cell)}table.append(tr)}}
-function captureBind(token){if(!bindCapture)return false;let {action,slot}=bindCapture;bindCapture=null;if(token==='Escape'){$('bindHint').textContent='Cancelled';return true}let conflict=actionFor(token);if(conflict&&conflict!==action){$('bindHint').textContent='Already assigned to '+BIND_LABELS[conflict];return true}if(controls[action][1-slot]===token){controls[action][1-slot]=controls[action][slot]}controls[action][slot]=token;savePrefs();renderBinds();refreshHints();$('bindHint').textContent=BIND_LABELS[action]+' assigned';return true}
+function captureBind(token){if(!bindCapture)return false;let {action,slot}=bindCapture;bindCapture=null;if(token==='Escape'){$('bindHint').textContent='Cancelled';return true}let conflict=actionFor(token);if(conflict&&conflict!==action){$('bindHint').textContent='Already assigned to '+BIND_LABELS[conflict];return true}controls[action][slot]=token;savePrefs();renderBinds();refreshHints();$('bindHint').textContent=BIND_LABELS[action]+' assigned';return true}
 function refreshHints(){$('controlHelp').textContent=bindingLabel('fire')+' Fire · '+bindingLabel('reload')+' Reload · '+bindingLabel('left')+'/'+bindingLabel('right')+' Lean · '+bindingLabel('crouch')+' Crouch · '+bindingLabel('action')+' Action';$('actionBtn').textContent='ACTION · STAMP ('+bindingLabel('action')+')'}
 function consume(e,token){if(bindCapture){e.preventDefault();e.stopImmediatePropagation?.();captureBind(token);return}if(dialogType)return;let a=actionFor(token);if(!a)return;if(['fire','reload'].includes(a)&&mode!=='play')return;e.preventDefault();let old=!!keys[token];keys[token]=true;if(old||e.repeat)return;if(a==='fire')fire();else if(a==='reload')doReload();else if(a==='action')stampTime();else if(a==='pause')togglePause();else if(a==='border')toggleBorder();}
 function setAim(e){let r=view.getBoundingClientRect();aim.x=clamp((e.clientX-r.left)/Math.max(1,r.width),0,1);aim.y=clamp((e.clientY-r.top)/Math.max(1,r.height),0,1);$('aim').style.left=aim.x*100+'%';$('aim').style.top=aim.y*100+'%';if(mode==='play'&&!paused&&(!trail.length||Math.hypot(trail.at(-1).x-aim.x,trail.at(-1).y-aim.y)>.002))trail.push({t:+clock.toFixed(3),x:aim.x,y:aim.y});}
-function uiSetup(){for(let id of ['search','filter'])$(id).addEventListener(id==='search'?'input':'change',refreshCatalog);$('allBtn').onclick=()=>{for(let s of visibleScenes())approvals[s.id]=true;savePrefs();refreshCatalog()};$('noneBtn').onclick=()=>{for(let s of visibleScenes())delete approvals[s.id];savePrefs();refreshCatalog()};$('prev').onclick=()=>setupRoom((sceneIndex-1+SCENARIOS.length)%SCENARIOS.length);$('next').onclick=()=>setupRoom((sceneIndex+1)%SCENARIOS.length);$('keep').onclick=toggleKeep;$('notesBtn').onclick=noteDialog;$('play').onclick=()=>setPlaying('play');$('observe').onclick=()=>setPlaying('observe');for(let kind of ['orbit','pan','zoom'])$(kind+'Btn').onclick=()=>toggleCameraTool(kind);$('zoomIn').onclick=()=>editCameraInstant(()=>dollyCamera(-.16));$('zoomOut').onclick=()=>editCameraInstant(()=>dollyCamera(.16));$('cameraLens').oninput=()=>{let value=+$('cameraLens').value;editCameraInstant(()=>{orbitFov=clamp(value*Math.PI/180,.35,1.55)})};$('cameraApprove').onclick=commitCamera;$('cameraDiscard').onclick=discardCamera;$('cameraDefault').onclick=defaultCamera;$('cameraStamp').onclick=stampCamera;$('cameraDelete').onclick=deleteCameraKey;$('cameraKeys').onchange=()=>{if(mode==='play')return;let v=$('cameraKeys').value;if(v==='')return;cameraSelected=+v;seekTo(cameraSelected);cameraRevision++;refreshCameraUI()};$('cameraTrack').onpointerdown=e=>{if(mode==='play'||e.target!==$('cameraTrack'))return;let r=$('cameraTrack').getBoundingClientRect();cameraSelected=null;seekTo(clamp((e.clientX-r.left)/Math.max(1,r.width),0,1)*scene.limit);cameraRevision++;refreshCameraUI()};$('pauseBtn').onclick=togglePause;$('stepBtn').onclick=stepMotion;$('replay').onclick=()=>setPlaying(mode==='observe'?'observe':'play');$('seek').onpointerdown=()=>{seekingSlider=true};$('seek').onpointerup=()=>{seekingSlider=false};$('seek').onchange=()=>{seekingSlider=false;seekTo($('seek').value)};$('actorSelect').onchange=updateTargetOptions;$('actionBtn').onclick=stampTime;$('clearMarks').onclick=()=>{marksByRoom[scene.id]=[];savePrefs();showMarks()};$('route').onclick=startRoute;$('export').onclick=exportChoices;$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=()=>{importChoices($('importFile').files?.[0]);$('importFile').value=''};$('bindBtn').onclick=showBindings;$('soundBtn').onclick=()=>{audioEnabled=!audioEnabled;if(!audioEnabled)stopVoices();$('soundBtn').textContent='SOUND '+(audioEnabled?'ON':'OFF')};$('fullBtn').onclick=roomFull;$('borderBtn').onclick=toggleBorder;$('trailBtn').onclick=()=>{trailEnabled=!trailEnabled;$('trailBtn').textContent='TRAIL '+(trailEnabled?'ON':'OFF')};window.addEventListener('mousemove',e=>{if(orbitMove(e))return;if(viewport.matches?.(':hover')||mode==='play')setAim(e)});view.addEventListener('mousedown',e=>{if(orbitDown(e))return;setAim(e);consume(e,'Mouse'+e.button)});view.addEventListener('wheel',orbitWheel,{passive:false});window.addEventListener('mousedown',e=>{if(bindCapture)consume(e,'Mouse'+e.button)},true);window.addEventListener('mouseup',e=>{if(orbitDrag&&e.button===orbitDrag.button)orbitUp();keys['Mouse'+e.button]=false});window.addEventListener('keydown',e=>{if(e.target?.tagName==='INPUT'&&dialogType!=='bind'||e.target?.tagName==='TEXTAREA')return;consume(e,e.code)});window.addEventListener('keyup',e=>{keys[e.code]=false});window.addEventListener('blur',()=>{if(orbitDrag)orbitUp();keys={};if(mode==='play')paused=true});document.addEventListener('contextmenu',e=>{if(mode==='play'||bindCapture||orbitActive&&viewport.contains(e.target))e.preventDefault()});refreshHints();}
+function uiSetup(){for(let id of ['search','filter'])$(id).addEventListener(id==='search'?'input':'change',refreshCatalog);$('allBtn').onclick=()=>{for(let s of visibleScenes())approvals[s.id]=true;savePrefs();refreshCatalog()};$('noneBtn').onclick=()=>{for(let s of visibleScenes())delete approvals[s.id];savePrefs();refreshCatalog()};$('prev').onclick=()=>setupRoom((sceneIndex-1+SCENARIOS.length)%SCENARIOS.length);$('next').onclick=()=>setupRoom((sceneIndex+1)%SCENARIOS.length);$('keep').onclick=toggleKeep;$('notesBtn').onclick=noteDialog;$('play').onclick=()=>setPlaying('play');$('observe').onclick=()=>setPlaying('observe');for(let kind of ['orbit','pan','zoom'])$(kind+'Btn').onclick=()=>toggleCameraTool(kind);$('zoomIn').onclick=()=>editCameraInstant(()=>dollyCamera(-.16));$('zoomOut').onclick=()=>editCameraInstant(()=>dollyCamera(.16));$('cameraLens').oninput=()=>{let value=+$('cameraLens').value;editCameraInstant(()=>{orbitFov=clamp(value*Math.PI/180,.35,1.55)})};$('cameraApprove').onclick=commitCamera;$('cameraDiscard').onclick=discardCamera;$('cameraDefault').onclick=defaultCamera;$('cameraStamp').onclick=stampCamera;$('cameraDelete').onclick=deleteCameraKey;$('cameraKeys').onchange=()=>{if(mode==='play')return;let v=$('cameraKeys').value;if(v==='')return;cameraSelected=+v;seekTo(cameraSelected);cameraRevision++;refreshCameraUI()};$('cameraTrack').onpointerdown=e=>{if(mode==='play'||e.target!==$('cameraTrack'))return;let r=$('cameraTrack').getBoundingClientRect();cameraSelected=null;seekTo(clamp((e.clientX-r.left)/Math.max(1,r.width),0,1)*scene.limit);cameraRevision++;refreshCameraUI()};$('pauseBtn').onclick=togglePause;$('stepBtn').onclick=stepMotion;$('replay').onclick=()=>setPlaying(mode==='observe'?'observe':'play');$('seek').onpointerdown=()=>{seekingSlider=true};$('seek').onpointerup=()=>{seekingSlider=false};$('seek').onchange=()=>{seekingSlider=false;seekTo($('seek').value)};$('actorSelect').onchange=updateTargetOptions;$('actionBtn').onclick=stampTime;$('clearMarks').onclick=()=>{marksByRoom[scene.id]=[];savePrefs();showMarks()};$('route').onclick=startRoute;$('export').onclick=exportChoices;$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=()=>{importChoices($('importFile').files?.[0]);$('importFile').value=''};$('bindBtn').onclick=showBindings;$('soundBtn').onclick=()=>{audioEnabled=!audioEnabled;if(!audioEnabled)stopVoices();$('soundBtn').textContent='SOUND '+(audioEnabled?'ON':'OFF')};$('fullBtn').onclick=roomFull;$('borderBtn').onclick=toggleBorder;$('trailBtn').onclick=()=>{trailEnabled=!trailEnabled;$('trailBtn').textContent='TRAIL '+(trailEnabled?'ON':'OFF')};window.addEventListener('mousemove',e=>{if(orbitMove(e))return;if(viewport.matches?.(':hover')||mode==='play')setAim(e)});view.addEventListener('mousedown',e=>{if(orbitDown(e))return;setAim(e);consume(e,'Mouse'+e.button)});view.addEventListener('wheel',orbitWheel,{passive:false});window.addEventListener('mousedown',e=>{if(bindCapture)consume(e,'Mouse'+e.button)},true);window.addEventListener('mouseup',e=>{if(orbitDrag&&e.button===orbitDrag.button)orbitUp();keys['Mouse'+e.button]=false});window.addEventListener('keydown',e=>{if(e.target?.tagName==='INPUT'&&dialogType!=='bind'||e.target?.tagName==='TEXTAREA')return;consume(e,e.code)});window.addEventListener('keyup',e=>{keys[e.code]=false});window.addEventListener('blur',()=>{if(orbitDrag)orbitUp();keys={}});document.addEventListener('contextmenu',e=>{if(mode==='play'||bindCapture||orbitActive&&viewport.contains(e.target))e.preventDefault()});refreshHints();}
 let lastFrame=0,lastHud=0;
 function loop(ms){let dt=Math.min(.05,Math.max(0,(ms-lastFrame)/1000||0));lastFrame=ms;if(ready){if(transitioning)tickTransition(dt);else update(dt);if(mode==='result'&&!paused&&!transitioning){t+=dt;for(let v of victims)if(v.state==='escaping'){v.walkPhase+=dt*10;roomMove(v,v.escapeGoal,2.7,dt);if(Math.hypot(v.x-v.escapeGoal[0],v.z-v.escapeGoal[1])<.20)v.state='escaped'}updateBodies(dt);if(fadeIn>0)fadeIn=Math.max(0,fadeIn-dt);}if((mode==='review'||paused)&&!transitioning){updateCamera(dt);}if(fadeIn>0){fadeIn=Math.max(0,fadeIn-dt);$('fade').style.opacity=fadeIn/.45;}draw3D();drawHud();if(ms-lastHud>90){updateUI();lastHud=ms}}requestAnimationFrame(loop)}
 async function boot(){loadPrefs();uiSetup();try{let keys=Object.keys(ASSETS);meshes=await loadMeshes(Object.fromEntries(keys.map(k=>[k,ASSETS[k]])));await Promise.all([preloadWeapon(),loadSurfaceMaterials()]);ready=true;setupRoom(0);$('loading').classList.add('hidden');requestAnimationFrame(loop)}catch(e){$('loadText').textContent='Could not initialize the 3D lab: '+e.message;console.error(e)}}
@@ -2589,7 +2589,7 @@ stageCurrentShotPoint=function(entry){
  return hostageShotPoint(entry)
 };
 
-// Actual pause screen, including OS screenshot/focus loss events.
+// Actual pause screen, invoked by the player's pause control.
 const stagePauseOverlay=document.createElement('div');
 stagePauseOverlay.className='stage-pause-overlay hidden';
 stagePauseOverlay.innerHTML='<div><h2>PAUSED</h2><p>Escape or Resume to continue.</p><button id="stageResume" class="primary">RESUME</button><button type="button" data-fullscreen-button>FULLSCREEN</button><button id="stagePauseMenu">MAIN MENU</button></div>';
@@ -2598,10 +2598,7 @@ function stageSyncPause(){stagePauseOverlay.classList.toggle('hidden',!(stageSta
 function stageSetPause(on){if(!stageStarted||dialogType)return;paused=on;keys={};for(let a of labTracks)try{if(on)a.pause();else a.play().catch(()=>{})}catch{}stageSyncPause()}
 togglePause=function(){if(stageStarted)stageSetPause(!paused)};
 const pauseUI=uiSetup;uiSetup=function(){pauseUI();$('stagePause').onclick=()=>togglePause();$('stageResume').onclick=()=>stageSetPause(false);$('stagePauseMenu').onclick=()=>showStageMenu();
- window.addEventListener('blur',()=>{if(stageStarted)stageSetPause(true)});
- document.addEventListener('visibilitychange',()=>{if(stageStarted&&document.hidden)stageSetPause(true)});
- const print=e=>{if(stageStarted&&(e.code==='PrintScreen'||e.key==='PrintScreen')){e.preventDefault();e.stopImmediatePropagation?.();stageSetPause(true)}};
- window.addEventListener('keydown',print,true);window.addEventListener('keyup',print,true);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)keys={}});
 };
 const pauseMenu=showStageMenu;showStageMenu=function(){pauseMenu();stageSyncPause()};
 const pauseBegin=beginStage;let radioAnnounced=false;
@@ -3198,26 +3195,66 @@ function campaignFloorDepth(eye,at,fov,floor=0){
 
 // Stage 2 campaign adapter: retain the approved rooms, rail paths, assets
 // and film engine; checkpoint only at a completely settled room boundary.
-const CS2_CHECKPOINTS=[0,4,9,14];
+const CS2_CHECKPOINTS=[0,4,9,14,15,16,17];
+const CS2_EXTRA_CHECKPOINTS={20:7,21:12};
+const CS2_CHECKPOINT_ORDER=[1,2,20,3,21,4,5,6,7];
+function cs2CheckpointId(position){return CS2_CHECKPOINTS.includes(position)?CS2_CHECKPOINTS.indexOf(position)+1:Object.keys(CS2_EXTRA_CHECKPOINTS).map(Number).find(id=>CS2_EXTRA_CHECKPOINTS[id]===position)}
+function cs2GhostCheckpointId(){
+ const g=campaignConfig?.ghostRace;
+ if(g?.stage2CheckpointLayout==='v57')return cs2Checkpoint?.id;
+ if(g?.casualRoomCheckpoints)return routePosition+1;
+ const positions=g?.stage2CheckpointLayout==='v56'?CS2_CHECKPOINTS:CS2_LEGACY_CHECKPOINTS;
+ return positions.includes(routePosition)?positions.indexOf(routePosition)+1:null;
+}
+const CS2_LEGACY_CHECKPOINTS=[0,4,9,14];
+function cs2Casual(diff=stageDifficulty){return diff==='easy'}
+function cs2CheckpointCount(diff=stageDifficulty){return cs2Casual(diff)?MAIN_ROUTE.length:CS2_CHECKPOINT_ORDER.length}
+function cs2CheckpointPosition(id,diff){return cs2Casual(diff)?id-1:(CS2_EXTRA_CHECKPOINTS[id]??CS2_CHECKPOINTS[id-1])}
+function cs2CheckpointLabel(id,diff=stageDifficulty){return id===19?'S2-27 MID-ROOM':(cs2Casual(diff)?id:CS2_CHECKPOINT_ORDER.indexOf(id)+1)+'/'+cs2CheckpointCount(diff)}
+function cs2UpgradeCheckpoint(cp){if(!cp||cp.midRoom||!cs2Casual(cp.difficulty)||cp.casualRooms)return cp;return {...cp,id:cp.position+1,casualRooms:true}}
 let cs2Checkpoint=null,cs2Restoring=false,cs2WordSeed=1,cs2Epoch=0,cs2Shots=[],cs2Keys=[],cs2Reloads=[],cs2Base=0,cs2Perf=performance.now(),cs2Empty=null,cs2Dry=0,cs2IntroWatched=false;
 function campaignStageWordRandom(){cs2WordSeed=(Math.imul(cs2WordSeed,1664525)+1013904223)>>>0;return cs2WordSeed/4294967296}
 function cs2Stamp(){return Math.round(cs2Base+Math.max(0,performance.now()-cs2Perf))}
 function cs2Prefs(){return {difficulty:stageDifficulty,bindings:campaignClone(controls),sound:audioEnabled,border:!!border}}
 function cs2StorageKey(){return 'cs.campaign.stage2.'+(campaignConfig?.runId||'standalone')+'.'+GAME_MODE}
 function cs2TrimStats(){return stageRoomStats.map(r=>{let a=campaignClone(r);if(a.trail?.length>1600){let stride=Math.ceil(a.trail.length/1500);a.trail=a.trail.filter((p,i)=>p.shot||i%stride===0)}return a})}
-function cs2SaveCheckpoint(){
- if(cs2Restoring||stageIsPractice||!stageStarted||mode!=='play'||transitioning||stageFilm||!CS2_CHECKPOINTS.includes(routePosition))return false;
- let id=CS2_CHECKPOINTS.indexOf(routePosition)+1;
+// A mid-room save must include the state that the corpse renderer and
+// physics loop require, not just the actor's dead flag.
+function cs2SavedBody(e){
+ if(!e.dead)return {};
+ return {death:e.death,rot:e.rot,cutRoots:campaignClone(e.cutRoots||[]),rag:e.rag?campaignClone(e.rag):null};
+}
+function cs2RestoreDeadBody(e,q){
+ if(!e.dead)return;
+ e.attacking=false;e.throwing=false;e.hostageActive=false;e.gunWarn=false;e.ragBones=null;
+ // New checkpoints have the actual saved body. Copies prevent the resumed
+ // physics loop from mutating the checkpoint snapshot.
+ if(q.rag?.nodes&&q.rag?.prev&&Array.isArray(q.rag.links)){
+  e.rag=campaignClone(q.rag);e.death=Number.isFinite(q.death)?q.death:99;
+ }else{
+  // Legacy checkpoint: rebuild a settled corpse at its saved coordinates.
+  // Do not call killEnemy/killVictim: that would repeat stats or rescue events.
+  // Reconstruct from the saved transform, not the newly spawned pose.
+  const seed=randSeed;
+  try{e.rag=null;prepareActor(e);initRag(e);for(let i=0;i<228;i++)stepRag(e,1/60);e.death=99;}
+  finally{randSeed=seed;}
+ }
+ if(!dead.includes(e))dead.push(e);
+}
+function cs2SaveCheckpoint(mid=false){
+ if(cs2Restoring||stageIsPractice||!stageStarted||mode!=='play'||transitioning||stageFilm||(!cs2Casual()&&cs2CheckpointId(routePosition)==null))return false;
+ let id=mid?19:cs2Casual()?routePosition+1:cs2CheckpointId(routePosition);
  if(cs2Checkpoint?.id===id)return false;
- const cp={version:1,id,position:routePosition,room:scene.id,difficulty:stageDifficulty,health,ammo,reload,reloading,stageStartTime,stats:cs2TrimStats(),routeRecords:campaignClone(routeRecords),reloadCount:stageReloads,reloadLog:campaignClone(stageReloadLog),typeLetters,typeErrors,typeWords,stageTypingTime,typeEvents:campaignClone(typeEvents),typeKeyEvents:campaignClone(typeKeyEvents),typeUsed:[...typeUsed],words:enemies.map(e=>e.stageWord?campaignClone(e.stageWord):null),coverWords:coverGroups.map(c=>c?.stageWord?campaignClone(c.stageWord):null),wordSeed:cs2WordSeed,films:[...stageFilmSeen],filmStatus:campaignClone(filmStatusLog),radioAnnounced,shots:campaignClone(cs2Shots),keySplits:campaignClone(cs2Keys),reloadMetrics:campaignClone(cs2Reloads),dry:cs2Dry,emptyAt:cs2Empty,stamp:cs2Stamp(),epoch:cs2Epoch,tracking:campaignClone(cs2Track),...(CSRace.active?{csRace:CSRace.checkpoint()}: {})};
+ const cp={version:1,id,casualRooms:cs2Casual(),position:routePosition,room:scene.id,difficulty:stageDifficulty,health,ammo,reload,reloading,stageStartTime,stats:cs2TrimStats(),routeRecords:campaignClone(routeRecords),reloadCount:stageReloads,reloadLog:campaignClone(stageReloadLog),typeLetters,typeErrors,typeWords,stageTypingTime,typeEvents:campaignClone(typeEvents),typeKeyEvents:campaignClone(typeKeyEvents),typeUsed:[...typeUsed],words:enemies.map(e=>e.stageWord?campaignClone(e.stageWord):null),coverWords:coverGroups.map(c=>c?.stageWord?campaignClone(c.stageWord):null),wordSeed:cs2WordSeed,films:[...stageFilmSeen],filmStatus:campaignClone(filmStatusLog),radioAnnounced,shots:campaignClone(cs2Shots),keySplits:campaignClone(cs2Keys),reloadMetrics:campaignClone(cs2Reloads),dry:cs2Dry,emptyAt:cs2Empty,stamp:cs2Stamp(),epoch:cs2Epoch,tracking:campaignClone(cs2Track),...(CSRace.active?{csRace:CSRace.checkpoint()}: {})};
+ if(mid){cp.midRoom=true;cp.midState={clock,t,roomClock,shots,hits,saved,lost,kills,sceneryBroken,sceneryHits,events:campaignClone(events),trail:campaignClone(trail),typeRoomStart:campaignClone(typeRoomStart),enemies:enemies.map(e=>({dead:!!e.dead,hp:e.hp,mask:e.mask,x:e.x,y:e.y,z:e.z,life:e.life,rot:e.rot,disarmed:!!e.disarmed,...cs2SavedBody(e)})),victims:victims.map(v=>({dead:!!v.dead,state:v.state,x:v.x,y:v.y,z:v.z,escapeGoal:v.escapeGoal?campaignClone(v.escapeGoal):null,civilianWalking:!!v.civilianWalking,...cs2SavedBody(v)})),breakables:breakables.map(g=>({id:g.id,hp:g.hp,broken:!!g.broken}))};}
  cs2Checkpoint=cp;let persistent=true;try{localStorage.setItem(cs2StorageKey(),JSON.stringify(cp))}catch{persistent=false}
  campaignSend('checkpoint',{stage:'stage2',id,name:scene.name,prefs:cs2Prefs(),ammo,checkpoint:cp,persistent});
- notice('CHECKPOINT '+id+'/4 — '+(persistent?'SAVED':'SESSION SAVED'),2.0);return true
+ notice('CHECKPOINT '+cs2CheckpointLabel(id)+' — '+(persistent?'SAVED':'SESSION SAVED'),2.0);return true
 }
 function cs2ReadCheckpoint(){
  if(cs2Checkpoint)return cs2Checkpoint;
- if(campaignConfig?.checkpoint?.version===1)return campaignConfig.checkpoint;
- try{let v=JSON.parse(localStorage.getItem(cs2StorageKey())||'null');if(v?.version===1&&CS2_CHECKPOINTS[v.id-1]===v.position&&MAIN_ROUTE[v.position]?.id===v.room)return v}catch{}
+ if(campaignConfig?.checkpoint?.version===1)return cs2UpgradeCheckpoint(campaignConfig.checkpoint);
+ try{let v=JSON.parse(localStorage.getItem(cs2StorageKey())||'null');v=cs2UpgradeCheckpoint(v);if(v?.version===1&&(v.midRoom===true&&v.id===19&&v.room==='S2-27'||cs2CheckpointPosition(v.id,v.difficulty)===v.position)&&MAIN_ROUTE[v.position]?.id===v.room)return v}catch{}
  return null
 }
 function cs2RestoreCheckpoint(){
@@ -3235,7 +3272,11 @@ function cs2RestoreCheckpoint(){
   health=100;ammo=cp.ammo;reload=cp.reload;reloading=cp.reloading;reloadFXAt=-Infinity;if(reload>0||reloading){ammo=8;reload=0;reloading=false;}
   stageFilmSeen=new Set(cp.films);filmStatusLog=cp.filmStatus||[];radioAnnounced=cp.radioAnnounced;
   cs2Shots=cp.shots||[];cs2Keys=cp.keySplits||[];cs2Reloads=cp.reloadMetrics||[];cs2Dry=cp.dry||0;cs2Empty=cp.emptyAt;cs2Base=cp.stamp+1;cs2Perf=performance.now();cs2Epoch=(cp.epoch||0)+1;cs2Track=cp.tracking||cs2NewTracking();
-  cs2Checkpoint=campaignClone(cp);if(CSRace.active)CSRace.restore(cp.csRace);updateUI();stageSyncPause();notice('RETRY CHECKPOINT '+cp.id+'/4 — '+scene.area.toUpperCase(),2.0);campaignSend('started',{stage:'stage2',checkpoint:cp.id,prefs:cs2Prefs()});return true
+  if(cp.midRoom&&cp.midState){const m=cp.midState;({clock,t,roomClock,shots,hits,saved,lost,kills,sceneryBroken,sceneryHits,events,trail,typeRoomStart}=m);
+   for(let i=0;i<enemies.length;i++){let e=enemies[i],q=m.enemies[i];if(!q)continue;Object.assign(e,q);if(q.dead)cs2RestoreDeadBody(e,q);}
+   for(let i=0;i<victims.length;i++){let v=victims[i],q=m.victims[i];if(q){Object.assign(v,q);v.attacker=null;v.navPath=[];if(q.dead)cs2RestoreDeadBody(v,q);}}
+   for(let g of breakables){let q=m.breakables.find(x=>x.id===g.id);if(!q)continue;g.hp=q.hp;if(q.broken){g.broken=true;const pieces=new Set(g.pieces),rects=new Set(g.rects);objects=objects.filter(o=>!pieces.has(o));props=props.filter(o=>!pieces.has(o));blockers=blockers.filter(o=>!pieces.has(o));roomRects=roomRects.filter(r=>!rects.has(r));}}
+  }cs2Checkpoint=campaignClone(cp);if(CSRace.active)CSRace.restore(cp.csRace);updateUI();stageSyncPause();notice('RETRY CHECKPOINT '+cs2CheckpointLabel(cp.id,cp.difficulty)+' — '+scene.area.toUpperCase(),2.0);campaignSend('started',{stage:'stage2',checkpoint:cp.id,prefs:cs2Prefs()});return true
  }finally{cs2Restoring=false}
 }
 const cs2BaseBegin=beginStage;
@@ -3302,7 +3343,7 @@ function cs2Telemetry(r){
  return {defensiveMultitasking:cs2DefenseMetrics(r),peak1:peaks,peak5,peak5Wpm:peak5?Math.round(peak5.count*2.4):0,unit:TYPING?'keystrokes':'shots',bestClean,microPauses:micro,flowBreaks:flow,longestGap:longest,weak:Object.entries(weak).sort((a,b)=>b[1]-a[1]).slice(0,5),fastestTypingRooms:roomRates.slice(0,3),slowestTypingRooms:roomRates.slice(-3).reverse(),reloadTiming,cursorTravel:Math.round(travel),bestTravel:ranked.slice(0,3),worstTravel:ranked.slice(-3).reverse(),events:TYPING?cs2Keys:cs2Shots,reloadEvents:cs2Reloads}
 }
 const cs2Report=stageRunResult;
-stageRunResult=function(win){let r=cs2Report(win);r.telemetry=cs2Telemetry(r);r.finalAmmo=ammo;r.introWatched=stageFilmSeen.has('behemoth');r.checkpoint=cs2Checkpoint?.id||0;return r};
+stageRunResult=function(win){let r=cs2Report(win);r.telemetry=cs2Telemetry(r);r.finalAmmo=ammo;r.introWatched=stageFilmSeen.has('behemoth');r.checkpoint=cs2Checkpoint?.id||0;r.casualRoomCheckpoints=cs2Casual();r.stage2CheckpointLayout='v57';return r};
 function cs2AddTelemetry(r){
  if(!r||document.getElementById('cs2Telemetry'))return;
  const box=document.createElement('section');box.id='cs2Telemetry';box.style.cssText='border-top:1px solid #52615b;padding:12px 0;line-height:1.55';
@@ -3324,7 +3365,7 @@ showStageResults=function(win){
  if(!stageIsPractice){
   cs2AddTelemetry(report);campaignSend('result',{stage:'stage2',win:!!win,report:campaignClone(report),ammo,prefs:cs2Prefs(),introWatched:report.introWatched});
   if(win&&campaignEmbedded){$('resultAgain').textContent='CONTINUE TO BEHEMOTH';$('resultAgain').onclick=()=>campaignSend('next',{stage:'stage2'});}
-  else if(!win){$('resultAgain').textContent='RETRY CHECKPOINT '+(cs2Checkpoint?.id||1)+'/4';$('resultAgain').onclick=()=>cs2RestoreCheckpoint()||beginStage(false)}
+  else if(!win){$('resultAgain').textContent='RETRY CHECKPOINT '+cs2CheckpointLabel(cs2Checkpoint?.id||1);$('resultAgain').onclick=()=>cs2RestoreCheckpoint()||beginStage(false)}
  }
  if(campaignEmbedded)$('resultMenu').onclick=()=>campaignSend('menu',{stage:'stage2',prefs:cs2Prefs()});
  return r
@@ -3692,7 +3733,7 @@ function raceDriveCivilians(){
 }
 function raceStage2Shots(){
  if(!CSRace.active||mode!=='play'||paused||transitioning||stageFilm)return;
- if(CSRace.checkpointRetry(cs2Checkpoint?.id)){health=100;hurt=0;updateUI()}
+ if(CSRace.checkpointRetry(cs2GhostCheckpointId())){health=100;hurt=0;updateUI()}
  let k='scene:'+scene.id,ms=clock*1000,next=CSRace.nextAction(k);
  if(next?.[1]==='object'&&next[0]-ms<=140){let g=breakables.find(g=>!g.broken&&(next[5]?g.id===next[5]:g.label===next[2])),p=g&&raceObjectPoint(g);if(p?.q)CSRace.aimAt(p.q[0],p.q[1])}
  for(let a of CSRace.pull(k,ms)){if(a[1]==='object')raceObject(a,breakables);else if(a[1]==='projectile')raceProjectile(a);else if(a[1]==='visual')CSRace.flash(a[3]/4095*view.clientWidth,a[4]/4095*view.clientHeight,a[5]!=='miss')}
@@ -3712,5 +3753,20 @@ const raceTransition=tickTransition;tickTransition=function(dt){
   for(let a of CSRace.pull('scene:'+room,ms)){if(a[1]==='object')raceObject(a,q.old.breakables,q);else if(a[1]==='visual')CSRace.flash(a[3]/4095*view.clientWidth,a[4]/4095*view.clientHeight,a[5]!=='miss')}
  }return raceTransition(dt)
 };
+
+const cs56MenuStyle=document.createElement('style');cs56MenuStyle.textContent='body.cs56-stage-active .top-actions,body.cs56-stage-active .room-nav,body.cs56-stage-active #soundBtn,body.cs56-stage-active #bindBtn,body.cs56-stage-active #fullBtn,body.cs56-stage-active #stageBorder,body.cs56-stage-active #stageMenuBtn,body.cs56-stage-active #stagePause{display:none!important}';document.head.append(cs56MenuStyle);
+const cs59RailCursorStyle=document.createElement('style');cs59RailCursorStyle.textContent=`
+  html:is([data-cs-player-cursor="dot"],[data-cs-player-cursor="crosshairs"]) body.cs56-stage-active #viewport:not(:has(.stage-pause-overlay:not(.hidden),.stage-menu:not(.hidden),#modal:not(.hidden))){cursor:none!important}
+  html:is([data-cs-player-cursor="dot"],[data-cs-player-cursor="crosshairs"]) body.cs56-stage-active #viewport:not(:has(.stage-pause-overlay:not(.hidden),.stage-menu:not(.hidden),#modal:not(.hidden))):not(:has(.stage-cinematic:not(.hidden))) #aim{display:block!important;z-index:8;pointer-events:none}
+  html:is([data-cs-player-cursor="dot"],[data-cs-player-cursor="crosshairs"]) body.cs56-stage-active #viewport:has(.stage-cinematic:not(.hidden),#modal:not(.hidden),.stage-pause-overlay:not(.hidden)) #aim{display:none!important}
+  html:is([data-cs-player-cursor="dot"],[data-cs-player-cursor="crosshairs"]) body.cs56-stage-active #viewport:not(:has(.stage-pause-overlay:not(.hidden),.stage-menu:not(.hidden),#modal:not(.hidden))) .stage-cinematic,
+  html:is([data-cs-player-cursor="dot"],[data-cs-player-cursor="crosshairs"]) body.cs56-stage-active #viewport:not(:has(.stage-pause-overlay:not(.hidden),.stage-menu:not(.hidden),#modal:not(.hidden))) .stage-cinematic *{cursor:none!important}
+  `;document.head.append(cs59RailCursorStyle);
+const cs56StageSync=stageSyncPause;stageSyncPause=function(){const r=cs56StageSync();document.body.classList.toggle('cs56-stage-active',!!stageStarted);return r};
+const cs56RoomTick=update;update=function(dt){let r=cs56RoomTick(dt);
+ if(cs2Casual()&&stageStarted&&mode==='play'&&!paused&&!transitioning&&!stageTravel&&!stageArriving&&!stageFilm&&clock<=.15&&cs2Checkpoint?.position!==routePosition)cs2SaveCheckpoint();
+ if(stageStarted&&mode==='play'&&!paused&&!transitioning&&!stageTravel&&!stageArriving&&!stageFilm&&scene.id==='S2-27'&&cs2Checkpoint?.id!==19&&(!CSRace.active||['v56','v57'].includes(campaignConfig?.ghostRace?.stage2CheckpointLayout))&&enemies.length>1&&enemies.filter(e=>e.dead).length>=Math.ceil(enemies.length/2)&&enemies.some(e=>!e.dead)&&!enemies.some(e=>!e.dead&&(e.hostageActive||e.stageCaptureVictim))&&!projectiles.some(p=>!p.done)&&!typeLock){if(CSRace.active){if(CSRace.checkpointRetry(19)){health=100;hurt=0;updateUI()}}else cs2SaveCheckpoint(true);}
+ return r};
+
 CSRace.attachCursor(()=>({ms:(stageRoomStats.reduce((n,s)=>n+(s.time||0),0)+clock)*1000,show:mode==='play'&&!paused&&!stageFilm,surface:view}));
 </script><script src="../shared/stage2-ghost.js"></script><script src="../shared/fullscreen.js"></script><script src="../shared/achievement-toast.js"></script><script src="../shared/leaderboard-stage.js"></script></body></html>

@@ -3,21 +3,6 @@
    never dispatches a player key, changes a camera or makes a new hit. */
 (function(root){
 'use strict';
-// The root campaign owns the fitted viewport. While it hosts this exact
-// stage, ask it to toggle fullscreen rather than fullscreening the child.
-if(typeof document!=='undefined'&&typeof root.addEventListener==='function'&&root.parent&&root.parent!==root){
- let fittedHost=false;
- root.addEventListener('message',e=>{
-  if(e.source===root.parent&&e.data?.channel==='cs-framing-v54'&&e.data.event==='host-ready')fittedHost=true;
- });
- document.addEventListener('click',e=>{
-  if(!fittedHost)return;
-  const button=e.target?.closest?.('button');
-  if(!button||!['full','fullBtn','menuFull'].includes(button.id)||button.disabled)return;
-  e.preventDefault();e.stopImmediatePropagation();
-  root.parent.postMessage({channel:'cs-framing-v54',event:'toggle-fullscreen'},'*');
- },true);
-}
 const VERSION=1,actions=['left','right','up','down','crouch','turn'];
 const symbols={left:'←',right:'→',up:'↑',down:'↓',crouch:'↓ CROUCH',turn:'↻ TURN',safe:'SAFE ZONE',counter:'COUNTER',dodge:'DODGE'};
 const defaults={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Space:'crouch',End:'crouch',PageDown:'crouch',KeyT:'turn',Tab:'turn',Mouse1:'turn'};

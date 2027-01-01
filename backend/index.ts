@@ -51,7 +51,7 @@ Deno.serve(async (req:Request)=>{
   const path=run.mode+"/"+player_id+"/"+crypto.randomUUID()+".json.gz";
   const encoded=path.split("/").map(encodeURIComponent).join("/");
   let row:any={player_id,player_name:name,difficulty:run.difficulty,stages_completed:stats.stages_completed,accuracy:stats.accuracy,burst_1s:stats.burst_1s,burst_5s:stats.burst_5s,performance_score:stats.performance_score,active_ms:stats.active_ms,run_id:run.runId,game_version:run.gameVersion,ghost_path:path};
-  if(run.mode==="type"){row.wpm=stats.wpm;row.total_keystrokes=stats.total}else row.total_shots=stats.total;
+  if(run.mode==="type"){row.wpm=stats.wpm;row.total_keystrokes=stats.total}else {row.total_shots=stats.total;row.input_device=run.prefs?.lightgun===true?"lightgun":run.prefs?.lightgun===false?"mouse":null;}
   // Early comparison avoids uploading a worse snapshot in normal cases; RPC makes final decision atomically.
   let prior=await admin("/rest/v1/"+tbl+"?difficulty=eq."+encodeURIComponent(run.difficulty)+"&player_id=eq."+player_id+"&select=stages_completed,performance_score,accuracy,active_ms&limit=1");
   if(prior.ok){let [p]=await prior.json();if(p){let a=[row.stages_completed,row.performance_score,row.accuracy,-row.active_ms],b=[p.stages_completed,p.performance_score,p.accuracy,-p.active_ms],i=a.findIndex((v,j)=>v!==b[j]);if(i<0||a[i]<b[i])return json({accepted:false,reason:"personal_best_retained"})}}
@@ -63,3 +63,5 @@ Deno.serve(async (req:Request)=>{
   return json({accepted:!!result.accepted,reason:result.reason||null,stages:stats.stages_completed});
  }catch(e){return json({error:e instanceof Error?e.message:"Unable to process recording"},400)}
 });
+
+

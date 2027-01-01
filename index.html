@@ -66,22 +66,136 @@ body:has(#gameFrame:not([hidden])){background:#000}#menu,#campaignEnd,#loading{p
 #achievementsPanel[hidden]{display:none!important}#achievementsPanel{position:fixed;inset:0;z-index:20;background:#070b0edf;display:grid;place-items:center;padding:18px;overflow:auto}
 #achievementsPanel>.panel{width:min(540px,100%);max-height:90vh;overflow:auto;background:#10191dee;border:1px solid #74756a;padding:22px;box-shadow:0 10px 45px #0009}
 #achievementsPanel h2{font:700 29px Georgia,serif;margin:0 0 10px;color:#e2bd86}#achievementModes{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}#achievementModes button.chosen{background:#d7b17b;color:#15110d}#achievementList{display:grid;grid-template-columns:1fr;gap:3px;margin:10px 0 15px}#achievementList .achievement-row{display:flex;align-items:center;gap:10px;padding:7px 9px;border-bottom:1px solid #79817a28;font-size:12px}#achievementList .achievement-row.locked{color:#979f9d}#achievementList .achievement-row.unlocked{color:#ead4aa;background:#b1975e11}#achievementList small{display:block;font-size:10px;color:#9fa7a3;margin-top:2px}#achievementList .achievement-status{font-size:9px;letter-spacing:.075em;margin-left:auto;white-space:nowrap}#achievementCount{font-size:11px;color:#b9c4bc}
-</style><link rel="stylesheet" href="shared/telemetry-coach.css"><link rel="stylesheet" href="shared/word-form.css"></head><body>
+</style><link rel="stylesheet" href="shared/telemetry-coach.css"><link rel="stylesheet" href="shared/word-form.css"><link rel="stylesheet" href="shared/patch-v56-ui.css"><script src="shared/patch-v56-ui.js"></script><style>
+#cs56StagePicker,#cs56StageResult,#cs56BindPanel{position:fixed;inset:0;display:grid;place-items:center;background:#071015f5;z-index:110;padding:22px;overflow:auto}
+#cs56StagePicker[hidden],#cs56StageResult[hidden],#cs56BindPanel[hidden],#cs56CursorOptions[hidden],#cs56GunOptions[hidden]{display:none!important}
+.cs56-bind-row{display:grid;grid-template-columns:1.2fr 1fr 1fr;align-items:center;gap:8px;margin:7px 0}.cs56-bind-row button{min-width:0}.cs56-stage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+#cs56StagePicker>.panel{width:min(100%,1120px);max-width:1120px!important;padding:clamp(14px,2vw,26px)}
+.cs56-stage-grid{gap:clamp(10px,1.4vw,19px);margin:12px 0}
+.cs56-stage-grid button{position:relative;text-align:left;display:grid;gap:5px;padding:9px!important;overflow:hidden;background:#172127;color:#f2dfbb;border:1px solid #77624d;box-shadow:0 4px 18px #0009;transition:border-color .12s,background .12s;min-width:0}
+.cs56-stage-grid button:not(:disabled):hover,.cs56-stage-grid button:not(:disabled):focus-visible{background:#26343b;border-color:#f2c68a;outline:2px solid #e4b981}
+.cs56-stage-grid button.cs57-resume-stage{border:2px solid #efd196;background:#354139}
+.cs56-stage-grid button strong{font-size:clamp(13px,1.5vw,23px);line-height:1.14;letter-spacing:.025em}
+.cs56-stage-grid button small{font-size:clamp(10px,1.15vw,16px);color:#b8c7c2;font-weight:700}
+.cs56-stage-grid button.cs57-resume-stage small{color:#ffe1a1}
+.cs56-stage-grid button:disabled{opacity:.44;cursor:not-allowed;filter:saturate(.65)}
+.cs56-stage-art{display:block;width:100%;aspect-ratio:2.48;background-position:center;background-size:cover;background-repeat:no-repeat;border:1px solid #91434a;border-radius:4px}
+.cs56-stage-art.a1{background-image:url('shared/stage1-hd.webp')}
+.cs56-stage-art.a2{background-image:url('shared/stage2-hd.webp')}
+.cs56-stage-art.a3{background-image:url('shared/stage3-hd.webp');background-position:center 36%}
+.cs56-stage-art.a4{background-image:url('shared/stage4-hd.webp');background-position:center 35%}
+@media(max-height:720px){#cs56StagePicker>.panel{max-width:900px!important}.cs56-stage-art{aspect-ratio:3.15}.cs56-stage-grid{gap:8px}.cs56-stage-grid button{padding:6px!important}}
+@media(max-width:530px){#cs56StagePicker{padding:8px}.cs56-stage-grid{gap:6px}.cs56-stage-grid button{padding:5px!important}.cs56-stage-grid button strong{font-size:12px}.cs56-stage-grid button small{font-size:9px}}
+#cs56StageResult .cs56-rank{font-size:clamp(34px,7vw,78px);color:#e2bd77;font-weight:900;margin:10px 0;line-height:1}
+#cs56StageResult .actions{display:grid;gap:20px;grid-template-columns:1fr 1fr;margin-top:30px}
+#cs56StageResult button{min-height:105px!important;font-size:clamp(18px,3vw,30px)!important}
+/* V56 scoped light-gun submenu. The mode title is "mouse" only in MOD's
+   submenu, never the root, Shift Happens, gameplay, or ordinary mouse mode. */
+#cs58MenuIdentity{display:contents}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]):has(#modeActions:not([hidden])){
+ --cs58-button:clamp(42px,8vh,60px);
+ --cs58-option:clamp(38px,6.9vh,54px);
+ --cs58-gap:clamp(5px,1.05vh,10px);
+ --cs58-font:clamp(12px,1.2vw,16px);
+ padding:clamp(12px,2.3vh,24px) clamp(16px,3.2vw,55px)!important;
+ background:linear-gradient(90deg,rgba(4,8,10,.95),rgba(6,10,15,.80) 57%,rgba(5,9,12,.54));
+}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]):has(#modeActions:not([hidden]))>.panel{
+ width:min(1240px,100%);max-width:none!important;max-height:none;min-width:0;overflow:visible;
+ display:grid;grid-template-columns:minmax(215px,.78fr) minmax(0,2.15fr);align-items:center;
+ gap:clamp(16px,3vw,42px);margin:auto;
+ zoom:var(--cs58-menu-zoom,1);
+}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #cs58MenuIdentity{display:block;min-width:0}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #menuTitle{
+ font-size:clamp(34px,4.45vw,65px);line-height:.98;letter-spacing:-.045em;margin:10px 0 16px
+}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #menuTitle em{display:block}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #cs58MenuIdentity .intro{font-size:clamp(11px,1.08vw,14px);line-height:1.5;max-width:365px;margin:12px 0}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ align-items:center;gap:var(--cs58-gap);min-width:0;max-width:none;padding:clamp(9px,1.45vw,20px);
+ background:#101a20b8;border:1px solid #7d6d5680;box-shadow:0 8px 38px #0007;
+}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions> *:not(#cs58MenuBack):not(#modeNote):not(#modeHeading){grid-column:1/-1}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions .section-label{margin:0;line-height:1.2;font-size:clamp(10px,1vw,12px)}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions .actions{min-width:0;gap:var(--cs58-gap)!important;margin:0!important}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions #cs58MenuBack{grid-column:1;grid-row:1}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions #modeNote{grid-column:2;grid-row:1;margin:0;font-size:12px;line-height:1.35}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions button:not([hidden]){
+ min-width:0;min-height:var(--cs58-button)!important;padding:8px 8px!important;
+ font-size:var(--cs58-font)!important;line-height:1.18;letter-spacing:.045em;overflow-wrap:anywhere;
+}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #backModes{width:100%}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions .difficulty-grid{
+ grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--cs58-gap);margin:0;
+}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions .difficulty-grid small{font-size:clamp(9px,.96vw,12px);line-height:1.15;margin-top:3px}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions #cs58Settings{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cs58-gap)!important;
+}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #cs58Settings>label:not([hidden]){
+ display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;
+ min-height:var(--cs58-option);padding:3px 7px;border:1px solid #6370777a;background:#181f24d9;
+ font-size:clamp(11px,1.08vw,15px)!important;line-height:1.16;color:#e1d3bc;
+}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #cs58Settings label:has(input[type=checkbox]){cursor:pointer}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #cs58Settings input[type=checkbox]{flex:none;width:24px;height:24px;margin:0}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #cs58Settings #cs56BindKeys{min-height:var(--cs58-option)!important}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #cs58Settings select{
+ min-width:0;min-height:calc(var(--cs58-option) - 8px);max-width:100%;font-size:clamp(11px,1vw,14px)!important;
+}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #cs58Settings input[type=color]{
+ flex:none;width:clamp(39px,4.4vw,63px)!important;height:calc(var(--cs58-option) - 10px)!important;cursor:pointer;
+}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions #cs58Campaign,
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions #cs58Recordings{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cs58-gap)!important;
+}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions #cs58Campaign:has(#continueRun[hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #cs58RankingNote{margin:0!important;line-height:1.25;font-size:11px!important}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions #importStatus,
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions #checkpointInfo{margin:0!important;font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions #checkpointInfo:empty{display:none}
+@media(max-width:920px){
+ html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]):has(#modeActions:not([hidden]))>.panel{grid-template-columns:minmax(0,1fr);gap:8px;width:min(780px,100%)}
+ html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #cs58MenuIdentity{display:grid;grid-template-columns:1fr 1fr;column-gap:8px;align-items:center}
+ html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #menuTitle{grid-column:1/-1;font-size:clamp(26px,4.5vw,40px);margin:3px 0 0;line-height:1.05}
+ html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #menuTitle em{display:inline;margin-left:.27em}
+ html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #currentPlayer{text-align:right;margin:0}
+ /* Intro is already on the root screen. At compact widths the playable controls take priority. */
+ html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #cs58MenuIdentity .tagline,
+ html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #cs58MenuIdentity .intro{display:none}
+}
+@media(max-height:560px){
+ html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]):has(#modeActions:not([hidden])){--cs58-button:42px;--cs58-option:37px;--cs58-gap:5px;padding:8px 14px!important}
+ html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions{padding:7px}
+ html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions button:not([hidden]){padding:5px 6px!important}
+ html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #cs58RankingNote{font-size:10px!important}
+}
+@media(max-width:540px){
+ html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions .difficulty-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions #cs58Settings{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html.cs-lightgun #menu:has(#menuTitle[data-mode="mouse"]) #modeActions #cs58Campaign:has(#continueRun[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+</style></head><body>
 <iframe id="menuBackdrop" title="Stormy trailer environment" aria-hidden="true" tabindex="-1" inert></iframe>
 <iframe id="gameFrame" title="Combative Sticks campaign" allow="autoplay; fullscreen" allowfullscreen hidden></iframe>
 <div id="namePanel" style="position:fixed;inset:0;display:grid;place-items:center;padding:24px;z-index:7"><form id="nameForm" class="panel" style="max-width:480px"><div class="eyebrow">COMBATIVE STICKS</div><h2>Type Name:</h2><label for="playerInput">Player name</label><input id="playerInput" maxlength="24" required autocomplete="nickname" style="display:block;width:100%;padding:13px;background:#152229;border:1px solid #68777c;color:#f1e9db;margin:9px 0 16px;font:inherit" placeholder="Your name"><button type="submit" class="primary">CONTINUE</button></form></div><div id="menu" hidden><div class="panel">
-<div class="eyebrow">THE MIDNIGHT SIGNAL</div><div class="sub" id="currentPlayer"></div>
+<div id="cs58MenuIdentity"><div class="eyebrow">THE MIDNIGHT SIGNAL</div><div class="sub" id="currentPlayer"></div>
 <h1 id="menuTitle">COMBATIVE<em>STICKS</em></h1>
 <div class="tagline">2:17 AM. The radio is not alone.</div>
-<p class="intro">A county emergency transmission leads you into a storm-battered trailer park. The infected are outside. Something worse is coming. Survive the night and find out who is really on the other end of the radio.</p>
+<p class="intro">A county emergency transmission leads you into a storm-battered trailer park. The infected are outside. Something worse is coming. Survive the night and find out who is really on the other end of the radio.</p></div>
 <div id="rootChoices"><div class="mode-grid"><button id="chooseMouse" class="primary chosen" data-mode="mouse">MOUSE OF THE DEAD<small>Mouse / Sinden</small></button><button id="chooseType" class="primary" data-mode="type">SHIFT HAPPENS<small>Keyboard</small></button></div>
-<div class="actions" style="margin-top:8px"><button type="button" data-fullscreen-button>FULLSCREEN</button><button type="button" id="displayStretch" aria-pressed="false" title="Fill the entire display without cropping the game">STRETCH: OFF</button><button id="changeName">CHANGE PLAYER NAME</button><button id="openAchievements">ACHIEVEMENTS</button></div></div><div id="modeActions" hidden><h2 id="modeHeading" class="sr-only">Mouse of the Dead</h2><div class="actions" style="margin-top:10px"><button id="backModes">BACK TO MAIN MENU</button></div><div class="mode-note" id="modeNote">Aim and fire. Lean, crouch, and reload.</div>
+<div class="actions" style="margin-top:8px"><button type="button" data-fullscreen-button>FULLSCREEN</button><button type="button" id="displayStretch" aria-pressed="false" title="Fill the entire display without cropping the game">STRETCH: OFF</button><button id="changeName">CHANGE PLAYER NAME</button><button id="openAchievements">ACHIEVEMENTS</button></div></div><div id="modeActions" hidden><h2 id="modeHeading" class="sr-only">Mouse of the Dead</h2><div class="actions" id="cs58MenuBack" style="margin-top:10px"><button id="backModes">BACK TO MAIN MENU</button></div><div class="mode-note" id="modeNote">Aim and fire. Lean, crouch, and reload.</div>
 <section id="wordStudio" hidden style="margin-top:12px"><button type="button" id="wordToggle" aria-expanded="false">CUSTOM</button></section><div class="section-label">DIFFICULTY / PERFORMANCE GOAL</div><div class="difficulty-grid"><button data-diff="easy">CASUAL<small>Top 20%</small></button><button data-diff="standard" class="chosen">STANDARD<small>Top 10% · default</small></button><button data-diff="hard">HARD<small>Top 5%</small></button><button data-diff="elite">ELITE<small>Top 1%</small></button></div>
-<div class="actions" style="margin:10px 0;align-items:center"><label><input id="menuSound" type="checkbox" checked> Sound</label><label hidden><input id="menuBorder" type="checkbox"> Sinden border</label><label hidden>Boss tracking ring <select id="menuTrackSize" style="background:#26343c;color:#eee;border:1px solid #536368;padding:7px"><option value="66">Large</option><option value="82" selected>Extra large</option><option value="100">Maximum</option></select></label><label hidden>Boss cursor <select id="menuCursor"><option value="original">Original</option><option value="custom">Custom</option></select></label><label style="display:flex;align-items:center;gap:6px;font-size:12px">Player's Color <input type="color" id="menuCursorColor" value="#64e3ef" title="Player's Color" style="width:35px;height:24px;padding:1px"></label><label style="display:flex;align-items:center;gap:6px;font-size:12px">Clone Color <input type="color" id="menuCloneColor" value="#d28aff" title="Clone Color" style="width:35px;height:24px;padding:1px"></label></div><div class="actions"><button id="newRun" class="primary">BEGIN THE NIGHT</button><button id="continueRun" class="primary" hidden>CONTINUE CAMPAIGN</button><button id="openLeaderboard" class="primary">LEADERBOARD</button><button id="full">FULLSCREEN</button></div>
-<p style="font-size:11px;margin:6px 0;color:#c1c8c7">Ranked campaigns automatically share your name, stats and ghost recording after each cleared stage.</p><div class="section-label">RUN RECORDINGS · <span id="importMode">MOD</span></div><div class="actions"><button id="importReplay" hidden>WATCH REPLAY</button><button id="importGhost">GHOST A RUN</button><button id="importBoss">LOAD RUN</button><input id="importFile" type="file" accept=".json,.json.gz,.gz,application/json,application/gzip,application/x-gzip" hidden></div><div id="importStatus" class="status"></div><div class="status" id="checkpointInfo"></div><div class="sub" id="typed">Click any menu button.</div>
+<div class="actions" id="cs58Settings" style="margin:10px 0;align-items:center"><label><input id="menuSound" type="checkbox" checked> Sound</label><label hidden><input id="menuBorder" type="checkbox"> Sinden border</label><label hidden>Boss tracking ring <select id="menuTrackSize" style="background:#26343c;color:#eee;border:1px solid #536368;padding:7px"><option value="66">Large</option><option value="82" selected>Extra large</option><option value="100">Maximum</option></select></label><button id="cs56BindKeys" type="button">BIND KEYS</button><label id="cs56GunOptions"><input id="lightgunMode" type="checkbox"> Lightgun mode</label><label id="cs56CursorOptions">Cursor <select id="playerCursor"><option value="dot">Dot</option><option value="crosshairs" selected>Crosshairs</option><option value="none">No Cursor</option></select></label><label hidden>Boss cursor <select id="menuCursor"><option value="original">Original</option><option value="custom">Custom</option></select></label><label style="display:flex;align-items:center;gap:6px;font-size:12px">Player's Color <input type="color" id="menuCursorColor" value="#64e3ef" title="Player's Color" style="width:35px;height:24px;padding:1px"></label><label style="display:flex;align-items:center;gap:6px;font-size:12px">Clone Color <input type="color" id="menuCloneColor" value="#d28aff" title="Clone Color" style="width:35px;height:24px;padding:1px"></label></div><div class="actions" id="cs58Campaign"><button id="newRun" class="primary">BEGIN THE NIGHT</button><button id="continueRun" class="primary" hidden>CONTINUE CAMPAIGN</button><button id="openLeaderboard" class="primary">LEADERBOARD</button><button id="full">FULLSCREEN</button></div>
+<p id="cs58RankingNote" style="font-size:11px;margin:6px 0;color:#c1c8c7">Ranked campaigns automatically share your name, stats and ghost recording after each cleared stage.</p><div class="section-label">RUN RECORDINGS · <span id="importMode">MOD</span></div><div class="actions" id="cs58Recordings"><button id="importReplay" hidden>WATCH REPLAY</button><button id="importGhost">GHOST A RUN</button><button id="importBoss">LOAD RUN</button><input id="importFile" type="file" accept=".json,.json.gz,.gz,application/json,application/gzip,application/x-gzip" hidden></div><div id="importStatus" class="status"></div><div class="status" id="checkpointInfo"></div><div class="sub" id="typed">Click any menu button.</div>
 </div>
 </div></div>
-<div id="wordDialog" hidden style="position:fixed;inset:0;z-index:9;background:#071016ee;display:grid;place-items:center;padding:18px"><div class="panel" style="width:min(895px,100%)"><h2>Shift Happens · Custom</h2><div id="wordForm"></div><div class="actions" style="margin-top:16px"><button id="wordApply" class="primary">APPLY &amp; BACK</button></div></div></div><div id="loading" hidden><div class="loadingpanel"><span id="loadTitle">LOADING</span><div class="progress"></div><small>Preparing approved scenes, models, and cinematics.</small></div></div>
+<div id="cs56BindPanel" hidden role="dialog" aria-modal="true" aria-labelledby="cs56BindTitle"><section class="panel" style="max-width:770px"><h2 id="cs56BindTitle">BIND KEYS</h2><p>Select a binding, then press a key or mouse button. Escape cancels.</p><div id="cs56BindRows"></div><p id="cs56BindNotice" class="status"></p><div class="actions"><button id="cs56BindReset">RESTORE DEFAULTS</button><button id="cs56BindDone" class="primary">DONE</button></div></section></div><div id="cs56StagePicker" hidden role="dialog" aria-modal="true" aria-labelledby="cs56StageHeading"><section class="panel" style="max-width:780px"><h2 id="cs56StageHeading">CONTINUE CAMPAIGN</h2><div id="cs56StageGrid" class="cs56-stage-grid"></div><p id="cs56StageNote" class="status"></p><button id="cs56StageBack">BACK</button></section></div>
+<div id="cs56StageResult" hidden role="dialog" aria-modal="true" aria-labelledby="cs56ResultHeading"><section class="panel" style="max-width:900px;text-align:center"><h2 id="cs56ResultHeading">STAGE CLEARED</h2><div id="cs56Rank" class="cs56-rank"></div><div id="cs56Summary"></div><div class="actions"><button id="cs56Next" class="primary">CONTINUE</button><button id="cs56Details" class="primary">SEE TELEMETRIC RESULTS</button></div></section></div><div id="wordDialog" hidden style="position:fixed;inset:0;z-index:9;background:#071016ee;display:grid;place-items:center;padding:18px"><div class="panel" style="width:min(895px,100%)"><h2>Shift Happens · Custom</h2><div id="wordForm"></div><div class="actions" style="margin-top:16px"><button id="wordApply" class="primary">APPLY &amp; BACK</button></div></div></div><div id="loading" hidden><div class="loadingpanel"><span id="loadTitle">LOADING</span><div class="progress"></div><small>Preparing approved scenes, models, and cinematics.</small></div></div>
 <div id="achievementsPanel" hidden role="dialog" aria-modal="true" aria-labelledby="achievementTitle"><section class="panel"><h2 id="achievementTitle">Achievements</h2><div id="achievementModes"><button id="achMouse" class="chosen">MOD · MOUSE OF THE DEAD</button><button id="achType">SHIFT HAPPENS</button></div><div id="achievementCount"></div><div id="achievementList"></div><button id="closeAchievements">BACK TO MAIN MENU</button></section></div><div id="campaignEnd" hidden><div class="panel"><div class="eyebrow">AFTER ACTION REPORT / CAMPAIGN</div><h2>SIGNAL SURVIVED</h2><p>Review the recorded campaign.</p><div id="finalStats" class="result-cards"></div><div class="actions"><button id="mainMenu">MAIN MENU</button><button type="button" data-fullscreen-button>FULLSCREEN</button></div><div class="actions" style="margin-top:8px"><button id="saveCompressed" class="primary">EXPORT RUN</button><button id="watchCurrent" hidden>WATCH REPLAY</button></div><div class="sub" id="exportInfo">Includes all available stage reports, recorded inputs, camera paths and replay events. No server required.</div></div></div>
 
 <div id="replayPanel" hidden>
@@ -133,6 +247,10 @@ function campaignKeyMenu(active,getButtons){
  },true)
 }
 const $=id=>document.getElementById(id),frame=$('gameFrame');
+// Black letterbox margins are inert; retain keyboard focus in the game.
+function cs57LetterboxPress(e){if(!frame.hidden&&(e.target===document.body||e.target===document.documentElement)){e.preventDefault();frame.focus()}}
+document.addEventListener('pointerdown',cs57LetterboxPress,true);
+document.addEventListener('mousedown',cs57LetterboxPress,true);
 // V54: the reference first-person screenshot is 1280x768 (5:3).
 // Evil Genius is authored in 1280x720. Fit the entire frame, never crop it.
 let campaignFrameStage='stage1';
@@ -169,10 +287,10 @@ const shiftEntry=new URLSearchParams(location.search).get('mode')==='type';let s
 try{$('playerInput').value=cleanPlayer(localStorage.getItem('cs.player.name'))}catch{}
 $('nameForm').onsubmit=e=>{e.preventDefault();let n=cleanPlayer($('playerInput').value);if(!n){$('playerInput').focus();return}playerName=n;try{localStorage.setItem('cs.player.name',n)}catch{}$('currentPlayer').textContent='PLAYER · '+n;$('namePanel').hidden=true;$('menu').hidden=false;$('modeActions').hidden=true;if(shiftEntryPending){shiftEntryPending=false;modeSelected=true;chosenMode='type';$('modeActions').hidden=false}refreshMenu();window.CSOnline?.recover()};
 $('changeName').onclick=()=>{$('menu').hidden=true;$('namePanel').hidden=false;$('playerInput').focus()};
-try{let p=JSON.parse(localStorage.getItem('cs.menu.prefs')||'null');if(p){$('menuSound').checked=p.sound!==false;$('menuBorder').checked=!!p.border;if([66,82,100].includes(+p.trackRadius))$('menuTrackSize').value=String(p.trackRadius);if(p.cursorStyle)$('menuCursor').value=p.cursorStyle;if(/^#[0-9a-f]{6}$/i.test(p.cursorColor||''))$('menuCursorColor').value=p.cursorColor;if(/^#[0-9a-f]{6}$/i.test(p.cloneColor||''))$('menuCloneColor').value=p.cloneColor}}catch{}
-for(const id of ['menuSound','menuBorder','menuTrackSize','menuCursor','menuCursorColor'])$(id).onchange=()=>{if(id==='menuCursorColor')$('menuCursor').value='custom';try{localStorage.setItem('cs.menu.prefs',JSON.stringify(menuPrefs()))}catch{}};
+try{let p=JSON.parse(localStorage.getItem('cs.menu.prefs')||'null');if(p){$('lightgunMode').checked=p.lightgun===true;$('playerCursor').value=['dot','crosshairs','none'].includes(p.playerCursor)?p.playerCursor:'crosshairs';$('menuSound').checked=p.sound!==false;$('menuBorder').checked=!!p.border;if([66,82,100].includes(+p.trackRadius))$('menuTrackSize').value=String(p.trackRadius);if(p.cursorStyle)$('menuCursor').value=p.cursorStyle;if(/^#[0-9a-f]{6}$/i.test(p.cursorColor||''))$('menuCursorColor').value=p.cursorColor;if(/^#[0-9a-f]{6}$/i.test(p.cloneColor||''))$('menuCloneColor').value=p.cloneColor}}catch{}
+for(const id of ['menuSound','menuBorder','menuTrackSize','menuCursor','menuCursorColor','lightgunMode','playerCursor'])$(id).onchange=()=>{if(id==='menuCursorColor')$('menuCursor').value='custom';CSPatchUI.apply(menuPrefs(),chosenMode);try{localStorage.setItem('cs.menu.prefs',JSON.stringify(menuPrefs()))}catch{}};
 for(let id of ['menuCursorColor','menuCloneColor'])$(id).addEventListener('input',()=>{if(state?.prefs){state.prefs.cursorStyle='custom';state.prefs.cursorColor=$('menuCursorColor').value;state.prefs.cloneColor=$('menuCloneColor').value}try{localStorage.setItem('cs.menu.prefs',JSON.stringify(menuPrefs()))}catch{}});
-function menuPrefs(){return {sound:$('menuSound').checked,border:false,trackRadius:+$('menuTrackSize').value||82,cursorStyle:'custom',cursorColor:$('menuCursorColor').value||'#64e3ef',cloneColor:$('menuCloneColor').value||'#d28aff'}}
+function menuPrefs(){let binds=cs56StoredBindings(chosenMode);return {...(binds?{bindings:binds}:{}),lightgun:$('lightgunMode').checked,playerCursor:$('playerCursor').value,sound:$('menuSound').checked,border:false,trackRadius:+$('menuTrackSize').value||82,cursorStyle:'custom',cursorColor:$('menuCursorColor').value||'#64e3ef',cloneColor:$('menuCloneColor').value||'#d28aff'}}
 
 const STORAGE='cs.combative.campaign.v2',STAGES=['stage1','stage2','behemoth'],ALL_STAGES=[...STAGES,'stage4'];
 const paths={stage1:{mouse:'stage1/MOD.html',type:'stage1/Shift_Happens.html'},stage2:{mouse:'stage2/MOD.html',type:'stage2/Shift_Happens.html'},behemoth:{mouse:'behemoth/Behemoth.html',type:'behemoth/Behemoth.html'},stage4:{mouse:'stage4/index.html',type:'stage4/index.html'}};
@@ -186,19 +304,67 @@ function mergePacket(target,packet){if(!packet?.header||!packet.delta||!packet.s
  if((h.durationMs||0)>=(a.durationMs||0))Object.assign(a,h);return true
 }
 function savePacket(packet){if(!db||!state)return;try{let h=packet.header,key=[state.runId,h.stage,h.attemptId,String(packet.seq).padStart(10,'0')].join('|');let req=db.transaction('captureChunks','readwrite').objectStore('captureChunks').put({key,runId:state.runId,packet});req.onerror=()=>{state.storageWarning=true}}catch{state.storageWarning=true}}
-function dbLoad(){return new Promise(resolve=>{if(!db)return resolve(null);try{let tx=db.transaction(['campaign','captureChunks']),r=tx.objectStore('campaign').get('active');r.onsuccess=()=>{let active=r.result;if(!active)return resolve(null);let q=tx.objectStore('captureChunks').index('runId').getAll(active.runId);q.onsuccess=()=>{let list=q.result||[];for(const v of list.sort((a,b)=>a.key.localeCompare(b.key)))mergePacket(active,v.packet);if(list.length)delete active.captureReduced;resolve(active)};q.onerror=()=>resolve(active)};r.onerror=()=>resolve(null)}catch{resolve(null)}})}
+function dbLoad(key='active'){return new Promise(resolve=>{if(!db)return resolve(null);try{let tx=db.transaction(['campaign','captureChunks']),r=tx.objectStore('campaign').get(key);r.onsuccess=()=>{let active=r.result;if(!active)return resolve(null);let idx=tx.objectStore('captureChunks').index('runId'),prior=active.stageHopBase?idx.getAll(active.stageHopBase):null,q=idx.getAll(active.runId);q.onsuccess=()=>{let list=q.result||[];if(prior&&prior.readyState==='done')list=[...(prior.result||[]),...list];for(const v of list.sort((a,b)=>a.key.localeCompare(b.key)))mergePacket(active,v.packet);if(list.length)delete active.captureReduced;resolve(active)};q.onerror=()=>resolve(active)};r.onerror=()=>resolve(null)}catch{resolve(null)}})}
 function migrateTracks(){if(!db||!state)return;for(let st of STAGES)for(let a of state.recordings?.[st]||[]){if(a.actorFrameMode==='delta-v1')continue;let {strings,entityMeta,pointer,camera,states,actorFrames,events,...header}=a;let delta={strings,entityMeta,pointer,camera,states,actorFrames,events};savePacket({header,starts:Object.fromEntries(CAPTURE_TRACKS.map(k=>[k,0])),delta,seq:0})}}
 function compactReport(r){if(!r)return null;return {stageId:r.stageId,win:r.win,outcome:r.outcome,elapsed:r.elapsed??r.activeSeconds,shots:r.shots,hits:r.hits,accuracy:r.accuracy,health:r.health??r.finalHealth,victimsSaved:r.victimsSaved??r.rescues,victimsLost:r.victimsLost??r.casualties,difficulty:r.difficulty,typing:r.typing?{wpm:r.typing.wpm??r.typing.summary?.wpm,accuracy:r.typing.accuracy??r.typing.summary?.accuracy,correct:r.typing.correct,errors:r.typing.errors,bestCleanStreak:r.typing.bestCleanStreak??r.typing.bestStreak}:null,telemetry:r.telemetry?{peak1:r.telemetry.peak1,peak5:r.telemetry.peak5,peakBurst:r.telemetry.peakBurst,typing:r.telemetry.typing?{wpm:r.telemetry.typing.wpm,accuracy:r.telemetry.typing.accuracy}:null}:null,fastestBurst:r.fastestBurst,compact:true}}
-function persist(){if(!state)return;state.savedAt=Date.now();
+const CS56_UNLOCK='cs.campaign.unlocks.v56';
+const CS56_BIND_DEFAULTS={mouse:{fire:['Mouse0',null],reload:['Mouse2','KeyR'],left:['ArrowLeft','KeyA'],right:['ArrowRight','KeyD'],up:['ArrowUp','KeyW'],down:['ArrowDown','KeyS'],crouch:['Space',null],turn:['Tab','Mouse1'],pause:['Escape','KeyP']},type:{reload:['Backspace','Enter'],left:['ArrowLeft',null],right:['ArrowRight',null],up:['ArrowUp',null],down:['ArrowDown',null],crouch:['PageDown',null],turn:['Tab',null],pause:['Escape',null]}};
+function cs56StoredBindings(m){try{return JSON.parse(localStorage.getItem('cs.menu.binds.'+m)||'null')}catch{return null}}
+let cs56BindMode='mouse',cs56BindMap=null,cs56BindCapture=null;
+const cs56BindLabels={fire:'Fire',reload:'Reload',left:'Left / lean',right:'Right / lean',up:'Up',down:'Down',crouch:'Crouch',turn:'Turn',pause:'Pause'};
+function cs56BindingName(k){return !k?'UNBOUND':({Mouse0:'Left click',Mouse1:'Middle click',Mouse2:'Right click',ArrowUp:'↑ Up',ArrowDown:'↓ Down',ArrowLeft:'← Left',ArrowRight:'→ Right',Space:'Space',Tab:'Tab',Escape:'Escape',PageDown:'Page Down',Backspace:'Backspace'}[k]||k.replace(/^Key/,'').replace(/^Digit/,''))}
+function cs56BindingsRender(){let e=$('cs56BindRows');e.replaceChildren();for(let [name,defaults] of Object.entries(CS56_BIND_DEFAULTS[cs56BindMode])){let row=document.createElement('div'),label=document.createElement('strong');row.className='cs56-bind-row';label.textContent=cs56BindLabels[name];row.append(label);for(let i=0;i<2;i++){let b=document.createElement('button');b.textContent=cs56BindCapture?.name===name&&cs56BindCapture.i===i?'PRESS INPUT…':cs56BindingName(cs56BindMap[name]?.[i]);b.onclick=()=>{cs56BindCapture={name,i};$('cs56BindNotice').textContent='Press the new input now. Escape cancels.';cs56BindingsRender()};row.append(b)}e.append(row)}}
+function cs56BindingOpen(){cs56BindMode=chosenMode;let legacy=null;try{legacy=JSON.parse(localStorage.getItem(cs56BindMode==='mouse'?'cs.trailer.controls.v2':'cs.shift-happens.controls.v3')||'null')}catch{}let prior=cs56StoredBindings(cs56BindMode)||((state?.mode===cs56BindMode&&state.prefs?.bindings)||legacy||{});cs56BindMap=campaignClone(CS56_BIND_DEFAULTS[cs56BindMode]);for(let k of Object.keys(cs56BindMap))if(Array.isArray(prior[k])&&prior[k].some(Boolean))cs56BindMap[k]=prior[k].slice(0,2);cs56BindCapture=null;$('cs56BindTitle').textContent=(cs56BindMode==='mouse'?'MOD':'SHIFT HAPPENS')+' · BIND KEYS';$('cs56BindNotice').textContent='';$('cs56BindPanel').hidden=false;cs56BindingsRender()}
+function cs56BindingAllowed(mode,token){
+ if(typeof token!=='string')return false;
+ return mode==='type'?/^(Arrow(Up|Down|Left|Right)|Escape|Enter|Backspace|Tab|Control(Left|Right)|F[1-9]|F1[0-2]|Insert|Delete|End|PageUp|PageDown)$/.test(token):/^(Mouse[0-4]|Key[A-Z]|Digit[0-9]|Arrow(Up|Down|Left|Right)|Space|Escape|Backspace|Enter|Tab|Shift(Left|Right)|Control(Left|Right)|Alt(Left|Right)|Numpad[0-9A-Za-z]+|F[1-9]|F1[0-2]|Bracket(Left|Right)|Backslash|Semicolon|Quote|Comma|Period|Slash|Minus|Equal|Backquote|Home|End|PageUp|PageDown|Insert|Delete|CapsLock)$/.test(token)
+}
+function cs56AssignBinding(token){if(!cs56BindCapture)return;let {name,i}=cs56BindCapture;cs56BindCapture=null;if(token==='Escape'){$('cs56BindNotice').textContent='Assignment cancelled.';cs56BindingsRender();return}
+ if(!cs56BindingAllowed(cs56BindMode,token)){$('cs56BindNotice').textContent='Unsupported input for this mode. Choose a non-typing control.';cs56BindingsRender();return}
+ let prev=cs56BindMap[name][i],next=cs56BindMap[name].slice();next[i]=token;
+ let conflict=Object.keys(cs56BindMap).find(k=>k!==name&&cs56BindMap[k].includes(token));
+ if(conflict){let a=cs56BindMap[conflict],replacement=prev&&!next.includes(prev)?prev:null;let swapped=a.map(x=>x===token?replacement:x);if(!swapped.some(Boolean)){$('cs56BindNotice').textContent='That input is required for '+cs56BindLabels[conflict]+'. Choose a different key.';cs56BindingsRender();return}cs56BindMap[conflict]=swapped}
+ cs56BindMap[name][i]=token;$('cs56BindNotice').textContent=cs56BindLabels[name]+' — '+cs56BindingName(token);cs56BindingsRender()}
+$('cs56BindKeys').onclick=cs56BindingOpen;$('cs56BindReset').onclick=()=>{cs56BindCapture=null;cs56BindMap=campaignClone(CS56_BIND_DEFAULTS[cs56BindMode]);cs56BindingsRender()};
+$('cs56BindDone').onclick=()=>{cs56BindCapture=null;let m=cs56BindMode,b=campaignClone(cs56BindMap);try{localStorage.setItem('cs.menu.binds.'+m,JSON.stringify(b));let key=m==='mouse'?'cs.trailer.controls.v2':'cs.shift-happens.controls.v3',old=JSON.parse(localStorage.getItem(key)||'{}');localStorage.setItem(key,JSON.stringify({...old,...b}));let boss=JSON.parse(localStorage.getItem('cs.stage4.defense.'+m)||'{}');for(let k of ['left','right','up','down','crouch','turn'])boss[k]=b[k];localStorage.setItem('cs.stage4.defense.'+m,JSON.stringify(boss))}catch{}if(state?.mode===m){state.prefs={...state.prefs,bindings:{...state.prefs?.bindings,...b}};persist()}$('cs56BindPanel').hidden=true};
+window.addEventListener('keydown',e=>{if($('cs56BindPanel').hidden||!cs56BindCapture)return;e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)cs56AssignBinding(e.code)},true);
+window.addEventListener('pointerdown',e=>{if($('cs56BindPanel').hidden||!cs56BindCapture||e.target.closest('#cs56BindDone,#cs56BindReset'))return;e.preventDefault();e.stopImmediatePropagation();cs56AssignBinding('Mouse'+e.button)},true);
+$('cs56BindPanel').addEventListener('contextmenu',e=>e.preventDefault());
+function cs56Unlocks(){try{return JSON.parse(localStorage.getItem(CS56_UNLOCK)||'{}')}catch{return {}}}
+function cs56Progress(s){if(!s||s.runKind==='ghost'||!['mouse','type'].includes(s.mode))return -1;let ix=s.stage==='complete'?3:ALL_STAGES.indexOf(s.stage);for(let i=0;i<ALL_STAGES.length;i++)if(s.reports?.[ALL_STAGES[i]]?.win===true||s.reports?.[ALL_STAGES[i]]?.outcome==='victory')ix=Math.max(ix,Math.min(3,i+1));return ix}
+function cs56Remember(s){let ix=cs56Progress(s);if(ix<0)return;let all=cs56Unlocks(),old=all[s.mode]||{highest:-1,cleared:[]};let cleared=new Set(old.cleared||[]);for(let st of ALL_STAGES)if(s.reports?.[st]?.win===true||s.reports?.[st]?.outcome==='victory')cleared.add(st);all[s.mode]={highest:Math.max(old.highest??-1,ix),cleared:[...cleared]};try{localStorage.setItem(CS56_UNLOCK,JSON.stringify(all))}catch{}}
+// Resume state is independent of the temporary stage-select practice session.
+function cs57OwnerKey(mode,name){return 'owner:'+mode+':'+String(name||'').trim().toLowerCase()}
+function cs57NormalSave(run,mode,owner){return !!run&&run.mode===mode&&run.runKind!=='ghost'&&!run.stageHop&&run.rankDisqualified!=='stage_select'&&typeof run.playerName==='string'&&!!owner&&run.playerName.trim().toLowerCase()===String(owner).trim().toLowerCase()}
+function cs57Cleared(r){return !!r&&(r.win===true||r.outcome==='victory')&&r.win!==false&&r.outcome!=='defeat'}
+function cs57EntryAmmo(run,stage){const i=ALL_STAGES.indexOf(stage);if(i<1)return 8;const ammo=run.reports?.[ALL_STAGES[i-1]]?.finalAmmo;return Number.isInteger(ammo)?Math.max(0,Math.min(8,ammo)):Number.isInteger(run.lastAmmo)?Math.max(0,Math.min(8,run.lastAmmo)):8}
+function cs57AdvanceSavedRoute(run){
+ if(!run||run.runKind==='ghost'||run.stageHop||run.stage==='complete')return false;
+ const i=ALL_STAGES.indexOf(run.stage);if(i<0||!cs57Cleared(run.reports?.[run.stage]))return false;
+ let j=i;while(j<ALL_STAGES.length&&cs57Cleared(run.reports?.[ALL_STAGES[j]]))j++;
+ run.stage=ALL_STAGES[j]||'complete';run.partial=false;
+ if(run.stage==='complete'){run.outcome='victory';run.finishedAt??=new Date().toISOString()}
+ else {run.entryAmmo=cs57EntryAmmo(run,run.stage);run.cs57ResumeAtEntry=run.stage;run.outcome=null;delete run.finishedAt}
+ return true
+}
+function cs57HasCheckpoint(run,stage){return stage==='stage1'?!!run.checkpoint1Data:stage==='stage2'?!!run.checkpoint2:stage==='behemoth'?!!run.checkpoint3:false}
+function cs57ChooseNormalSave(candidates,mode,owner){
+ const valid=candidates.filter(s=>cs57NormalSave(s,mode,owner));
+ // Prefer complete captures over the thin emergency fallback for the same saved run.
+ const latest=valid.sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))[0];
+ if(!latest)return null;
+ return valid.filter(a=>a.runId===latest.runId).sort((a,b)=>Number(!!a.captureReduced)-Number(!!b.captureReduced)||(b.savedAt||0)-(a.savedAt||0))[0]||latest
+}
+function persist(){if(!state)return;let routeProgress=cs56Progress(state),previousUnlock=cs56Unlocks()[state.mode]?.highest??-1;cs56Remember(state);state.savedAt=Date.now();
  // The active IDB record is checkpoint/report metadata only. Recording rows are separate append-only chunks.
- let meta={...state,recordings:{stage4:state.recordings?.stage4||[]}};if(db){try{db.transaction('campaign','readwrite').objectStore('campaign').put(meta,'active')}catch{state.storageWarning=true}}
+ let meta={...state,recordings:{stage4:state.recordings?.stage4||[]}};if(db){try{let os=db.transaction('campaign','readwrite').objectStore('campaign');os.put(meta,'active');if(state.stageHop)os.put(meta,'practice:'+state.mode);if(state.runKind!=='ghost'&&!state.stageHop){os.put(meta,'mode:'+state.mode);if(state.playerName)os.put(meta,cs57OwnerKey(state.mode,state.playerName));if(routeProgress>=previousUnlock)os.put(meta,'unlocks:'+state.mode)}}catch{state.storageWarning=true}}
  // Small localStorage fallback only; never stringify the accumulated recording during combat.
  let thin={...meta,ghostBossCalibration:undefined,recordings:{},captureReduced:true,reports:Object.fromEntries(Object.entries(state.reports||{}).map(([k,v])=>[k,compactReport(v)])),checkpoint2:db?null:state.checkpoint2,checkpoint1Data:db?null:state.checkpoint1Data};
- try{localStorage.setItem(STORAGE,JSON.stringify(thin))}catch{}
+ try{localStorage.setItem(STORAGE,JSON.stringify(thin));if(state.runKind!=='ghost'&&!state.stageHop){localStorage.setItem(STORAGE+'.'+state.mode,JSON.stringify(thin));if(state.playerName)localStorage.setItem(STORAGE+'.'+cs57OwnerKey(state.mode,state.playerName),JSON.stringify(thin));if(routeProgress>=previousUnlock)localStorage.setItem(STORAGE+'.unlock.'+state.mode,JSON.stringify(thin))}}catch{}
  refreshMenu()
 }
 function readLocal(){try{return JSON.parse(localStorage.getItem(STORAGE)||'null')}catch{return null}}
-function refreshMenu(){let root=$('modeActions').hidden;$('rootChoices').hidden=!root;const title=$('menuTitle');const key=root?'root':chosenMode;if(title.dataset.mode!==key){title.dataset.mode=key;title.replaceChildren(document.createTextNode(root?'COMBATIVE':chosenMode==='type'?'SHIFT':'MOUSE'));let em=document.createElement('em');em.textContent=root?'STICKS':chosenMode==='type'?'HAPPENS':'OF THE DEAD';title.append(em);}$('modeHeading').textContent=chosenMode==='type'?'Shift Happens':'Mouse of the Dead';$('wordStudio').hidden=chosenMode!=='type';$('importMode').textContent=chosenMode==='type'?'SHIFT HAPPENS':'MOD';let can=state&&state.mode===chosenMode&&state.stage!=='complete';$('continueRun').hidden=!can;if(can){$('checkpointInfo').textContent=names[state.stage]+' · '+(state.mode==='type'?'Shift Happens':'MOD')+(state.stage==='stage1'&&state.checkpoint1?' · checkpoint '+state.checkpoint1+'/'+(state.mode==='type'&&state.difficulty==='easy'?6:4):state.stage==='stage2'&&state.checkpoint2Id?' · checkpoint '+state.checkpoint2Id+'/'+(state.mode==='type'&&state.difficulty==='easy'?18:4):state.stage==='behemoth'?(state.checkpoint3?' · charge checkpoint '+state.checkpoint3.id:' · retry entire boss'):'');$('continueRun').textContent='CONTINUE CAMPAIGN'}else $('checkpointInfo').textContent=state?.stage==='complete'?'Previous campaign complete.':'';
+function refreshMenu(){let root=$('modeActions').hidden;$('rootChoices').hidden=!root;const title=$('menuTitle');const key=root?'root':chosenMode;if(title.dataset.mode!==key){title.dataset.mode=key;title.replaceChildren(document.createTextNode(root?'COMBATIVE':chosenMode==='type'?'SHIFT':'MOUSE'));let em=document.createElement('em');em.textContent=root?'STICKS':chosenMode==='type'?'HAPPENS':'OF THE DEAD';title.append(em);}$('modeHeading').textContent=chosenMode==='type'?'Shift Happens':'Mouse of the Dead';$('wordStudio').hidden=chosenMode!=='type';$('importMode').textContent=chosenMode==='type'?'SHIFT HAPPENS':'MOD';cs56Remember(state);let prog=cs56Unlocks()[chosenMode],ghostContinue=state?.mode===chosenMode&&state.runKind==='ghost'&&state.stage!=='complete',can=ghostContinue||(prog?.highest??-1)>=0;$('continueRun').hidden=!can;$('checkpointInfo').textContent=ghostContinue?'Ghost race · '+names[state.stage]:can?'Unlocked stages: '+(prog.highest+1)+' / 4':'';$('cs56CursorOptions').hidden=$('cs56GunOptions').hidden=chosenMode!=='mouse';CSPatchUI.apply(menuPrefs(),root?($('lightgunMode').checked?'mouse':chosenMode):chosenMode);
  if(state?.captureReduced||state?.captureGap)$('importStatus').textContent='Some earlier replay tracks were unavailable after recovery. Export only after a complete local run for full detail.';
  for(let b of document.querySelectorAll('[data-mode]'))b.classList.toggle('chosen',b.dataset.mode===chosenMode);
  for(let b of document.querySelectorAll('[data-diff]'))b.classList.toggle('chosen',b.dataset.diff===chosenDiff);
@@ -206,41 +372,106 @@ function refreshMenu(){let root=$('modeActions').hidden;$('rootChoices').hidden=
 }
 function nextCampaignStage(run,stage){let route=run?.runKind==='ghost'?(run.ghostStages||STAGES):ALL_STAGES,i=route.indexOf(stage);return i>=0?route[i+1]||null:null}
 function configure(){if(!current||!state&&!bossReplayRun)return;if(state?.prefs){state.prefs.cursorStyle='custom';state.prefs.cursorColor=$('menuCursorColor').value;state.prefs.cloneColor=$('menuCloneColor').value}if(current==='stage4'){frame.contentWindow?.postMessage({channel:CS_CAMPAIGN,event:'configure',config:{run:bossReplayRun||exportData(),replay:!!bossReplayRun,attempt:bossReplayAttempt,ghost:!bossReplayRun&&state?.runKind==='ghost',rivalAttempt:!bossReplayRun&&state?.runKind==='ghost'?state.ghostBossAttempt:null,rivalCalibration:!bossReplayRun&&state?.runKind==='ghost'?state.ghostBossCalibration:null,showGhostCursor:!bossReplayRun&&state?.runKind==='ghost'&&state.ghostCursor===true,ghostRetryMarkers:!bossReplayRun&&state?.runKind==='ghost'?state.ghostRace?.stage4?.retryMarkers||[]:[],autoStart:true,autoplay:true,playerName:bossReplayRun?.playerName||state?.playerName||playerName,prefs:bossReplayRun?{...bossReplayRun.prefs,cursorStyle:$('replayCursor').value,cursorColor:$('replayColor').value}:state?.prefs||{}}},'*');return}let config={autoStart:true,playerName:state.playerName||playerName,runId:state.runId,recordSeed:state.seeds?.[current],wordlist:state.wordlist||null,ghost:state.runKind==='ghost',nextStage:nextCampaignStage(state,current),ghostRace:state.ghostRace?.[current]||null,mode:state.mode,difficulty:state.difficulty,ammo:state.entryAmmo,prefs:state.prefs||{},fresh:launchFresh||(current==='stage1'&&launchResume&&!state.checkpoint1),resume:launchResume,checkpoint:launchResume?(current==='stage2'?state.checkpoint2:current==='stage1'?state.checkpoint1Data:current==='behemoth'?state.checkpoint3:null):null,introWatched:current==='behemoth'&&!!state.introWatched};frame.contentWindow?.postMessage({channel:CS_CAMPAIGN,event:'configure',config},'*')}
-function launch(stage,resume=false,fresh=false){
+function launch(stage,resume=false,fresh=false){$('cs56StageResult').hidden=$('cs56StagePicker').hidden=true;
  fitCampaignFrame(stage);current=stage;lastResult=null;state.seeds??=Object.fromEntries(STAGES.map(st=>[st,campaignSeed()]));state.recordings??={};launchResume=resume;launchFresh=fresh;state.stage=stage;persist();
  $('menu').hidden=$('campaignEnd').hidden=true;frame.hidden=false;$('loading').hidden=false;$('loadTitle').textContent=names[stage];
  frame.src=paths[stage][state.mode];frame.focus()
 }
 function openBossReplay(run,attempt,autoplay=false){fitCampaignFrame('stage4');bossReplayAuto=autoplay;bossReplayRun=run;bossReplayAttempt=attempt;current='stage4';$('replayPanel').hidden=true;$('menu').hidden=$('campaignEnd').hidden=true;frame.hidden=false;$('loading').hidden=false;$('loadTitle').textContent='STAGE 4 REPLAY';frame.src=paths.stage4[run.mode];}
 window.openBossReplay=openBossReplay;
-function showMenu(){const shiftReplay=bossReplayRun?.mode==='type';$('modeActions').hidden=!shiftReplay;if(shiftReplay)chosenMode='type';bossReplayRun=null;bossReplayAttempt=null;current=null;lastResult=null;frame.hidden=true;frame.removeAttribute('src');$('loading').hidden=$('campaignEnd').hidden=true;$('menu').hidden=false;refreshMenu();window.CSOnline?.recover()}
-function startNew(){if($('modeActions').hidden)return;let custom=chosenMode==='type'?getVocabulary():null;if(chosenMode==='type'&&!vocabularyForm.validate()){$('importStatus').textContent='Check the missing custom phrase length groups before starting.';$('wordForm').hidden=false;$('wordToggle').setAttribute('aria-expanded','true');return}state={version:2,playerName,runKind:'campaign',wordlist:chosenMode==='type'?getVocabulary():null,leaderboardEligible:!custom,rankResumePolicy:2,...(custom?{rankDisqualified:'custom_vocabulary'}:{}),recordings:{},seeds:Object.fromEntries(STAGES.map(st=>[st,campaignSeed()])),runId:String(Date.now())+'-'+campaignSeed().toString(16),mode:chosenMode,difficulty:chosenDiff,stage:'stage1',entryAmmo:8,checkpoint1:0,checkpoint2Id:0,checkpoint2:null,introWatched:false,reports:{},prefs:menuPrefs(),startedAt:new Date().toISOString()};launch('stage1',false,true)}
-function continueRun(){if(!state||state.mode!==chosenMode||state.stage==='complete')return;if(!CSLeaderboardMetrics.samePlayer(state.playerName,playerName)){state.sourcePlayerName??=state.playerName;state.rankDisqualified='player_changed';state.leaderboardEligible=false;}state.playerName=playerName;state.prefs={...state.prefs,...menuPrefs()};chosenMode=state.mode;chosenDiff=state.difficulty;launch(state.stage,true,false)}
-function prefs(p){if(!p)return;let priorBindings=state.prefs?.bindings;state.prefs={...state.prefs,...p};if(p.bindings&&priorBindings)state.prefs.bindings={...priorBindings,...p.bindings};if(typeof p.sound==='boolean')$('menuSound').checked=p.sound;$('menuBorder').checked=false;state.prefs.border=false;if([66,82,100].includes(+p.trackRadius))$('menuTrackSize').value=String(p.trackRadius);try{localStorage.setItem('cs.menu.prefs',JSON.stringify(menuPrefs()))}catch{}if(state.prefs.bindings)delete state.prefs.bindings.fullscreen;if(['easy','standard','hard','elite'].includes(p.difficulty)){state.difficulty=p.difficulty;chosenDiff=p.difficulty}}
+function showMenu(){$('cs56StageResult').hidden=$('cs56StagePicker').hidden=true;const shiftReplay=bossReplayRun?.mode==='type';$('modeActions').hidden=!shiftReplay;if(shiftReplay)chosenMode='type';bossReplayRun=null;bossReplayAttempt=null;current=null;lastResult=null;frame.hidden=true;frame.removeAttribute('src');$('loading').hidden=$('campaignEnd').hidden=true;$('menu').hidden=false;refreshMenu();window.CSOnline?.recover()}
+function startNew(){if($('modeActions').hidden)return;cs56Remember(state);if(state&&state.runKind!=='ghost'&&!state.stageHop)persist();let custom=chosenMode==='type'?getVocabulary():null;if(chosenMode==='type'&&!vocabularyForm.validate()){$('importStatus').textContent='Check the missing custom phrase length groups before starting.';$('wordForm').hidden=false;$('wordToggle').setAttribute('aria-expanded','true');return}state={version:2,playerName,runKind:'campaign',wordlist:chosenMode==='type'?getVocabulary():null,leaderboardEligible:!custom,rankResumePolicy:2,...(custom?{rankDisqualified:'custom_vocabulary'}:{}),recordings:{},seeds:Object.fromEntries(STAGES.map(st=>[st,campaignSeed()])),runId:String(Date.now())+'-'+campaignSeed().toString(16),mode:chosenMode,difficulty:chosenDiff,stage:'stage1',entryAmmo:8,checkpoint1:0,checkpoint2Id:0,checkpoint2:null,introWatched:false,reports:{},prefs:menuPrefs(),startedAt:new Date().toISOString()};launch('stage1',false,true)}
+function resumeCurrentRun(){
+ if(!state||state.mode!==chosenMode||state.stage==='complete')return;
+ if(!CSLeaderboardMetrics.samePlayer(state.playerName,playerName)){state.sourcePlayerName??=state.playerName;state.rankDisqualified='player_changed';state.leaderboardEligible=false;state.playerName=playerName}
+ const advanced=cs57AdvanceSavedRoute(state);if(state.stage==='complete'){persist();showEnd();return}
+ state.prefs={...state.prefs,...menuPrefs()};chosenMode=state.mode;chosenDiff=state.difficulty;
+ // A newly advanced stage starts at its entry; an interrupted stage resumes its saved checkpoint.
+ const stage=state.stage,fresh=(advanced||state.cs57ResumeAtEntry===stage)&&!cs57HasCheckpoint(state,stage);
+ launch(stage,!fresh,fresh)
+}
+let cs56PickerMode=null,cs56PickerSlot=null,cs56PickerArchive=null,cs56PickerPractice=null;
+const cs56StageNames=['THE CRAWLER','THE HOUSE','THE BEHEMOTH','EVIL GENIUS'];
+function cs56ReadSlot(key){try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}}
+let cs57PickerRequest=0;
+async function continueRun(){
+ let m=chosenMode,owner=playerName,request=++cs57PickerRequest;
+ if(state?.mode===m&&state.runKind==='ghost'&&state.stage!=='complete'&&CSLeaderboardMetrics.samePlayer(state.playerName,owner))return resumeCurrentRun();
+ cs56PickerMode=m;cs56PickerSlot=null;cs56PickerArchive=null;cs56PickerPractice=null;
+ $('cs56StagePicker').hidden=false;$('cs56StageGrid').replaceChildren();$('cs56StageNote').textContent='Loading your saved campaign…';
+ // Do not accidentally use thin local metadata while IndexedDB restoration is still running.
+ await cs57StorageReady;
+ if(request!==cs57PickerRequest||$('cs56StagePicker').hidden||m!==chosenMode||owner!==playerName)return;
+ if(state?.mode===m&&state.runKind==='ghost'&&state.stage!=='complete'&&CSLeaderboardMetrics.samePlayer(state.playerName,owner)){$('cs56StagePicker').hidden=true;return resumeCurrentRun()}
+ const ownerKey=cs57OwnerKey(m,owner),active=state?.mode===m?state:null;
+ const [owned,modeSave,practice,archive]=await Promise.all([dbLoad(ownerKey),dbLoad('mode:'+m),dbLoad('practice:'+m),dbLoad('unlocks:'+m)]);
+ if(request!==cs57PickerRequest||$('cs56StagePicker').hidden||m!==chosenMode||owner!==playerName)return;
+ cs56PickerSlot=cs57ChooseNormalSave([active,owned,modeSave,cs56ReadSlot(STORAGE+'.'+ownerKey),cs56ReadSlot(STORAGE+'.'+m)],m,owner);
+ if(cs56PickerSlot)cs57AdvanceSavedRoute(cs56PickerSlot);
+ cs56PickerPractice=[active,practice].filter(q=>q?.stageHop&&q.mode===m&&CSLeaderboardMetrics.samePlayer(q.playerName,owner)).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))[0]||null;
+ cs56PickerArchive=archive||cs56ReadSlot(STORAGE+'.unlock.'+m);
+ let progress=cs56Unlocks()[m]||{highest:-1,cleared:[]};
+ progress={highest:Math.max(progress.highest??-1,cs56Progress(cs56PickerSlot),cs56Progress(cs56PickerPractice)),cleared:[...new Set([...(progress.cleared||[]),...ALL_STAGES.filter(st=>cs57Cleared(cs56PickerSlot?.reports?.[st]))])]};
+ for(let i=0;i<4;i++){
+  let st=ALL_STAGES[i],b=document.createElement('button'),art=document.createElement('span'),title=document.createElement('strong'),status=document.createElement('small'),isResume=cs56PickerSlot?.stage===st;
+  b.className='primary';b.disabled=i>progress.highest;art.className='cs56-stage-art a'+(i+1);
+  title.textContent='STAGE '+(i+1)+' — '+cs56StageNames[i];
+  status.textContent=b.disabled?'LOCKED':isResume?'CONTINUE CAMPAIGN':cs56PickerPractice?.stage===st?'RESUME PRACTICE':progress.cleared.includes(st)?'CLEARED · PLAY AGAIN':'UNLOCKED · PRACTICE';
+  if(isResume)b.classList.add('cs57-resume-stage');
+  b.append(art,title,status);b.onclick=()=>cs56SelectStage(st);$('cs56StageGrid').append(b)
+ }
+ $('cs56StageNote').textContent=cs56PickerSlot&&cs56PickerSlot.stage!=='complete'?'Continue your saved campaign and score. Other stages are separate practice.':'Choose an unlocked stage. Earlier clears remain unlocked.';
+}
+function cs56SelectStage(st){
+ let m=cs56PickerMode,i=ALL_STAGES.indexOf(st),progress=cs56Unlocks()[m];
+ if(i<0||i>Math.max(progress?.highest??-1,cs56Progress(cs56PickerSlot),cs56Progress(cs56PickerPractice)))return;
+ let slot=cs56PickerSlot,archive=cs56PickerArchive;
+ if(slot?.stage===st){
+  state=slot;$('cs56StagePicker').hidden=true;chosenMode=m;return resumeCurrentRun()
+ }
+ if(cs56PickerPractice?.stage===st){
+  state=cs56PickerPractice;$('cs56StagePicker').hidden=true;chosenMode=m;return resumeCurrentRun()
+ }
+ let practice=cs56PickerPractice;let source=[archive,slot,practice].filter(Boolean).sort((a,b)=>cs56Progress(b)-cs56Progress(a))[0];
+ if(st==='stage4'&&(!source||!STAGES.every(x=>source.reports?.[x]&&source.recordings?.[x]?.length))){$('cs56StageNote').textContent='Evil Genius needs the original recorded telemetry. Resume or finish Stages 1–3 first; Stage 4 remains unlocked.';return}
+ let base=source?campaignClone(source):{version:2,playerName,mode:m,difficulty:chosenDiff,wordlist:m==='type'?getVocabulary():null,reports:{},recordings:{},seeds:Object.fromEntries(STAGES.map(x=>[x,campaignSeed()])),startedAt:new Date().toISOString()};
+ // A stage-select session is local practice. Do not replace the ranked source.
+ if(!source?.stageHop){base.stageHopBase=source?.runId||null;base.runId=String(Date.now())+'-select-'+campaignSeed().toString(16)}
+ base.stageHop=true;base.runKind='campaign';base.leaderboardEligible=false;base.rankDisqualified='stage_select';base.playerName=playerName;base.prefs={...base.prefs,...menuPrefs()};base.entryAmmo=i===0?8:Math.max(0,Math.min(8,base.reports?.[ALL_STAGES[i-1]]?.finalAmmo??8));base.partial=false;base.outcome=null;delete base.finishedAt;
+ if(st==='stage1'){base.checkpoint1=0;base.checkpoint1Data=null}
+ if(st==='stage2'){base.checkpoint2Id=0;base.checkpoint2=null}
+ if(st==='behemoth'){base.checkpoint3=null;base.introWatched=false}
+ state=base;chosenMode=m;chosenDiff=base.difficulty;launch(st,false,true);
+}
+$('cs56StageBack').onclick=()=>{$('cs56StagePicker').hidden=true};
+function cs56ResultOverlay(r){if(!state?.prefs?.lightgun||state.mode!=='mouse' )return;let acc=Number(r.accuracy);if(!Number.isFinite(acc)&&r.shots>0)acc=100*r.hits/r.shots;let sec=Number(r.elapsed??r.activeSeconds);let stats=[];if(Number.isFinite(acc))stats.push('Accuracy '+acc.toFixed(1)+'%');if(Number.isFinite(r.shots))stats.push(r.shots+' shots');if(Number.isFinite(sec))stats.push(Math.floor(sec/60)+':'+String(Math.floor(sec%60)).padStart(2,'0'));$('cs56ResultHeading').textContent=names[current]+' · CLEARED';$('cs56Rank').textContent=(CSTelemetry.rankLabels[CSTelemetry.rankForReport(current,r,state.mode)]||'NOT ENOUGH DATA').toUpperCase();$('cs56Summary').textContent=stats.join(' · ');$('cs56StageResult').hidden=false}
+function nextAfterResult(){if(!lastResult?.win||!current)return;$('cs56StageResult').hidden=true;let next=nextCampaignStage(state,current);if(!next){state.stage='complete';state.outcome='victory';state.partial=false;state.finishedAt=new Date().toISOString();persist();showEnd()}else{state.entryAmmo=Number.isInteger(lastResult.ammo)?Math.max(0,Math.min(8,lastResult.ammo)):8;state.stage=next;launch(state.stage,false,true)}}
+$('cs56Next').onclick=nextAfterResult;$('cs56Details').onclick=()=>{$('cs56StageResult').hidden=true;frame.focus()};
+function prefs(p){if(!p)return;let priorBindings=state.prefs?.bindings;state.prefs={...state.prefs,...p};if(p.bindings&&priorBindings)state.prefs.bindings={...priorBindings,...p.bindings};if(p.bindings&&cs56StoredBindings(state.mode)){try{let m=state.mode,prev=cs56StoredBindings(m);for(let k of Object.keys(CS56_BIND_DEFAULTS[m]))if(Array.isArray(state.prefs.bindings?.[k])&&state.prefs.bindings[k].some(Boolean))prev[k]=state.prefs.bindings[k];localStorage.setItem('cs.menu.binds.'+m,JSON.stringify(prev))}catch{}}if(typeof p.sound==='boolean')$('menuSound').checked=p.sound;$('menuBorder').checked=false;state.prefs.border=false;if([66,82,100].includes(+p.trackRadius))$('menuTrackSize').value=String(p.trackRadius);try{localStorage.setItem('cs.menu.prefs',JSON.stringify(menuPrefs()))}catch{}if(state.prefs.bindings)delete state.prefs.bindings.fullscreen;if(['easy','standard','hard','elite'].includes(p.difficulty)){state.difficulty=p.difficulty;chosenDiff=p.difficulty}}
 window.addEventListener('message',e=>{
  const d=e.data;if(e.source!==frame.contentWindow||d?.channel!==CS_CAMPAIGN||(!state&&!bossReplayRun)||!current||d.stage!==current)return;if(bossReplayRun){if(d.event==='ready'){configure();$('loading').hidden=true;}else if(d.event==='launchError'){$('loading').hidden=true;$('importStatus').textContent=d.message||'Unable to start recorded Evil Genius.'}else if(d.event==='menu')showMenu();return;}
  if(d.event==='ready'){if(d.ready){configure();frame.focus()}else{$('loading').hidden=true}} 
- else if(d.event==='started'){$('loading').hidden=true;prefs(d.prefs);launchFresh=false;persist()}
+ else if(d.event==='started'){$('loading').hidden=true;prefs(d.prefs);if(state.cs57ResumeAtEntry===current)delete state.cs57ResumeAtEntry;launchFresh=false;persist()}
  else if(d.event==='launchError'){$('loading').hidden=true;if(current!=='stage4'){showMenu();$('modeActions').hidden=false;refreshMenu()}$('importStatus').textContent=d.message||'Unable to start the stage.'}
  else if(d.event==='checkpoint'){prefs(d.prefs);if(current==='stage1'){state.checkpoint1=d.id;state.checkpoint1Data=d.checkpoint;}if(current==='stage2'){state.checkpoint2Id=d.id;state.checkpoint2=d.checkpoint}if(current==='behemoth')state.checkpoint3=d.checkpoint;persist()}
- else if(d.event==='achievementInput'){if(CSAchievements.input(state,d.attempt,d.ms,d.kind,d.ok))persist()}
- else if(d.event==='achievementBoss'&&current==='stage4'&&['better_than_yesterday','final_attack'].includes(d.id)){if(CSAchievements.award(state,d.id))persist()}
- else if(d.event==='achievementDoor'){if(CSAchievements.door(state,d.id))persist()}
- else if(d.event==='achievementLair'&&current==='stage2'&&d.stage==='stage2'&&/^S2-(17|18|19)$/.test(d.room||'')){if(CSAchievements.award(state,'developer_lair'))persist()}
+ else if(d.event==='achievementInput'){if(state.runKind==='ghost'&&(state.mode==='mouse'?d.kind==='shot':d.kind==='typed'&&d.ok===true)){(state.ghostInputStages??={})[current]=true;}if(CSAchievements.input(state,d.attempt,d.ms,d.kind,d.ok))persist()}
+ else if(d.event==='achievementBoss'&&current==='stage4'&&['better_than_yesterday','final_attack'].includes(d.id)){if((state.runKind!=='ghost'||d.id==='final_attack'||state.ghostInputStages?.[current])&&CSAchievements.award(state,d.id))persist()}
+ else if(d.event==='achievementDoor'){if((state.runKind!=='ghost'||state.ghostInputStages?.[current])&&CSAchievements.door(state,d.id))persist()}
+ else if(d.event==='achievementLair'&&current==='stage2'&&d.stage==='stage2'&&/^S2-(17|18|19)$/.test(d.room||'')){if((state.runKind!=='ghost'||state.ghostInputStages?.[current])&&CSAchievements.award(state,'developer_lair'))persist()}
  else if(d.event==='captureDelta'){if(d.packet?.header?.stage!==current)return;if(mergePacket(state,d.packet)){savePacket(d.packet);if(d.packet.header.outcome==='victory'&&lastResult?.win)window.CSOnline?.submitCurrent();}}
  else if(d.event==='capture'){if(!d.recording||d.recording.stage!==current)return;state.recordings??={};let arr=state.recordings[current]??=[];let i=arr.findIndex(x=>x.attemptId===d.recording.attemptId);if(i<0)arr.push(d.recording);else arr[i]=d.recording;if(d.recording.outcome==='victory'&&lastResult?.win)window.CSOnline?.submitCurrent();}
  else if(d.event==='restartStage'){prefs(d.prefs);delete state.reports[current];if(current==='stage1'){state.checkpoint1=0;state.checkpoint1Data=null;}if(current==='stage2'){state.checkpoint2Id=0;state.checkpoint2=null;}if(current==='behemoth')state.checkpoint3=null;state.partial=false;state.outcome=null;launch(current,false,true);}
 
  
  else if(d.event==='bossAttempts'&&current==='stage4'){state.recordings.stage4=d.attempts||[];persist()}
- else if(d.event==='result'){prefs(d.prefs);lastResult={win:!!d.win,ammo:d.ammo,introWatched:d.introWatched};state.reports[current]={...d.report,playerName:state.playerName};if(window.CSTelemetry)state.reports[current].earnedRank=CSTelemetry.rankForReport(current,state.reports[current],state.mode);if(state.mode==='type')state.reports[current].earnedRankModel='shift-benchmark-v55';state.lastAmmo=d.ammo;state.introWatched=state.introWatched||!!d.introWatched;if(current==='stage4'){state.recordings.stage4=d.attempts||state.recordings.stage4||[];state.stage=d.win?'complete':'stage4';state.outcome=d.win?'victory':'defeat';state.finishedAt=new Date().toISOString();state.partial=!d.win}else if(current==='behemoth'&&d.win&&state.runKind==='ghost'&&!nextCampaignStage(state,current)){state.stage='complete';state.outcome='victory';state.finishedAt=new Date().toISOString();state.partial=false}else if(current==='behemoth'&&d.win){state.stage='stage4';state.partial=false}CSAchievements.result(state,current);persist();window.CSOnline?.stageResult(current,!!d.win)}
+ else if(d.event==='result'){prefs(d.prefs);lastResult={win:!!d.win,ammo:d.ammo,introWatched:d.introWatched};state.reports[current]={...d.report,playerName:state.playerName};if(window.CSTelemetry)state.reports[current].earnedRank=CSTelemetry.rankForReport(current,state.reports[current],state.mode);if(state.mode==='type')state.reports[current].earnedRankModel='shift-benchmark-v55';state.lastAmmo=d.ammo;state.introWatched=state.introWatched||!!d.introWatched;if(current==='stage4'){state.recordings.stage4=d.attempts||state.recordings.stage4||[];state.stage=d.win?'complete':'stage4';state.outcome=d.win?'victory':'defeat';state.finishedAt=new Date().toISOString();state.partial=!d.win}else if(current==='behemoth'&&d.win&&state.runKind==='ghost'&&!nextCampaignStage(state,current)){state.stage='complete';state.outcome='victory';state.finishedAt=new Date().toISOString();state.partial=false}else if(current==='behemoth'&&d.win){state.stage='stage4';state.partial=false}if(d.win&&state.runKind!=='ghost'&&!state.stageHop){if(Number.isInteger(d.ammo))state.entryAmmo=Math.max(0,Math.min(8,d.ammo));cs57AdvanceSavedRoute(state)}if(state.runKind!=='ghost'||state.ghostInputStages?.[current])CSAchievements.result(state,current);persist();window.CSOnline?.stageResult(current,!!d.win);if(d.win)cs56ResultOverlay(state.reports[current])}
  else if(d.event==='partial'){state.partial=true;state.finishedAt=new Date().toISOString();persist();showEnd()}
  else if(d.event==='download'){downloadRun(true)}
  
- else if(d.event==='next'&&lastResult?.win){let next=nextCampaignStage(state,current);if(!next){state.stage='complete';state.outcome='victory';state.partial=false;state.finishedAt=new Date().toISOString();persist();showEnd()}else{state.entryAmmo=Number.isInteger(lastResult.ammo)?Math.max(0,Math.min(8,lastResult.ammo)):8;state.stage=next;launch(state.stage,false,true)}}
- else if(d.event==='menu'){if(current==='stage4'&&d.attempts)state.recordings.stage4=d.attempts;prefs(d.prefs);persist();showMenu()}
+ else if(d.event==='next'&&lastResult?.win){nextAfterResult()}
+ else if(d.event==='menu'){if(current==='stage4'&&d.attempts)state.recordings.stage4=d.attempts;prefs(d.prefs);cs57AdvanceSavedRoute(state);persist();showMenu()}
 });
-function showEnd(){current=null;frame.hidden=true;frame.removeAttribute('src');$('menu').hidden=$('loading').hidden=true;$('campaignEnd').hidden=false;$('campaignEnd').querySelector('h2').textContent=state.stage==='complete'&&state.outcome==='victory'?'SIGNAL SURVIVED':'PARTIAL CAMPAIGN REPORT';$('campaignEnd').querySelector('p').textContent=state.stage==='complete'&&state.outcome==='victory'?'Completed encounters recorded. Export the compressed run for replay.':'Your completed and attempted stages remain available; this is not a complete campaign.';$('finalStats').replaceChildren();for(let st of ALL_STAGES){let r=state.reports[st];if(!r)continue;let card=document.createElement('div');card.className='result-card';let small=document.createElement('small');small.textContent=names[st]+' · '+(CSTelemetry.rankLabels[CSTelemetry.rankForReport(st,r,state.mode)]||'NOT ENOUGH DATA').toUpperCase();let main=document.createElement('strong');let t=r.typing?.summary?.wpm??r.typing?.wpm??r.telemetry?.typing?.wpm;main.textContent=state.mode==='type'&&Number.isFinite(t)?t+' WPM':r.shots!=null?r.shots+' shots':'CLEARED';let detail=document.createElement('p');let sec=r.elapsed??r.activeSeconds??0;detail.textContent='Time '+Math.floor(sec/60)+':'+String(Math.floor(sec%60)).padStart(2,'0')+(r.win!==false&&r.outcome!=='defeat'?' · Cleared':' · Incomplete');let rank=document.createElement('p');rank.textContent='EARNED PERFORMANCE · '+(CSTelemetry.rankLabels[CSTelemetry.rankForReport(st,r,state.mode)]||'NOT ENOUGH DATA').toUpperCase();card.append(small,main,detail);if(state.mode==='type'&&window.CSShiftReport){let detail=document.createElement('details'),heading=document.createElement('summary'),content=document.createElement('div');heading.textContent='KEYSTROKE & FLOW ANALYSIS';detail.append(heading,content);card.append(detail);detail.addEventListener('toggle',()=>{card.style.gridColumn=detail.open?'1 / -1':'';if(detail.open&&!content.classList.contains('cs-shift-report'))CSShiftReport.mount(content,st,r,{events:st==='stage4'?state.recordings?.stage4?.at(-1)?.events:undefined})})}$('finalStats').append(card)}if(state.runKind==='ghost'){let rows=(state.ghostStages||STAGES).filter(st=>st!=='stage4').map(st=>({name:names[st],...state.reports?.[st]?.attackRace})),p=0,g=0,pm=0,gm=0;for(let r of rows){p+=r.player||0;g+=r.clone||0;pm+=r.playerMs||0;gm+=r.cloneMs||0;let el=document.createElement('div');el.className='result-card';el.textContent=r.name+' · YOU '+(r.player||0)+' / CLONE '+(r.clone||0)+' · unmatched '+(r.unmatched||0);$('finalStats').append(el)}let a=document.createElement('div');a.className='result-card';a.textContent=(state.stage==='complete'?'ATTACK GHOST RESULT · ':'PARTIAL ATTACK GHOST · ')+(p===g?pm===gm?'TIE':pm<gm?'YOU WIN':'CLONE WINS':p>g?'YOU WIN':'CLONE WINS')+' · '+p+' / '+g+' · non-leaderboard';$('finalStats').append(a)}}
+function showEnd(){$('cs56StageResult').hidden=true;current=null;frame.hidden=true;frame.removeAttribute('src');$('menu').hidden=$('loading').hidden=true;$('campaignEnd').hidden=false;$('campaignEnd').querySelector('h2').textContent=state.stage==='complete'&&state.outcome==='victory'?'SIGNAL SURVIVED':'PARTIAL CAMPAIGN REPORT';$('campaignEnd').querySelector('p').textContent=state.stage==='complete'&&state.outcome==='victory'?'Completed encounters recorded. Export the compressed run for replay.':'Your completed and attempted stages remain available; this is not a complete campaign.';$('finalStats').replaceChildren();for(let st of ALL_STAGES){let r=state.reports[st];if(!r)continue;let card=document.createElement('div');card.className='result-card';let small=document.createElement('small');small.textContent=names[st]+' · '+(CSTelemetry.rankLabels[CSTelemetry.rankForReport(st,r,state.mode)]||'NOT ENOUGH DATA').toUpperCase();let main=document.createElement('strong');let t=r.typing?.summary?.wpm??r.typing?.wpm??r.telemetry?.typing?.wpm;main.textContent=state.mode==='type'&&Number.isFinite(t)?t+' WPM':r.shots!=null?r.shots+' shots':'CLEARED';let detail=document.createElement('p');let sec=r.elapsed??r.activeSeconds??0;detail.textContent='Time '+Math.floor(sec/60)+':'+String(Math.floor(sec%60)).padStart(2,'0')+(r.win!==false&&r.outcome!=='defeat'?' · Cleared':' · Incomplete');let rank=document.createElement('p');rank.textContent='EARNED PERFORMANCE · '+(CSTelemetry.rankLabels[CSTelemetry.rankForReport(st,r,state.mode)]||'NOT ENOUGH DATA').toUpperCase();card.append(small,main,detail);if(state.mode==='type'&&window.CSShiftReport){let detail=document.createElement('details'),heading=document.createElement('summary'),content=document.createElement('div');heading.textContent='KEYSTROKE & FLOW ANALYSIS';detail.append(heading,content);card.append(detail);detail.addEventListener('toggle',()=>{card.style.gridColumn=detail.open?'1 / -1':'';if(detail.open&&!content.classList.contains('cs-shift-report'))CSShiftReport.mount(content,st,r,{events:st==='stage4'?state.recordings?.stage4?.at(-1)?.events:undefined})})}$('finalStats').append(card)}if(state.runKind==='ghost'){let rows=(state.ghostStages||STAGES).filter(st=>st!=='stage4').map(st=>({name:names[st],...state.reports?.[st]?.attackRace})),p=0,g=0,pm=0,gm=0;for(let r of rows){p+=r.player||0;g+=r.clone||0;pm+=r.playerMs||0;gm+=r.cloneMs||0;let el=document.createElement('div');el.className='result-card';el.textContent=r.name+' · YOU '+(r.player||0)+' / CLONE '+(r.clone||0)+' · unmatched '+(r.unmatched||0);$('finalStats').append(el)}let a=document.createElement('div');a.className='result-card';a.textContent=(state.stage==='complete'?'ATTACK GHOST RESULT · ':'PARTIAL ATTACK GHOST · ')+(p===g?pm===gm?'TIE':pm<gm?'YOU WIN':'CLONE WINS':p>g?'YOU WIN':'CLONE WINS')+' · '+p+' / '+g+' · non-leaderboard';$('finalStats').append(a)}}
 $('newRun').onclick=startNew;$('continueRun').onclick=continueRun;$('mainMenu').onclick=showMenu;$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>{})};
 $('backModes').onclick=()=>{$('modeActions').hidden=true;$('importStatus').textContent='';refreshMenu()};for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{modeSelected=true;chosenMode=b.dataset.mode;$('modeActions').hidden=false;$('importStatus').textContent='';refreshMenu()};for(let b of document.querySelectorAll('[data-diff]'))b.onclick=()=>{chosenDiff=b.dataset.diff;refreshMenu()};
 
@@ -294,10 +525,14 @@ function ghostSuccessfulAttempts(list,st){
   if(start<=0&&!restored)result=[];
   else result=result.flatMap(prev=>{
    if(prev._ghostStart>=start-1)return [];
+   // Stage 2 report clocks stop at the last enemy defeat; travel advances
+   // the wall clock separately. An exact source checkpoint marker is the
+   // authoritative cut, even if its active clock is several seconds earlier.
+   const exact=st==='stage2'&&id!=null?(prev.events||[]).map((e,i)=>({e,i})).filter(({e})=>name(prev,e)==='checkpoint'&&e[2]===id).at(-1):null;
    let boundary=(prev.states||[]).find(q=>q[3]>=start);
-   if(!boundary)return [prev];
-   let cutAt=boundary[0],eventCut=-1;
-   if(id!=null){
+   if(!boundary&&!exact)return [prev];
+   let cutAt=exact?.e[0]??boundary[0],eventCut=exact?.i??-1;
+   if(id!=null&&!exact){
     // Prefer the actual saved checkpoint marker near the active-time boundary; preserve
     // shot/kill/door events earlier in that millisecond rather than losing a completed action.
     const matches=(prev.events||[]).map((e,i)=>({e,i})).filter(({e})=>name(prev,e)==='checkpoint'&&e[2]===id&&Math.abs(e[0]-cutAt)<=1000);
@@ -675,7 +910,7 @@ function ghostCrawlerEncounterPlan(list){
 // checkpoint. Display each retry at its corresponding checkpoint in the successful route.
 // Count actual starts, not just checkpoint restores. Stage 4 has a separate
 // recording format; zero-duration intermediate capture records are not attempts.
-function ghostRetryMarkers(list,selected,st){
+function ghostRetryMarkers(list,selected,st,report){
  const result=[];let previous=null;
  for(const a of list||[]){
   const ev=a.events||[];
@@ -696,10 +931,15 @@ function ghostRetryMarkers(list,selected,st){
  }
  // The final retained route presents checkpoints in encounter order, even
  // if an old abandoned attempt went back to the very beginning.
+ if(st==='stage2'&&report?.stage2CheckpointLayout==='v57'){
+  const order=report.casualRoomCheckpoints?[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,19,16,17,18]:[0,1,2,20,3,21,4,19,5,6,7];
+  const rank=id=>order.includes(id)?order.indexOf(id):Infinity;
+  return result.sort((a,b)=>rank(a.id)-rank(b.id));
+ }
  return result.sort((a,b)=>a.id-b.id);
 }
 async function startAttackGhost(d){
- if(d.runKind==='ghost')throw Error('Use an original campaign recording, not a ghost race.');
+ if(d.runKind==='ghost')throw Error('Use an original campaign recording, not a ghost race.');if(state?.runKind==='campaign'&&!state.stageHop)persist();
  if(d.mode!==chosenMode)throw Error('Choose the recorded input mode first.');
  if(!['easy','standard','hard','elite'].includes(d.difficulty))throw Error('Unknown difficulty.');
  let completed=[];for(const st of ALL_STAGES){if(!CSLeaderboardMetrics.cleared(d.reports?.[st]))break;completed.push(st)}if(!completed.length)throw Error('No completed stages in this recording.');let showCursor=await chooseGhostCursor(d.mode);if(showCursor===null)return false;
@@ -714,7 +954,7 @@ async function startAttackGhost(d){
   let windows=es.filter(e=>attempt.strings[e[1]]==='race:sequence').map(e=>[e[0]-Math.max(0,e[3])-100,e[0]+100]);
   for(let e of es){if(attempt.strings[e[1]]!=='shot'||e[5]!==true||value(e[8])!=='boss'||windows.some(([lo,hi])=>e[0]>=lo&&e[0]<=hi))continue;legacyFree.push({part:value(e[7])||'torso',gap:Math.max(145,Math.min(850,e[0]-last))});last=e[0]}
  }
- }const crawlerPlan=st==='stage1'?ghostCrawlerEncounterPlan(selected):null;race[st]={events:rows,legacyFree,showCursor,...(st==='stage2'?{casualRoomCheckpoints:d.reports[st]?.casualRoomCheckpoints===true}:{}),...(d.mode==='type'?{phrasePlan:CSGhostEngine.sourcePhrasePlan(selected,st,d.reports[st]),wordPlan:CSGhostEngine.sourceWordPlan(selected,st,d.reports[st],crawlerPlan)}:{}),movementPlan:st==='stage1'||st==='stage2'?CSGhostEngine.sourceMovement(selected,st,d.reports[st],d.prefs?.bindings,d.mode):null,movementName:d.playerName||'GHOST',retryCheckpoints:[...new Set(selected.map(a=>a._ghostRetryCheckpoint).filter(Number.isInteger))],retryMarkers:ghostRetryMarkers(list.slice(0,list.indexOf(a)+1),selected,st),civilianPlans:ghostCivilianTracks(selected,st),actions:ghostActionTracks(selected,st,d.reports[st]),...(st==='stage1'?{crawlerPlan,turns:ghostCrawlerTurns(selected,d.reports[st],d.mode,d.prefs?.bindings),wavePlan:ghostStage1WavePlan(selected,rows)}:st==='stage2'?{stage2Plan:{...ghostStage2EncounterPlan(selected,d.reports[st],rows,d.mode,d.prefs?.bindings),sourceName:d.playerName||'GHOST'},stage2Disarms:ghostStage2Disarms(d.reports[st])}:st==='behemoth'?{defensePlan:CSBossDefense.behemothPlan(selected,d.reports[st],d.playerName,d.prefs?.bindings,d.mode)}:{})}}
+ }const crawlerPlan=st==='stage1'?ghostCrawlerEncounterPlan(selected):null;race[st]={events:rows,legacyFree,showCursor,...(st==='stage2'?{casualRoomCheckpoints:d.reports[st]?.casualRoomCheckpoints===true,stage2CheckpointLayout:d.reports[st]?.stage2CheckpointLayout}:{}),...(d.mode==='type'?{phrasePlan:CSGhostEngine.sourcePhrasePlan(selected,st,d.reports[st]),wordPlan:CSGhostEngine.sourceWordPlan(selected,st,d.reports[st],crawlerPlan)}:{}),movementPlan:st==='stage1'||st==='stage2'?CSGhostEngine.sourceMovement(selected,st,d.reports[st],d.prefs?.bindings,d.mode):null,movementName:d.playerName||'GHOST',retryCheckpoints:[...new Set(selected.map(a=>a._ghostRetryCheckpoint).filter(Number.isInteger))],retryMarkers:ghostRetryMarkers(list.slice(0,list.indexOf(a)+1),selected,st,d.reports[st]),civilianPlans:ghostCivilianTracks(selected,st),actions:ghostActionTracks(selected,st,d.reports[st]),...(st==='stage1'?{crawlerPlan,crawlerDirections:d.reports[st]?.crawlerDirections===true,turns:ghostCrawlerTurns(selected,d.reports[st],d.mode,d.prefs?.bindings),wavePlan:ghostStage1WavePlan(selected,rows)}:st==='stage2'?{stage2Plan:{...ghostStage2EncounterPlan(selected,d.reports[st],rows,d.mode,d.prefs?.bindings),sourceName:d.playerName||'GHOST'},stage2Disarms:ghostStage2Disarms(d.reports[st])}:st==='behemoth'?{finalEight:d.reports[st]?.finalEight===true,defensePlan:CSBossDefense.behemothPlan(selected,d.reports[st],d.playerName,d.prefs?.bindings,d.mode)}:{})}}
  let bossList=d.recordings?.stage4||[],boss=[...bossList].reverse().find(x=>x.reason==='victory');if(completed.includes('stage4')&&!boss)completed.pop();
  if(completed.includes('stage4'))race.stage4={retryMarkers:ghostRetryMarkers(bossList.slice(0,bossList.indexOf(boss)+1),null,'stage4')};
  // Number real retries across the whole retained campaign, including stage 3
@@ -724,7 +964,7 @@ async function startAttackGhost(d){
  state={version:2,playerName,sourcePlayerName:d.playerName||null,runKind:'ghost',ghostCursor:showCursor,ghostRace:race,ghostStages:completed,ghostReports:Object.fromEntries(completed.map(st=>[st,CSLeaderboardMetrics.comparisonMetrics(st,d.reports[st],d.mode,d)])),ghostBossAttempt:boss||null,ghostBossCalibration:boss?CSBossDefense.stage4Calibration(d):null,ghostRunId:d.runId,wordlist:d.wordlist||null,leaderboardEligible:false,recordings:{},seeds:d.seeds||Object.fromEntries(STAGES.map(st=>[st,campaignSeed()])),runId:String(Date.now())+'-ghost-'+campaignSeed().toString(16),mode:d.mode,difficulty:d.difficulty,stage:'stage1',entryAmmo:8,checkpoint1:0,checkpoint2Id:0,checkpoint2:null,introWatched:false,reports:{},prefs:menuPrefs(),startedAt:new Date().toISOString()};chosenDiff=d.difficulty;launch('stage1',false,true);return true}
 
 function metrics(r,mode){if(!r)return null;let n=v=>Number.isFinite(+v)?+v:0;let shots=n(r.shots),hits=n(r.hits),saved=n(r.victimsSaved??r.rescues),lost=n(r.victimsLost??r.casualties),time=n(r.elapsed??r.activeSeconds),ty=r.typing?.summary||r.typing||r.telemetry?.typing||{};let acc=mode==='type'?n(ty.accuracy):shots?100*hits/shots:n(r.accuracy);let pace=mode==='type'?n(ty.wpm):time?hits/time:0;return {cleared:CSLeaderboardMetrics.cleared(r),shots,hits,saved,lost,time,acc,pace,health:n(r.health??r.finalHealth)}}
-(async()=>{state=readLocal();db=await storageOpen();let restored=await dbLoad();if(restored&&(!state||restored.runId===state.runId||restored.savedAt>=(state.savedAt||0)))state=restored;if(state?.runKind==='ghost'&&!state.ghostRace){delete state.ghost;state.runKind='campaign';state.leaderboardEligible=false}if(state?.mode){if(!modeSelected)chosenMode=state.mode;chosenDiff=state.difficulty||'standard';migrateTracks()}refreshMenu();if(state?.wordlist?.format==="cs-wordlist-v2")vocabularyForm.set(state.wordlist);else vocabularyForm.validate()})();
+const cs57StorageReady=(async()=>{state=readLocal();db=await storageOpen();let restored=await dbLoad();if(restored&&(!state||restored.runId===state.runId||restored.savedAt>=(state.savedAt||0)))state=restored;if(state?.runKind==='ghost'&&!state.ghostRace){delete state.ghost;state.runKind='campaign';state.leaderboardEligible=false}if(state?.mode){if(!modeSelected)chosenMode=state.mode;chosenDiff=state.difficulty||'standard';migrateTracks()}refreshMenu();if(state?.wordlist?.format==="cs-wordlist-v2")vocabularyForm.set(state.wordlist);else vocabularyForm.validate()})();
 </script><script src="shared/telemetry-coach.js"></script><script src="shared/shift-telemetry.js"></script><script>
 const csOldEnd=showEnd;showEnd=function(){let z=csOldEnd();$('finalStats').parentElement.classList.add('cs-report');return z};
 </script><script src="shared/fullscreen.js"></script><script>
@@ -732,4 +972,40 @@ const csOldEnd=showEnd;showEnd=function(){let z=csOldEnd();$('finalStats').paren
  function updateBackdrop(){let visible=(!menu.hidden||!name.hidden)&&game.hidden&&replay.hidden;if(visible===open)return;open=visible;preview.hidden=!visible;if(visible)preview.src='stage1/MOD.html?menuBackdrop=1';else preview.removeAttribute('src');}
  const watcher=new MutationObserver(updateBackdrop);for(const node of [menu,name,game,replay])watcher.observe(node,{attributes:true,attributeFilter:['hidden']});updateBackdrop();
 })();
-</script><script src="shared/leaderboard-metrics.js"></script><script src="shared/leaderboard.js"></script></body></html>
+</script><script src="shared/leaderboard-metrics.js"></script><script src="shared/leaderboard.js"></script><script>
+/* MOD light-gun submenu: only scale as a last resort if browser font sizing,
+   short window height or a long status message would otherwise add scrolling. */
+(()=>{
+ const menu=document.getElementById('menu'),panel=menu.querySelector(':scope > .panel'),title=document.getElementById('menuTitle'),actions=document.getElementById('modeActions');
+ let queued=false;
+ function fit(){
+  queued=false;
+  const active=!menu.hidden&&!actions.hidden&&title.dataset.mode==='mouse'&&document.documentElement.classList.contains('cs-lightgun');
+  if(!active){menu.style.removeProperty('--cs58-menu-zoom');return;}
+  menu.style.setProperty('--cs58-menu-zoom','1');
+  const css=getComputedStyle(menu),available=menu.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom);
+  let height=panel.getBoundingClientRect().height;
+  if(available>0&&height>available){
+   // Keep buttons reasonably large at ordinary desktop resolutions. Extremely
+   // small windows may scroll instead of making controls impossibly small.
+   let ratio=Math.max(.72,Math.min(1,(available-2)/height));
+   menu.style.setProperty('--cs58-menu-zoom',String(ratio));
+   height=panel.getBoundingClientRect().height;
+   if(height>available&&ratio>.72){
+    ratio=Math.max(.72,ratio*(available-2)/height);
+    menu.style.setProperty('--cs58-menu-zoom',String(ratio));
+   }
+  }
+  menu.scrollTop=0;
+ }
+ function requestFit(){if(queued)return;queued=true;requestAnimationFrame(fit);}
+ const observer=new MutationObserver(requestFit);
+ observer.observe(menu,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','data-mode']});
+ observer.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+ window.addEventListener('resize',requestFit);
+ document.addEventListener('fullscreenchange',requestFit);
+ if(document.fonts?.ready)document.fonts.ready.then(requestFit);
+ requestFit();
+})();
+
+</script></body></html>

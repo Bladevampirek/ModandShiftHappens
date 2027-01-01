@@ -28,17 +28,17 @@ function door(s,id){if(!s||typeof id!=='string'||!id||id.length>100)return false
 function clear(r){return !!r&&(r.win===true||r.outcome==='victory')&&r.win!==false&&r.outcome!=='defeat'}
 function different(s){let name=x=>String(x||'').trim().toLowerCase();return !!name(s.sourcePlayerName)&&!!name(s.playerName)&&name(s.sourcePlayerName)!==name(s.playerName)}
 function result(s,stage){
- let r=s.reports?.[stage];if(!r)return false;let changed=false,add=id=>{changed=award(s,id)||changed};
+ let r=s.reports?.[stage];if(!r||s.runKind==='ghost'&&!s.ghostInputStages?.[stage])return false;let changed=false,add=id=>{changed=award(s,id)||changed};
  if(stage==='stage1'&&r.doorBreach?.source==='player')changed=door(s,'stage1:trailer-entry')||changed;
  const i=stages.indexOf(stage);if(i>=0&&clear(r))add('stage_'+(i+1));
  if(stage==='stage4'){
-  if(r.rapVerdict==='victory')add('better_than_yesterday');
-  if(r.postCreditsOutcome==='prevented')add('final_attack');
-  if(s.runKind!=='ghost'&&s.stage==='complete'&&stages.every(st=>clear(s.reports?.[st]))&&!different(s)){
+  if(s.runKind!=='ghost'&&r.rapVerdict==='victory')add('better_than_yesterday');
+  if(s.runKind!=='ghost'&&r.postCreditsOutcome==='prevented')add('final_attack');
+  if(s.runKind!=='ghost'&&!s.stageHop&&s.stage==='complete'&&stages.every(st=>clear(s.reports?.[st]))&&!different(s)){
    let d=s.difficulty||'standard';if(diffs[d]&&stages.every(st=>!s.reports[st].difficulty||s.reports[st].difficulty===d))add('difficulty_'+d);
   }
  }
- if(s.runKind==='ghost'&&s.stage==='complete'&&different(s)&&stages.slice(0,3).every(st=>clear(s.reports?.[st])&&s.reports[st].attackRace)){
+ if(s.runKind==='ghost'&&s.stage==='complete'&&different(s)&&stages.slice(0,3).every(st=>s.ghostInputStages?.[st]&&clear(s.reports?.[st])&&s.reports[st].attackRace)){
   let p=0,g=0,pm=0,gm=0;for(let st of stages.slice(0,3)){let a=s.reports[st].attackRace;p+=Number(a.player)||0;g+=Number(a.clone)||0;pm+=Number(a.playerMs)||0;gm+=Number(a.cloneMs)||0}if(p>g||p===g&&pm<gm)add('ghost_victory');
  }
  return changed

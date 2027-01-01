@@ -46,3 +46,5 @@ function aggregate(run){
 const api={stages,cleared,peak,stageMetrics,aggregate};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.CSLeaderboardMetrics=api;
 })(globalThis);
+
+

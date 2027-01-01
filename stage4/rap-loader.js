@@ -1,7 +1,7 @@
 /* Lossless, file:// and HTTPS compatible rap video slices. */
 (function(root){
 'use strict';
-const manifest={"mouse":{"chunks":[{"file":"mod-rap-00.js","bytes":16777216},{"file":"mod-rap-01.js","bytes":16777216},{"file":"mod-rap-02.js","bytes":16777216},{"file":"mod-rap-03.js","bytes":16777216},{"file":"mod-rap-04.js","bytes":16777216},{"file":"mod-rap-05.js","bytes":3461745}],"size":87347825,"name":"mod-rap"},"type":{"chunks":[{"file":"shift-rap-00.js","bytes":16777216},{"file":"shift-rap-01.js","bytes":16777216},{"file":"shift-rap-02.js","bytes":16777216},{"file":"shift-rap-03.js","bytes":16777216},{"file":"shift-rap-04.js","bytes":14415788}],"size":81524652,"name":"shift-rap"}}, pending=new Map(), cache=new Map(), progressMap=new Map();
+const manifest={"mouse":{"chunks":[{"file":"mod-rap-00.js","bytes":16777216},{"file":"mod-rap-01.js","bytes":16777216},{"file":"mod-rap-02.js","bytes":16777216},{"file":"mod-rap-03.js","bytes":16777216},{"file":"mod-rap-04.js","bytes":16777216},{"file":"mod-rap-05.js","bytes":3461745}],"size":87347825,"name":"mod-rap"},"type":{"chunks":[{"file":"shift-rap-00.js","bytes":16777216},{"file":"shift-rap-01.js","bytes":16777216},{"file":"shift-rap-02.js","bytes":16777216},{"file":"shift-rap-03.js","bytes":16777216},{"file":"shift-rap-04.js","bytes":14415788}],"size":81524652,"name":"shift-rap"},"interview":{"chunks":[{"file":"interview-00.js","bytes":16777216},{"file":"interview-01.js","bytes":16777216},{"file":"interview-02.js","bytes":4245061}],"size":37799493,"name":"post-game-interviews"}}, pending=new Map(), cache=new Map(), progressMap=new Map();
 function decode(s){
  if(typeof Uint8Array.fromBase64==='function')return Uint8Array.fromBase64(s);
  const raw=atob(s),bytes=new Uint8Array(raw.length);
