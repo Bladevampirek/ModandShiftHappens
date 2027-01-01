@@ -1276,6 +1276,32 @@ function tickThrower(e,dt){let dis=Math.hypot(e.x-camEye[0],e.z-camEye[2]);turnA
  if(!has(e,'righthand')){e.behavior='shambler';e.speed=1.15;e.throwing=false}
 }
 function tickProjectiles(dt){for(let p of projectiles){p.age+=dt;let q=clamp(p.age/p.duration,0,1),old=p.p;p.p=mix3(p.start,p.target,q);p.p[1]+=Math.sin(Math.PI*q)*.63;if(q>=1){let d=len(sub(camEye,p.target));if(d<.48)damagePlayer(p.owner,16,'projectile');else notice('DODGED PROJECTILE',.6);p.done=true}if(roomRects.some(r=>rectInside([p.p[0],p.p[2]],r))&&p.p[1]<1.25)p.done=true;}projectiles=projectiles.filter(p=>!p.done)}
+// Rescue-only recovery: a blocked stand-off point can leave a grappler
+// beside/behind its civilian forever. Find a real contact-side nav point
+// instead; the existing capture telegraph and deadline still require contact.
+const rescueContactGoals=new WeakMap();
+function rescueContactGoal(e,v,target,step,dist){
+ if(!v||e.behavior!=='rescue'||(typeof CSRace!=='undefined'&&CSRace.active)||v.state==='escaping'||v.stageHostageBy?.hostageActive){rescueContactGoals.delete(e);return step}
+ const from=[e.x,e.z],crowd=[...victims.filter(q=>q!==v&&aliveVictim(q)),...enemies.filter(q=>q!==e&&!q.dead)];
+ const contactSide=p=>roomFree(p)&&roomLine(p,target)&&Math.hypot(p[0]-target[0],p[1]-target[1])<=.77;
+ const clear=p=>contactSide(p)&&crowd.every(q=>Math.hypot(q.x-p[0],q.z-p[1])>=.50);
+ const cached=rescueContactGoals.get(e);
+ if(cached?.v===v&&clear(cached.goal))return cached.goal;
+ rescueContactGoals.delete(e);
+ // Leave every normal approach unchanged, including paths around distant cover.
+ const normal=nearFree(step);
+ if(dist>1.05||roomLine(from,target)||contactSide(normal))return step;
+ let best=null,length=Infinity;
+ for(let i=0;i<24;i++){
+  const a=i*Math.PI/12,p=[target[0]+.65*Math.cos(a),target[1]+.65*Math.sin(a)];
+  if(!clear(p))continue;
+  const path=roomPath(from,p);if(!path.length)continue;
+  let prev=from,cost=0;for(const q of path){cost+=Math.hypot(q[0]-prev[0],q[1]-prev[1]);prev=q}
+  if(cost<length){best=p;length=cost}
+ }
+ if(!best)return step;
+ rescueContactGoals.set(e,{v,goal:best});e.navGoal=null;e.navPath=[];return best;
+}
 function tickEnemy(e,dt){if(e.dead)return;e.life+=dt;e.motionTime+=dt;e.stun=Math.max(0,e.stun-dt);e.flash=Math.max(0,e.flash-dt*4);e.poseBlend=Math.max(0,(e.poseBlend||0)-dt*3);if(clock<e.delay){e.walkPhase+=dt*.65;return}if(e.stun>0){e.attack=Math.max(0,e.attack-dt*1.4);return}
  if(e.behavior==='gunner'){tickGunner(e,dt);return}
  if(e.ambush&&clock<e.delay+1.45){let q=clock-e.delay;if(q<.62){e.attackMode='peek';roomMove(e,e.peekGoal,1.4,dt);e.walkPhase+=dt*4;}else if(q<1.08){e.attackMode='retract';roomMove(e,e.startPos,2,dt);e.walkPhase+=dt*5;}else{e.attackMode='ready';}return}
@@ -1286,7 +1312,7 @@ function tickEnemy(e,dt){if(e.dead)return;e.life+=dt;e.motionTime+=dt;e.stun=Mat
  let dx=target[0]-e.x,dz=target[1]-e.z,dist=Math.hypot(dx,dz),threshold=v?.id?.startsWith('V')?.68:ground?.53:e.behavior==='knife'?1.00:e.behavior==='crawler'?.87:.96;
  if(dist>threshold+.04||!roomLine([e.x,e.z],target)){
   if(e.attacking){e.attacking=false;e.attack=0}e.attackMode='approach';let rate=e.speed*(missingLegs(e)>=1?.45:infectedCadence(e))*(e.behavior==='crawler'?.8:1),step=dist>0?[target[0]-dx/dist*(threshold-.07),target[1]-dz/dist*(threshold-.07)]:target;
-  let ox=e.x,oz=e.z;roomMove(e,step,rate,dt,e.behavior==='runner'||e.behavior==='knife'?infectedWeave(e)*.48:0);
+  let ox=e.x,oz=e.z;roomMove(e,v?rescueContactGoal(e,v,target,step,dist):step,rate,dt,e.behavior==='runner'||e.behavior==='knife'?infectedWeave(e)*.48:0);
   // Don't let two infected occupy one body, or walk through a civilian.
   let crowd=[...victims.filter(aliveVictim),...enemies.filter(q=>q!==e&&!q.dead)],overlap=(x,z)=>crowd.some(q=>Math.hypot(q.x-x,q.z-z)<.49&&Math.hypot(q.x-x,q.z-z)<Math.hypot(q.x-ox,q.z-oz)-.01);if(overlap(e.x,e.z)){e.x=ox;e.z=oz;e.navPath=[];let sign=e.variant>.5?1:-1;for(let a of [sign,-sign]){let q=[ox+dz/(dist||1)*rate*dt*a,oz-dx/(dist||1)*rate*dt*a];if(roomFree(q)&&roomLine([ox,oz],q)&&!overlap(...q)){e.x=q[0];e.z=q[1];break}}}
   e.walkPhase+=dt*(e.behavior==='crawler'?6:e.kind==='runner'?8:5.2)*infectedCadence(e);zombieCueLab(e,'approach');return;
